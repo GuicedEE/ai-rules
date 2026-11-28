@@ -17,8 +17,8 @@ Add under `dependencyManagement`:
 
 ```xml
 <dependency>
-    <groupId>com.guicedee</groupId>
-    <artifactId>guicedee-bom</artifactId>
+    <groupId>guiced.net</groupId>
+    <artifactId>bom</artifactId>
     <version>${guicedee.version}</version>
     <type>pom</type>
     <scope>import</scope>

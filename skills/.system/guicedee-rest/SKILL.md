@@ -15,7 +15,7 @@ Annotate your classes with standard `@Path`, `@GET`, `@POST`, etc. — routes ar
 
 ## Required Flow
 
-1. Add `com.guicedee:rest` dependency (pulls in `web` transitively).
+1. Add `guiced.net:rest` dependency (pulls in `web` transitively).
 2. Configure `module-info.java`:
    ```java
    module my.app {

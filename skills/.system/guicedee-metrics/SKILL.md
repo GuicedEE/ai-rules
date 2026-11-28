@@ -15,7 +15,7 @@ Annotate your methods with standard `@Counted`, `@Timed`, and custom `@MetricMet
 
 ## Required Flow
 
-1. Add `com.guicedee:metrics` dependency.
+1. Add `guiced.net:metrics` dependency.
 2. Configure metrics with `@MetricsOptions`:
    ```java
    @MetricsOptions(

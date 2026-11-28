@@ -15,7 +15,7 @@ Declare connections, exchanges, queues, consumers, and publishers with annotatio
 
 ## Required Flow
 
-1. Add `com.guicedee:rabbitmq` dependency.
+1. Add `guiced.net:rabbitmq` dependency.
 2. Define a connection and exchange on `package-info.java` (or any class):
    ```java
    @Verticle

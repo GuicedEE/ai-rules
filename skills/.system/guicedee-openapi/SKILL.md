@@ -22,7 +22,7 @@ Add the dependency, annotate your Jakarta REST resources with **Swagger annotati
 
 ## Required Flow
 
-1. Add `com.guicedee:openapi` dependency.
+1. Add `guiced.net:openapi` dependency.
 2. Annotate REST resources with Swagger annotations (note the import package):
    ```java
    import io.swagger.v3.oas.annotations.Operation;
@@ -71,7 +71,7 @@ Add the `swagger-ui` module for a browsable UI at `/swagger/`:
 
 ```xml
 <dependency>
-  <groupId>com.guicedee</groupId>
+  <groupId>guiced.net</groupId>
   <artifactId>swagger-ui</artifactId>
 </dependency>
 ```

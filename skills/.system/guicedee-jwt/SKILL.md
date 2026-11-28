@@ -27,7 +27,7 @@ Vert.x JWTAuth → User → VertxJsonWebToken (implements JsonWebToken)
 
 ## Required Flow
 
-1. Add `com.guicedee.microprofile:jwt` dependency.
+1. Add `guiced.net:jwt` dependency.
 2. Configure JWT authentication via `@JwtAuthOptions` on `package-info.java` (from the auth module).
 3. Use `@Claim` to inject claims into your classes:
    ```java

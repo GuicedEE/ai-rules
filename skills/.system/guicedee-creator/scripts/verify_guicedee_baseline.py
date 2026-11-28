@@ -540,8 +540,8 @@ def has_guicedee_bom_import(root: ET.Element) -> bool:
                 value = (child.text or "").strip()
                 fields[name] = value
             if (
-                fields.get("groupId") == "com.guicedee"
-                and fields.get("artifactId") == "guicedee-bom"
+                fields.get("groupId") == "guiced.net"
+                and fields.get("artifactId") == "bom"
                 and fields.get("type") == "pom"
                 and fields.get("scope") == "import"
             ):
@@ -609,7 +609,7 @@ def validate(project_root: Path, expected_module_name: str | None) -> list[str]:
         checks.append(f"Java baseline is {release_raw} (>= 25).")
 
     if has_guicedee_bom_import(pom_root):
-        checks.append("Found GuicedEE BOM import (com.guicedee:guicedee-bom, type=pom, scope=import).")
+        checks.append("Found GuicedEE BOM import (guiced.net:bom, type=pom, scope=import).")
     else:
         errors.append("Missing GuicedEE BOM import in dependencyManagement.")
 

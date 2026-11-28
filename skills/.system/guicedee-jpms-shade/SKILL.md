@@ -6,7 +6,7 @@ description: "Wrap non-modular JARs as GuicedEE JPMS service modules for jlink, 
 # GuicedEE JPMS Shade
 
 Turn an automatic-module dependency into a proper, named JPMS module published as a
-`com.guicedee.modules.services` artifact, then make the consuming GuicedEE module require the
+`guiced.net.services` artifact, then make the consuming GuicedEE module require the
 shaded module instead of the automatic one. This yields a clean `jlink` image (no automatic
 modules on the module path).
 
@@ -35,7 +35,7 @@ modules on the module path).
 
 ### 1. Create the shade module
 Create `GuicedEE/services/Libraries/<artifactId>/` (mirror the `json` / `kafka-client` modules):
-- `pom.xml` — parent `com.guicedee:parent`, groupId `com.guicedee.modules.services`, the shade
+- `pom.xml` — parent `guiced.net:parent`, groupId `guiced.net.services`, the shade
   `artifactSet` pinned to the single upstream artifact, and the standard plugin chain
   (shade → antrun → moditect → flatten → copy-rename → javadoc). Exclude transitives that you
   re-add as their own proper modules.
@@ -56,8 +56,8 @@ Use the exact templates in `references/templates.md`.
 - `GuicedEE/bom/Versioner/pom.xml` — add `<...version>` properties for the upstream artifact(s).
 - `GuicedEE/bom/StandaloneBOM/pom.xml` — `dependencyManagement` for the UPSTREAM artifacts (so the
   shade module's `pom.xml` and its exclusions resolve versions).
-- `GuicedEE/bom/pom.xml` (guicedee-bom) — `dependencyManagement` for the new
-  `com.guicedee.modules.services:<artifactId>` at `${guicedee.version}` (so consumers omit versions).
+- `GuicedEE/bom/pom.xml` (bom) — `dependencyManagement` for the new
+  `guiced.net.services:<artifactId>` at `${guicedee.version}` (so consumers omit versions).
 
 ### 4. Register in the dev-suite build (the "workflows")
 - Root `DevSuite/pom.xml` → `services` profile `<modules>` list. This is the module list the
@@ -70,7 +70,7 @@ Use the exact templates in `references/templates.md`.
 In the GuicedEE module that used the automatic module:
 - Exclude the upstream automatic artifact(s) from whatever transitively brought them in
   (e.g. exclude `com.graphql-java:graphql-java` from `io.vertx:vertx-web-graphql`).
-- Add a dependency on the new `com.guicedee.modules.services:<artifactId>`.
+- Add a dependency on the new `guiced.net.services:<artifactId>`.
 - The consumer's `module-info.java` usually needs **no change**: the shaded module keeps the same
   module name, so `requires <module-name>` already resolves — now to a real named module.
 
@@ -102,7 +102,7 @@ and that the consumer compiles with `[debug release N module-path]`.
 
 ## Hazelcast wrapper and effective artifact proof
 
-The verified Hazelcast wrapper lives at `GuicedEE/services/JCache/hazelcast`: artifact `com.guicedee.modules.services:hazelcast-all`, module `com.hazelcast.core`. Relocate its private `com.codahale.metrics` copy to `com.hazelcast.shaded.metrics` so it can coexist with the application's metrics module. Export the public `com.hazelcast.cache` API required by JCache integration; keep relocated internals private.
+The verified Hazelcast wrapper lives at `GuicedEE/services/JCache/hazelcast`: artifact `guiced.net.services:hazelcast-all`, module `com.hazelcast.core`. Relocate its private `com.codahale.metrics` copy to `com.hazelcast.shaded.metrics` so it can coexist with the application's metrics module. Export the public `com.hazelcast.cache` API required by JCache integration; keep relocated internals private.
 
 Install the wrapper before rebuilding Hazelcast and its application consumer. Verify dependency resolution, the assembled module path, and a real multi-JVM packaged application run. `jar --describe-module` and compilation alone do not prove runtime exports, service discovery, or absence of split packages.
 

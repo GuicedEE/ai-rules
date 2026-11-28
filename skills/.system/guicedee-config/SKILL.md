@@ -15,7 +15,7 @@ Inject configuration values with `@ConfigProperty`, resolve from environment var
 
 ## Required Flow
 
-1. Add `com.guicedee.microprofile:config` dependency.
+1. Add `guiced.net:config` dependency.
 2. Add a `microprofile-config.properties` file:
    ```properties
    # src/main/resources/META-INF/microprofile-config.properties

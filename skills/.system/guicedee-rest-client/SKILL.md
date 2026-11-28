@@ -15,7 +15,7 @@ Declare an `@Endpoint` on any `RestClient<Send, Receive>` field, add `@Named`, a
 
 ## Required Flow
 
-1. Add `com.guicedee:rest-client` dependency.
+1. Add `guiced.net:rest-client` dependency.
 2. Configure `module-info.java`:
    ```java
    module my.app {

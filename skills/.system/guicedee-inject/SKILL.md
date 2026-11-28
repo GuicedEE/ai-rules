@@ -19,7 +19,7 @@ IGuiceConfigurator → ClassGraph scan → IGuicePreStartup → Injector created
 
 ## Required Flow
 
-1. Add `com.guicedee:inject` dependency.
+1. Add `guiced.net:inject` dependency.
 2. Register your module for scanning, then bootstrap:
    ```java
    IGuiceContext.registerModuleForScanning.add("my.app");

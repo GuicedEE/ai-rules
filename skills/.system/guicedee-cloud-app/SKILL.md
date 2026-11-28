@@ -48,10 +48,10 @@ module, use **`guicedee-installer`**.
    runs `maven-enforcer-plugin` requiring **Maven `[4.0.0-rc-5,)`** and **Java `[25,)`**.
    It declares **no versions on dependencies** — only the BOM import.
 2. **BOM** (`bom/pom.xml`, packaging `pom`): the *only* place upstream versions
-   live. Import `com.guicedee:guicedee-bom` and the testing BOM; add JWebMP or ActivityMaster BOMs only when those frameworks are used (scope `import`, type `pom`). Importing a BOM imports dependency management, not its properties, plugins, or ordinary dependencies.
+   live. Import `guiced.net:bom` and the testing BOM; add JWebMP or ActivityMaster BOMs only when those frameworks are used (scope `import`, type `pom`). Importing a BOM imports dependency management, not its properties, plugins, or ordinary dependencies.
 3. **Service module** (`<svc>/pom.xml`, packaging `jar`): `<parent>` is the
    platform POM; dependencies are **version-less** (resolved by the BOM). Each
-   GuicedEE feature is one `com.guicedee:<artifact>` dependency.
+   GuicedEE feature is one `guiced.net:<artifact>` dependency.
 
 See `references/cloud-app-templates.md` for complete, copy-ready POM, docker-compose,
 and Java templates.
@@ -86,7 +86,7 @@ Add the dependency **and** the `requires` to fuse a capability into a service.
 Lifecycle discovery is automatic; configuration and activation gates still apply.
 An incidental Hazelcast dependency must not enable clustering.
 
-| Capability | Maven artifact (`com.guicedee:`) | `requires` module | Skill |
+| Capability | Maven artifact (`guiced.net:`) | `requires` module | Skill |
 |---|---|---|---|
 | Named service registry | `service-registry` | `com.guicedee.service.registry` | `guicedee-service-registry` |
 | Configured discovery (K8s/SRV resolver) | `service-discovery` | `com.guicedee.vertx.servicediscovery` | `guicedee-service-registry` |
@@ -94,7 +94,7 @@ An incidental Hazelcast dependency must not enable clustering.
 | Jakarta REST on Vert.x | `rest` | `com.guicedee.rest` | `guicedee-rest` |
 | Health probes | `health` | `com.guicedee.health` | `guicedee-health` |
 | OpenAPI + Swagger | `openapi` | `com.guicedee.openapi` | `guicedee-openapi` |
-| Tracing/logs (OTel) | `guiced-telemetry` | `com.guicedee.telemetry` | `guicedee-telemetry` |
+| Tracing/logs (OTel) | `telemetry` | `com.guicedee.telemetry` | `guicedee-telemetry` |
 | Metrics + Prometheus | `metrics` | `com.guicedee.metrics` (+ `com.codahale.metrics` for `@Counted`/`@Timed`) | `guicedee-metrics` |
 | Reactive web server | `web` | `com.guicedee.vertx.web` | `guicedee-web` |
 
@@ -122,7 +122,7 @@ GuiceApplication.run(() -> {
 });
 ```
 
-`GuiceApplication` comes from `com.guicedee:inject` / `com.guicedee.guicedinjection`. Use it only in executable mains: it awaits loading and owns process exit on failed startup. Embedded applications/tests use `IGuiceContext.instance().inject()` and observe `getLoadingFinished()` directly.
+`GuiceApplication` comes from `guiced.net:inject` / `com.guicedee.guicedinjection`. Use it only in executable mains: it awaits loading and owns process exit on failed startup. Embedded applications/tests use `IGuiceContext.instance().inject()` and observe `getLoadingFinished()` directly.
 
 Prefer `Environment.getSystemPropertyOrEnvironment(name, default)` for secrets
 (e.g. `HTTPS_KEYSTORE_PASSWORD`). See `guicedee-web` for HTTP/HTTPS options and

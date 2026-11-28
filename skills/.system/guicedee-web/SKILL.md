@@ -15,7 +15,7 @@ Provides the `Router`, `HttpServer`, and `BodyHandler` plumbing that higher-leve
 
 ## Required Flow
 
-1. Add `com.guicedee:web` dependency.
+1. Add `guiced.net:web` dependency.
 2. Bootstrap GuicedEE — the web server starts automatically:
    ```java
    IGuiceContext.registerModuleForScanning.add("my.app");

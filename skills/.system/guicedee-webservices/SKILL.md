@@ -15,7 +15,7 @@ Build SOAP services using standard JAX-WS annotations (`@WebService`, `@WebMetho
 
 ## Required Flow
 
-1. Add `com.guicedee:web-services` and `requires com.guicedee.webservices;`.
+1. Add `guiced.net:web-services` and `requires com.guicedee.webservices;`.
 2. Define the service contract:
    ```java
    @WebService(targetNamespace = "http://example.com/hello", name = "HelloService")

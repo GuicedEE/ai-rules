@@ -15,7 +15,7 @@ Declare intentional server or client configuration with annotations or configura
 
 ## Required Flow
 
-1. Add `com.guicedee:hazelcast` dependency.
+1. Add `guiced.net:hazelcast` dependency.
 2. Define server configuration on a class or `package-info.java`:
    ```java
    @HazelcastServerOptions(

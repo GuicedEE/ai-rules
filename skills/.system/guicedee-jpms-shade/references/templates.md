@@ -7,7 +7,7 @@ Copy-paste templates for a GuicedEE JPMS shade module. Replace `<...>` placehold
 - moditect `src/moditect/module-info.java`
 - Versioner property snippet
 - StandaloneBOM dependencyManagement (upstream)
-- guicedee-bom dependencyManagement (shaded service)
+- bom dependencyManagement (shaded service)
 - Root dev-suite `pom.xml` registration
 - Consumer module rewire
 
@@ -22,11 +22,11 @@ Copy-paste templates for a GuicedEE JPMS shade module. Replace `<...>` placehold
 <project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.0.0" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
-        <groupId>com.guicedee</groupId>
+        <groupId>guiced.net</groupId>
         <artifactId>parent</artifactId>
         <version>2.4.0</version>
     </parent>
-    <groupId>com.guicedee.modules.services</groupId>
+    <groupId>guiced.net.services</groupId>
     <artifactId><ARTIFACT_ID></artifactId>
     <name><MODULE_NAME></name>          <!-- conventionally the JPMS module name -->
     <version>2.4.0</version>
@@ -86,16 +86,16 @@ Copy-paste templates for a GuicedEE JPMS shade module. Replace `<...>` placehold
     <dependencyManagement>
         <dependencies>
             <dependency>
-                <groupId>com.guicedee</groupId>
+                <groupId>guiced.net</groupId>
                 <artifactId>standalone-bom</artifactId>
                 <version>${guicedee.version}</version>
                 <scope>import</scope>
                 <type>pom</type>
             </dependency>
-            <!-- Add guicedee-bom import ONLY if depending on another com.guicedee.modules.services shade -->
+            <!-- Add bom import ONLY if depending on another guiced.net.services shade -->
             <dependency>
-                <groupId>com.guicedee</groupId>
-                <artifactId>guicedee-bom</artifactId>
+                <groupId>guiced.net</groupId>
+                <artifactId>bom</artifactId>
                 <version>${guicedee.version}</version>
                 <scope>import</scope>
                 <type>pom</type>
@@ -107,7 +107,7 @@ Copy-paste templates for a GuicedEE JPMS shade module. Replace `<...>` placehold
 
 Notes:
 - Plugin config (versions, shade transformers/relocations, moditect `add-module-info` reading
-  `src/moditect/module-info.java`) is inherited from `com.guicedee:parent` `pluginManagement`.
+  `src/moditect/module-info.java`) is inherited from `guiced.net:parent` `pluginManagement`.
 - Each plugin element just *activates* the inherited config.
 
 ---
@@ -155,13 +155,13 @@ module <MODULE_NAME> {
 
 ---
 
-## guicedee-bom dependencyManagement (SHADED service)
+## bom dependencyManagement (SHADED service)
 
 `GuicedEE/bom/pom.xml`:
 
 ```xml
 <dependency>
-    <groupId>com.guicedee.modules.services</groupId>
+    <groupId>guiced.net.services</groupId>
     <artifactId><ARTIFACT_ID></artifactId>
     <version>${guicedee.version}</version>
 </dependency>
@@ -193,7 +193,7 @@ In the GuicedEE module's `pom.xml`:
     </exclusions>
 </dependency>
 <dependency>
-    <groupId>com.guicedee.modules.services</groupId>
+    <groupId>guiced.net.services</groupId>
     <artifactId><ARTIFACT_ID></artifactId>
 </dependency>
 ```

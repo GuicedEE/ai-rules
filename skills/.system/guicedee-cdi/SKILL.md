@@ -15,7 +15,7 @@ Maps CDI annotations (`@Inject`, `@Named`, `@ApplicationScoped`, `@Qualifier`) t
 
 ## Required Flow
 
-1. Add `com.guicedee:cdi` dependency.
+1. Add `guiced.net:cdi` dependency.
 2. Annotate your classes with standard Jakarta CDI annotations:
    ```java
    @jakarta.enterprise.context.ApplicationScoped

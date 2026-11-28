@@ -15,7 +15,7 @@ Connections are call-scoped, messages are dispatched through an action-based rec
 
 ## Required Flow
 
-1. Add `com.guicedee:websockets` dependency (pulls in `web` transitively).
+1. Add `guiced.net:websockets` dependency (pulls in `web` transitively).
 2. Implement a message receiver:
    ```java
    public class ChatReceiver implements IWebSocketMessageReceiver<Void, ChatReceiver> {

@@ -15,7 +15,7 @@ Inject `@Named` `CerialPortConnection` singletons by port number, configure with
 
 ## Required Flow
 
-1. Add `com.guicedee:cerial` dependency.
+1. Add `guiced.net:cerial` dependency.
 2. Inject a named connection by port number:
    ```java
    @Inject @Named("1")

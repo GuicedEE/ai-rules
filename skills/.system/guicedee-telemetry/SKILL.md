@@ -20,8 +20,8 @@ Add the dependency and JPMS requirement:
 
 ```xml
 <dependency>
-  <groupId>com.guicedee</groupId>
-  <artifactId>guiced-telemetry</artifactId>
+  <groupId>guiced.net</groupId>
+  <artifactId>telemetry</artifactId>
 </dependency>
 ```
 

@@ -15,7 +15,7 @@ Declare connections, queues/topics, consumers, and publishers with annotations â
 
 ## Required Flow
 
-1. Add `com.guicedee:ibmmq` dependency.
+1. Add `guiced.net:ibmmq` dependency.
 2. Define a connection on `package-info.java` (preferred) or any class:
    ```java
    @com.guicedee.vertx.spi.Verticle

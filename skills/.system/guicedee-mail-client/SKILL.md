@@ -15,7 +15,7 @@ Declare SMTP connections with annotations — everything is discovered at startu
 
 ## Required Flow
 
-1. Add `com.guicedee:mail-client` dependency.
+1. Add `guiced.net:mail-client` dependency.
 2. Define a connection on `package-info.java` (preferred) or any class:
    ```java
    @MailConnectionOptions(

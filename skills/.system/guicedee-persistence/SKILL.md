@@ -15,7 +15,7 @@ Extend `DatabaseModule`, point it at a `persistence.xml` unit, and the module wi
 
 ## Required Flow
 
-1. Add `com.guicedee:persistence` dependency.
+1. Add `guiced.net:persistence` dependency.
 2. Create a `persistence.xml` with `ReactivePersistenceProvider`:
    ```xml
    <persistence xmlns="https://jakarta.ee/xml/ns/persistence" version="3.0">

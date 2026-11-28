@@ -15,7 +15,7 @@ Annotate your classes with standard `@Liveness`, `@Readiness`, and `@Startup` â€
 
 ## Required Flow
 
-1. Add `com.guicedee:health` dependency (pulls in `web` transitively).
+1. Add `guiced.net:health` dependency (pulls in `web` transitively).
 2. Implement a health check:
    ```java
    @Liveness

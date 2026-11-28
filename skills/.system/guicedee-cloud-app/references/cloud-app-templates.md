@@ -129,8 +129,8 @@ live. Often a git submodule of its own. Imports bring dependency management only
     <dependencyManagement>
         <dependencies>
             <dependency>
-                <groupId>com.guicedee</groupId>
-                <artifactId>guicedee-bom</artifactId>
+                <groupId>guiced.net</groupId>
+                <artifactId>bom</artifactId>
                 <version>${guicedee.version}</version>
                 <type>pom</type><scope>import</scope>
             </dependency>
@@ -147,7 +147,7 @@ live. Often a git submodule of its own. Imports bring dependency management only
                 <type>pom</type><scope>import</scope>
             </dependency>
             <dependency>
-                <groupId>com.guicedee</groupId>
+                <groupId>guiced.net</groupId>
                 <artifactId>tests-bom</artifactId>
                 <version>${guicedee.version}</version>
                 <type>pom</type><scope>import</scope>
@@ -162,7 +162,7 @@ live. Often a git submodule of its own. Imports bring dependency management only
 ## 3. Service module POM
 
 `<platform>/<svc>/pom.xml` — packaging `jar`, parent is the platform POM,
-dependencies are **version-less**. One feature = one `com.guicedee:<artifact>`.
+dependencies are **version-less**. One feature = one `guiced.net:<artifact>`.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -181,13 +181,13 @@ dependencies are **version-less**. One feature = one `com.guicedee:<artifact>`.
     <packaging>jar</packaging>
 
     <dependencies>
-        <dependency><groupId>com.guicedee</groupId><artifactId>inject</artifactId></dependency>
-        <dependency><groupId>com.guicedee</groupId><artifactId>service-registry</artifactId></dependency>
-        <dependency><groupId>com.guicedee</groupId><artifactId>health</artifactId></dependency>
-        <dependency><groupId>com.guicedee</groupId><artifactId>openapi</artifactId></dependency>
-        <dependency><groupId>com.guicedee</groupId><artifactId>rest</artifactId></dependency>
-        <dependency><groupId>com.guicedee</groupId><artifactId>guiced-telemetry</artifactId></dependency>
-        <dependency><groupId>com.guicedee</groupId><artifactId>metrics</artifactId></dependency>
+        <dependency><groupId>guiced.net</groupId><artifactId>inject</artifactId></dependency>
+        <dependency><groupId>guiced.net</groupId><artifactId>service-registry</artifactId></dependency>
+        <dependency><groupId>guiced.net</groupId><artifactId>health</artifactId></dependency>
+        <dependency><groupId>guiced.net</groupId><artifactId>openapi</artifactId></dependency>
+        <dependency><groupId>guiced.net</groupId><artifactId>rest</artifactId></dependency>
+        <dependency><groupId>guiced.net</groupId><artifactId>telemetry</artifactId></dependency>
+        <dependency><groupId>guiced.net</groupId><artifactId>metrics</artifactId></dependency>
 
         <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><scope>test</scope></dependency>
         <dependency><groupId>org.mockito</groupId><artifactId>mockito-junit-jupiter</artifactId><scope>test</scope></dependency>

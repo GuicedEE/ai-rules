@@ -29,11 +29,11 @@ IGuiceContext.instance().inject();
 
 ## Dependency ownership
 
-Resolve Vert.x through the GuicedEE BOM chain. `bom/Versioner/pom.xml` owns `vertx.version` (5.2.1 in the reviewed checkout); `guicedee-bom` imports `vertx-bom`, so consumers should not hard-pin individual Vert.x modules. SmallRye Mutiny Vert.x bindings have their own version train; their version number is not the Vert.x release number. Check the effective POM and resolved dependency tree, including Netty and shaded wrappers, when upgrading. Source compilation alone does not verify the packaged runtime or cluster/socket compatibility.
+Resolve Vert.x through the GuicedEE BOM chain. `bom/Versioner/pom.xml` owns `vertx.version` (5.2.1 in the reviewed checkout); `bom` imports `vertx-bom`, so consumers should not hard-pin individual Vert.x modules. SmallRye Mutiny Vert.x bindings have their own version train; their version number is not the Vert.x release number. Check the effective POM and resolved dependency tree, including Netty and shaded wrappers, when upgrading. Source compilation alone does not verify the packaged runtime or cluster/socket compatibility.
 
 ## Required Flow
 
-1. Add `com.guicedee:vertx` dependency.
+1. Add `guiced.net:vertx` dependency.
 2. Configure `module-info.java`:
    - `requires com.guicedee.vertx;`
    - `opens` consumer/publisher packages to `com.google.guice` and `com.guicedee.vertx`

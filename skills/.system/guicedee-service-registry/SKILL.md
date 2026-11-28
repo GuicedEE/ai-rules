@@ -15,7 +15,7 @@ The service registry maintains a map of `name → URL + health status`. Services
 
 ## Required Flow
 
-1. Add `com.guicedee:service-registry` dependency.
+1. Add `guiced.net:service-registry` dependency.
 2. Add `requires com.guicedee.service.registry;` to `module-info.java`.
 3. Declare services on `package-info.java`:
    ```java
@@ -138,8 +138,8 @@ The rest-client auto-resolves from service registry (no hard dependency):
 
 | Module | Maven artifact / module name | What It Adds |
 |---|---|---|
-| `runtime-autoconfigure` | `com.guicedee:runtime-autoconfigure` (`com.guicedee.runtime.autoconfigure`) | Self-registration + DNS suffix auto-detection across cloud platforms (AWS, Azure, GCP, K8s, Fly.io, Render, …) |
-| `service-discovery` | `com.guicedee:service-discovery` (`com.guicedee.vertx.servicediscovery`) | Configured Vert.x service resolution via `@ServiceResolverOptions` / `IServiceResolverProvider`; configuration is loaded through lifecycle hooks |
+| `runtime-autoconfigure` | `guiced.net:runtime-autoconfigure` (`com.guicedee.runtime.autoconfigure`) | Self-registration + DNS suffix auto-detection across cloud platforms (AWS, Azure, GCP, K8s, Fly.io, Render, …) |
+| `service-discovery` | `guiced.net:service-discovery` (`com.guicedee.vertx.servicediscovery`) | Configured Vert.x service resolution via `@ServiceResolverOptions` / `IServiceResolverProvider`; configuration is loaded through lifecycle hooks |
 
 ## @ServiceRegistryOptions Attributes
 

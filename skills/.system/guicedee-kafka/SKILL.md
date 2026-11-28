@@ -15,7 +15,7 @@ Declare connections, topics, consumers, and publishers with annotations — ever
 
 ## Required Flow
 
-1. Add `com.guicedee:kafka` dependency.
+1. Add `guiced.net:kafka` dependency.
 2. Define a connection on `package-info.java` (preferred) or any class:
    ```java
    @KafkaConnectionOptions(
