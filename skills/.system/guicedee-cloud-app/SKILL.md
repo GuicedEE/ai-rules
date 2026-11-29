@@ -64,7 +64,7 @@ and Java templates.
    then each service, BOM import in `dependencyManagement`, JDK 25 compiler
    props, enforcer (Maven 4 + Java 25). Add the Maven 4 wrapper (`mvnw`/`mvnw.cmd`).
 3. **BOM submodule** — packaging `pom`, import the upstream BOMs and keep a single
-   `<properties>` block of upstream versions (`guicedee.version`, `jwebmp.version`,
+   `<properties>` block of upstream versions (`guiced.version`, `jwebmp.version`,
    `activitymaster.version` when applicable). Put actual shared dependency declarations in the parent or service POM; importing the BOM does not add them to consumers.
 4. **Service module(s)** — use **`guicedee-creator`** to scaffold each module
    (`pom.xml` + main/test `module-info.java` + bootstrap `main()`), then add the

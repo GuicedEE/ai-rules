@@ -57,7 +57,7 @@ Use the exact templates in `references/templates.md`.
 - `GuicedEE/bom/StandaloneBOM/pom.xml` — `dependencyManagement` for the UPSTREAM artifacts (so the
   shade module's `pom.xml` and its exclusions resolve versions).
 - `GuicedEE/bom/pom.xml` (bom) — `dependencyManagement` for the new
-  `guiced.net.services:<artifactId>` at `${guicedee.version}` (so consumers omit versions).
+  `guiced.net.services:<artifactId>` at `${guiced.version}` (so consumers omit versions).
 
 ### 4. Register in the dev-suite build (the "workflows")
 - Root `DevSuite/pom.xml` → `services` profile `<modules>` list. This is the module list the

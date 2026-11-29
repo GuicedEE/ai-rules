@@ -19,7 +19,7 @@ Add under `dependencyManagement`:
 <dependency>
     <groupId>guiced.net</groupId>
     <artifactId>bom</artifactId>
-    <version>${guicedee.version}</version>
+    <version>${guiced.version}</version>
     <type>pom</type>
     <scope>import</scope>
 </dependency>

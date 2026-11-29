@@ -121,7 +121,7 @@ live. Often a git submodule of its own. Imports bring dependency management only
     <packaging>pom</packaging>
 
     <properties>
-        <guicedee.version>2.4.0</guicedee.version>
+        <guiced.version>2.4.0</guiced.version>
         <activitymaster.version>3.0.0-SNAPSHOT</activitymaster.version>
         <jwebmp.version>2.0.3-SNAPSHOT</jwebmp.version>
     </properties>
@@ -131,7 +131,7 @@ live. Often a git submodule of its own. Imports bring dependency management only
             <dependency>
                 <groupId>guiced.net</groupId>
                 <artifactId>bom</artifactId>
-                <version>${guicedee.version}</version>
+                <version>${guiced.version}</version>
                 <type>pom</type><scope>import</scope>
             </dependency>
             <dependency>
@@ -149,7 +149,7 @@ live. Often a git submodule of its own. Imports bring dependency management only
             <dependency>
                 <groupId>guiced.net</groupId>
                 <artifactId>tests-bom</artifactId>
-                <version>${guicedee.version}</version>
+                <version>${guiced.version}</version>
                 <type>pom</type><scope>import</scope>
             </dependency>
         </dependencies>

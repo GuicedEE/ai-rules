@@ -88,7 +88,7 @@ Copy-paste templates for a Guiced JPMS shade module. Replace `<...>` placeholder
             <dependency>
                 <groupId>guiced.net</groupId>
                 <artifactId>standalone-bom</artifactId>
-                <version>${guicedee.version}</version>
+                <version>${guiced.version}</version>
                 <scope>import</scope>
                 <type>pom</type>
             </dependency>
@@ -96,7 +96,7 @@ Copy-paste templates for a Guiced JPMS shade module. Replace `<...>` placeholder
             <dependency>
                 <groupId>guiced.net</groupId>
                 <artifactId>bom</artifactId>
-                <version>${guicedee.version}</version>
+                <version>${guiced.version}</version>
                 <scope>import</scope>
                 <type>pom</type>
             </dependency>
@@ -163,7 +163,7 @@ module <MODULE_NAME> {
 <dependency>
     <groupId>guiced.net.services</groupId>
     <artifactId><ARTIFACT_ID></artifactId>
-    <version>${guicedee.version}</version>
+    <version>${guiced.version}</version>
 </dependency>
 ```
 
