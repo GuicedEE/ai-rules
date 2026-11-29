@@ -7,7 +7,7 @@ Pinned skills catalog for the enterprise skills repository. This file provides t
 Skills are organized into two tiers:
 
 - **`skills/.curated/`** — General-purpose, community-quality skills suitable for any project.
-- **`skills/.system/`** — Project-specific skills for the GuicedEE / JWebMP / ActivityMaster ecosystem.
+- **`skills/.system/`** — Project-specific skills for the Guiced / JWebMP / ActivityMaster ecosystem.
 
 Each skill is a self-contained folder with a required `SKILL.md` (YAML frontmatter + Markdown instructions) and optional `agents/`, `references/`, `scripts/`, and `assets/` subdirectories.
 
@@ -76,7 +76,7 @@ General-purpose skills available to any project:
 
 ## System Skills
 
-Project-specific skills for the GuicedEE / JWebMP / ActivityMaster ecosystem:
+Project-specific skills for the Guiced / JWebMP / ActivityMaster ecosystem:
 
 ### Platform & Tooling
 
@@ -92,7 +92,7 @@ Project-specific skills for the GuicedEE / JWebMP / ActivityMaster ecosystem:
 | `activitymaster` | `skills/.system/activitymaster/SKILL.md` | FSDM services and user-scoped plugins: Mail, Wallet, Payments, Documents, Conversations, Marketplace, separate product loading, consent, revocation and stateless persistence |
 | `entityassist` | `skills/.system/entityassist/SKILL.md` | CRTP entities, fluent query builder, reactive CRUD with Mutiny |
 
-### GuicedEE
+### Guiced
 
 | Skill | Path | Use for |
 |-------|------|---------|
@@ -102,7 +102,7 @@ Project-specific skills for the GuicedEE / JWebMP / ActivityMaster ecosystem:
 | `guicedee-client` | `skills/.system/guicedee-client/SKILL.md` | Runtime context, lifecycle SPI contracts, and environment configuration |
 | `guicedee-cloud-app` | `skills/.system/guicedee-cloud-app/SKILL.md` | Multi-module cloud app scaffolding/audit (parent + BOM + service modules + observability stack) |
 | `guicedee-config` | `skills/.system/guicedee-config/SKILL.md` | MicroProfile Config |
-| `guicedee-creator` | `skills/.system/guicedee-creator/SKILL.md` | GuicedEE project scaffolding and baseline verification |
+| `guicedee-creator` | `skills/.system/guicedee-creator/SKILL.md` | Guiced project scaffolding and baseline verification |
 | `guicedee-health` | `skills/.system/guicedee-health/SKILL.md` | MicroProfile Health |
 | `guicedee-inject` | `skills/.system/guicedee-inject/SKILL.md` | Guice DI with classpath scanning and lifecycle |
 | `guicedee-installer` | `skills/.system/guicedee-installer/SKILL.md` | Module installation and retrofit |

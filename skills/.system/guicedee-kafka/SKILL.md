@@ -1,13 +1,13 @@
 ---
 name: guicedee-kafka
-description: "Configure GuicedEE Kafka topics, consumers, publishers, connections, offsets, and partition lifecycle handling."
+description: "Configure Guiced Kafka topics, consumers, publishers, connections, offsets, and partition lifecycle handling."
 metadata:
-  short-description: Annotation-driven Kafka messaging inside GuicedEE
+  short-description: Annotation-driven Kafka messaging inside Guiced
 ---
 
-# GuicedEE Kafka
+# Guiced Kafka
 
-Annotation-driven Apache Kafka integration for GuicedEE using the Vert.x Kafka client.
+Annotation-driven Apache Kafka integration for Guiced using the Vert.x Kafka client.
 
 ## Core Concept
 

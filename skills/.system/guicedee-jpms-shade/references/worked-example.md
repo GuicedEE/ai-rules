@@ -1,6 +1,6 @@
 # Worked Example: graphql-java + java-dataloader
 
-The GuicedEE `graphql` module (`com.guicedee.vertx.graphql`) required two automatic modules pulled
+The Guiced `graphql` module (`com.guicedee.vertx.graphql`) required two automatic modules pulled
 transitively by `io.vertx:vertx-web-graphql`:
 - `com.graphqljava` (from `com.graphql-java:graphql-java`)
 - `org.dataloader` (from `com.graphql-java:java-dataloader`)
@@ -53,7 +53,7 @@ Because the shades reuse the upstream Automatic-Module-Name verbatim, the descri
 only the POM dependency wiring changed, swapping automatic JARs for named modules.
 
 ## Runtime gotcha caught by the GraphQL tests (relocated Guava → java.logging)
-First pass compiled and `jar --describe-module` was clean, but the GuicedEE `graphql` module tests
+First pass compiled and `jar --describe-module` was clean, but the Guiced `graphql` module tests
 failed at runtime with:
 ```
 IllegalAccessError: class graphql.com.google.common.collect.Platform (in module com.graphqljava)
@@ -63,7 +63,7 @@ does not read module java.logging
 graphql-java relocates Guava under `graphql.com.google.*`, and `Platform` uses
 `java.util.logging.Logger`. As an automatic module graphql-java implicitly read every module; as a
 named module it does not. Fix: add `requires java.logging;` to the `com.graphqljava` module-info,
-rebuild the shade, reinstall. The GuicedEE graphql suite then went 7/7, and the ActivityMaster cerial
+rebuild the shade, reinstall. The Guiced graphql suite then went 7/7, and the ActivityMaster cerial
 GraphQL integration test (real DB) passed 4/4. Lesson: ALWAYS run the consumer integration tests
 after shading — compile-time checks cannot catch missing JDK `requires` for relocated code.
 

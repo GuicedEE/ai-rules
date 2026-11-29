@@ -1,6 +1,6 @@
 # Cloud App Templates
 
-Copy-ready templates for a multi-module GuicedEE cloud application. Placeholders:
+Copy-ready templates for a multi-module Guiced cloud application. Placeholders:
 `<group>` (e.g. `world.ne1`), `<platform>` artifactId (e.g. `platform`),
 `<svc>` service artifactId (e.g. `service-registry`), `<module.name>` JPMS name
 (e.g. `world.ne1.serviceregistry`).

@@ -1,17 +1,17 @@
 ---
 name: guicedee-hazelcast
-description: "Configure GuicedEE Hazelcast clustering, distributed data structures, Vert.x cluster managers, and JCache."
+description: "Configure Guiced Hazelcast clustering, distributed data structures, Vert.x cluster managers, and JCache."
 metadata:
-  short-description: Annotation-driven Hazelcast clustering inside GuicedEE
+  short-description: Annotation-driven Hazelcast clustering inside Guiced
 ---
 
-# GuicedEE Hazelcast
+# Guiced Hazelcast
 
-Annotation-driven Hazelcast integration for GuicedEE using Vert.x 5 Hazelcast Cluster Manager.
+Annotation-driven Hazelcast integration for Guiced using Vert.x 5 Hazelcast Cluster Manager.
 
 ## Core Concept
 
-Declare intentional server or client configuration with annotations or configuration SPIs. GuicedEE discovers it through ClassGraph, prepares it before Vert.x starts, and owns its lifecycle. Adding the dependency alone starts neither a cluster member nor a client.
+Declare intentional server or client configuration with annotations or configuration SPIs. Guiced discovers it through ClassGraph, prepares it before Vert.x starts, and owns its lifecycle. Adding the dependency alone starts neither a cluster member nor a client.
 
 ## Required Flow
 

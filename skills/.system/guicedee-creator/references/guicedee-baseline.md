@@ -1,6 +1,6 @@
-# GuicedEE baseline for new modules
+# Guiced baseline for new modules
 
-Use this baseline when creating a new GuicedEE Maven module.
+Use this baseline when creating a new Guiced Maven module.
 
 ## Maven wrapper (Maven 4)
 Create/update `.mvn/wrapper/maven-wrapper.properties` with a Maven 4 distribution URL, for example:
@@ -23,7 +23,7 @@ distributionUrl=https://dlcdn.apache.org/maven/maven-4/4.0.0-rc-5/binaries/apach
 </properties>
 ```
 
-### GuicedEE BOM import
+### Guiced BOM import
 ```xml
 <dependencyManagement>
     <dependencies>
@@ -186,7 +186,7 @@ Use the process wrapper only for executable mains. Embedded applications and tes
 
 ## Lifecycle SPI customization (optional but strict when used)
 
-Use the GuicedEE lifecycle SPI interfaces when you need to alter startup/injection behavior:
+Use the Guiced lifecycle SPI interfaces when you need to alter startup/injection behavior:
 
 - `com.guicedee.client.services.lifecycle.IGuicePreStartup`
   - Runs before Guice module injection and can use Vert.x 5 runtime state.

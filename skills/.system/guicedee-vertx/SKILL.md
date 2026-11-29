@@ -1,15 +1,15 @@
 ---
 name: guicedee-vertx
-description: "Build GuicedEE Vert.x event-bus consumers, publishers, codecs, verticles, clustering, and reactive runtime extensions."
+description: "Build Guiced Vert.x event-bus consumers, publishers, codecs, verticles, clustering, and reactive runtime extensions."
 ---
 
-# GuicedEE Vert.x
+# Guiced Vert.x
 
-Wire Vert.x 5 into the GuicedEE lifecycle with zero manual bootstrap.
+Wire Vert.x 5 into the Guiced lifecycle with zero manual bootstrap.
 
 ## Core Concept
 
-Production Vert.x starts through the GuicedEE lifecycle SPI; use the injected instance for application work. The web module's `ManagedHttpListenerGroup` intentionally owns a separate runtime for isolated listeners; use its provider SPI rather than duplicating that lifecycle. Explicit instances are also appropriate in isolated runtime fixtures:
+Production Vert.x starts through the Guiced lifecycle SPI; use the injected instance for application work. The web module's `ManagedHttpListenerGroup` intentionally owns a separate runtime for isolated listeners; use its provider SPI rather than duplicating that lifecycle. Explicit instances are also appropriate in isolated runtime fixtures:
 
 ```
 IGuiceContext.instance().inject()
@@ -29,7 +29,7 @@ IGuiceContext.instance().inject();
 
 ## Dependency ownership
 
-Resolve Vert.x through the GuicedEE BOM chain. `bom/Versioner/pom.xml` owns `vertx.version` (5.2.1 in the reviewed checkout); `bom` imports `vertx-bom`, so consumers should not hard-pin individual Vert.x modules. SmallRye Mutiny Vert.x bindings have their own version train; their version number is not the Vert.x release number. Check the effective POM and resolved dependency tree, including Netty and shaded wrappers, when upgrading. Source compilation alone does not verify the packaged runtime or cluster/socket compatibility.
+Resolve Vert.x through the Guiced BOM chain. `bom/Versioner/pom.xml` owns `vertx.version` (5.2.1 in the reviewed checkout); `bom` imports `vertx-bom`, so consumers should not hard-pin individual Vert.x modules. SmallRye Mutiny Vert.x bindings have their own version train; their version number is not the Vert.x release number. Check the effective POM and resolved dependency tree, including Netty and shaded wrappers, when upgrading. Source compilation alone does not verify the packaged runtime or cluster/socket compatibility.
 
 ## Required Flow
 
@@ -101,7 +101,7 @@ publisher.publishLocal(order); // local-only broadcast
 
 - An incidental Hazelcast dependency does not activate clustering. Resolve `VERTX_CLUSTER_ENABLED`, intentional server configuration, and `ClusterVertxConfigurator.enabled()` before calling `buildClustered()`. Disabled mode must start an ordinary Vert.x instance without creating a member or client.
 - `VertxConfigurator.options(VertxOptions)` customizes the one shared options object. Apply all options hooks before attaching that object to the builder once; then compose `builder(VertxBuilder)` hooks. Preserve metrics, event-bus bind/advertised endpoints, and pool sizes together.
-- Startup ordering is metrics `MIN_VALUE + 36`, prepared Hazelcast server configuration `+37`, then Vert.x `+38`. Startup failure must propagate to GuicedEE and roll back partially owned resources.
+- Startup ordering is metrics `MIN_VALUE + 36`, prepared Hazelcast server configuration `+37`, then Vert.x `+38`. Startup failure must propagate to Guiced and roll back partially owned resources.
 - Shutdown uses `IGuicePreDestroy.shutdownSortOrder()`: await Vert.x close at `MAX_VALUE - 200` before owned Hazelcast resources at `MAX_VALUE - 100`. Do not call global Hazelcast shutdown APIs that affect unrelated instances.
 - Commands from a socket execute on its owning node through a local consumer/request. Keep cluster `publish` for intended public broadcasts; changing a shared broadcast bridge to `send` breaks fan-out.
 - Raw and STOMP sockets use `WebSocketBackpressure.close` for a two-second physical transport deadline when a peer stops reading. Preserve request capture before route wrappers; a WebSocket close-handshake timeout alone can wait indefinitely for a blocked close-frame flush.

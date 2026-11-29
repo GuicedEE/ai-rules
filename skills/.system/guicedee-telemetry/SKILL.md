@@ -1,13 +1,13 @@
 ---
 name: guicedee-telemetry
-description: "Instrument GuicedEE with OpenTelemetry spans, W3C context propagation, call scopes, Uni/Future lifecycles, HTTP boundaries, and OTLP export."
+description: "Instrument Guiced with OpenTelemetry spans, W3C context propagation, call scopes, Uni/Future lifecycles, HTTP boundaries, and OTLP export."
 metadata:
-  short-description: OpenTelemetry distributed tracing inside GuicedEE
+  short-description: OpenTelemetry distributed tracing inside Guiced
 ---
 
-# GuicedEE Telemetry
+# Guiced Telemetry
 
-GuicedEE telemetry has two complementary APIs:
+Guiced telemetry has two complementary APIs:
 
 - `@Trace` and `@SpanAttribute` provide Guice AOP method tracing.
 - `GuicedTelemetry` provides the explicit boundary API used by infrastructure modules and clients.
@@ -50,7 +50,7 @@ public class OrdersTelemetryConfig {}
 
 `GuicedTelemetry` exposes `openTelemetry()`, `tracer(String)`, `currentSpan()`, `startSpan(String)`, `startClientSpan(String,String)`, `startServerSpan(String,String,MultiMap)`, `makeCurrent(Span)`, `inject(MultiMap)`, `inject(Map<String,String>)`, `extract(MultiMap)`, and `end(Span,Throwable)`. Both `withSpan` and `finish` accept Mutiny `Uni<T>` and Vert.x `Future<T>`.
 
-For a custom HTTP client, create a `CLIENT` span per subscription, make it current while constructing the request, inject W3C headers, and close it from the asynchronous result. GuicedEE `RestClient` already does this; do not wrap it with another boundary span:
+For a custom HTTP client, create a `CLIENT` span per subscription, make it current while constructing the request, inject W3C headers, and close it from the asynchronous result. Guiced `RestClient` already does this; do not wrap it with another boundary span:
 
 ```java
 return Uni.createFrom().deferred(() -> {
@@ -101,7 +101,7 @@ The following are integration patterns, not claims that every module is already 
 - `persistence`: wrap session acquisition, transaction, query, and flush boundaries in `INTERNAL` spans. Record persistence unit, operation, and bounded query identity. Never record SQL parameters or entity payloads by default.
 - messaging and websocket modules: extract context at ingress, make the consumer span current while dispatching, and inject context for outbound messages.
 
-Boundary modules may use the facade directly. They must preserve the existing GuicedEE module graph and keep telemetry optional unless the module intentionally adopts a compile-time telemetry dependency. If optional integration is required, use a small SPI and `ServiceLoader` rather than reflection that hides module requirements.
+Boundary modules may use the facade directly. They must preserve the existing Guiced module graph and keep telemetry optional unless the module intentionally adopts a compile-time telemetry dependency. If optional integration is required, use a small SPI and `ServiceLoader` rather than reflection that hides module requirements.
 
 ## AOP tracing
 
@@ -112,7 +112,7 @@ public Uni<Order> place(@SpanAttribute("order.id") String orderId) { ... }
 
 `@Trace` creates an `INTERNAL` span. Class-level `@Trace` traces eligible methods. Parameters and return values annotated with `@SpanAttribute` are recorded; complex values are serialized for diagnostics. AOP requires non-final, non-private methods and packages opened to Guice.
 
-Nested AOP spans inherit the current OpenTelemetry context. The interceptor handles synchronous methods, `Uni`, and Vert.x `Future`, keeping asynchronous spans open until completion or failure and restoring the parent call-scope span afterward. Preserve that parent rather than clearing the trace binding during nested cleanup. GuicedEE `CallScoper` and its Mutiny integrations preserve scope state across Vert.x and `Uni` continuations; boundary code must still make the span current around the operation that creates asynchronous work.
+Nested AOP spans inherit the current OpenTelemetry context. The interceptor handles synchronous methods, `Uni`, and Vert.x `Future`, keeping asynchronous spans open until completion or failure and restoring the parent call-scope span afterward. Preserve that parent rather than clearing the trace binding during nested cleanup. Guiced `CallScoper` and its Mutiny integrations preserve scope state across Vert.x and `Uni` continuations; boundary code must still make the span current around the operation that creates asynchronous work.
 
 ## Testing contract
 
@@ -127,4 +127,4 @@ Run focused module tests from the module directory. Do not use Maven `clean` as 
 - Treat `CallScoper` as JVM-local scope support; it is not distributed propagation by itself.
 - Use stable semantic attributes and bounded cardinality.
 - Do not record authorization credentials, cookies, request bodies, SQL values, or unrestricted exception payloads.
-- Preserve JPMS exports, opens, service descriptors, and the existing GuicedEE dependency direction.
+- Preserve JPMS exports, opens, service descriptors, and the existing Guiced dependency direction.

@@ -1,11 +1,11 @@
 ---
 name: guicedee-creator
-description: "Scaffold new GuicedEE Maven modules with BOM imports, Maven/JDK baselines, and separate JPMS main/test packages."
+description: "Scaffold new Guiced Maven modules with BOM imports, Maven/JDK baselines, and separate JPMS main/test packages."
 ---
 
-# GuicedEE Creator
+# Guiced Creator
 
-Create a new module with GuicedEE baseline constraints and validate them deterministically.
+Create a new module with Guiced baseline constraints and validate them deterministically.
 
 ## Required Flow
 1. Collect inputs: `groupId`, `artifactId`, `moduleName`, and base package.
@@ -13,7 +13,7 @@ Create a new module with GuicedEE baseline constraints and validate them determi
 3. Apply the baseline POM constraints from `references/guicedee-baseline.md`:
    - Maven wrapper pinned to Maven 4
    - Java release/source/target at 25 or higher
-   - GuicedEE BOM import in `dependencyManagement`
+   - Guiced BOM import in `dependencyManagement`
    - Testing stack includes `org.junit.jupiter:junit-jupiter` (`test` scope), JUnit Jupiter `6.0.3+`, and Mockito
 4. Create `module-info.java` for both main and test roots with explicit `requires`/`opens` directives:
    - Test module must `requires` JUnit Jupiter module(s) for the `junit-jupiter` dependency

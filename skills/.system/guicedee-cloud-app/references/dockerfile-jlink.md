@@ -1,6 +1,6 @@
 # jlink Runtime Image + Docker Packaging
 
-Copy-ready templates for packaging a GuicedEE cloud service as a **self-contained
+Copy-ready templates for packaging a Guiced cloud service as a **self-contained
 jlink runtime image** and shipping it in a minimal Alpine container. Replace the
 `<placeholders>`:
 
@@ -41,7 +41,7 @@ it and links a complete runtime image into `target/maven-jlink/default`.
     <description>
         Self-contained custom runtime image for the <svc> application. The
         maven-jlink-plugin links the application module and all of its (fully
-        modular) GuicedEE runtime dependencies into a single image with a
+        modular) Guiced runtime dependencies into a single image with a
         baked-in launcher. The Dockerfile copies the image and runs bin/<name>.
     </description>
 

@@ -9,7 +9,7 @@ metadata:
 
 Helps install skills. Default sources include:
 - OpenAI skills: `https://github.com/openai/skills` (`skills/.curated`, and optionally `skills/.system`)
-- GuicedEE rules skills: `https://github.com/GuicedEE/ai-rules` (`skills/.curated`, and optionally `skills/.system`)
+- Guiced rules skills: `https://github.com/GuicedEE/ai-rules` (`skills/.curated`, and optionally `skills/.system`)
 
 Users can still provide any other GitHub repo/path.
 
@@ -42,7 +42,7 @@ All of these scripts use network, so when running in the sandbox, request escala
 - Example (OpenAI only): `scripts/list-skills.py --source openai`
 - Example (include system paths): `scripts/list-skills.py --include-system`
 - `scripts/install-skill-from-defaults.py <skill-name> [<skill-name> ...]`
-- Example (GuicedEE only): `scripts/install-skill-from-defaults.py --source guicedee <skill-name>`
+- Example (Guiced only): `scripts/install-skill-from-defaults.py --source guicedee <skill-name>`
 - Example (curated only): `scripts/install-skill-from-defaults.py --curated-only <skill-name>`
 - `scripts/install-skill-from-github.py --repo <owner>/<repo> --path <path/to/skill> [<path/to/skill> ...]`
 - `scripts/install-skill-from-github.py --url https://github.com/<owner>/<repo>/tree/<ref>/<path>`

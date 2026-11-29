@@ -1,6 +1,6 @@
 # Consumers & Publishers
 
-Detailed API reference for event-bus consumers and publishers in GuicedEE Vert.x.
+Detailed API reference for event-bus consumers and publishers in Guiced Vert.x.
 
 ## Consumer Details
 
@@ -146,7 +146,7 @@ Standard Vert.x types (`String`, `JsonObject`, `JsonArray`, `Buffer`, primitives
 
 Ensure DTO packages are opened to `tools.jackson.databind`.
 
-> **Vert.x JSON uses the GuicedEE Jackson 3 mapper.** The module registers an
+> **Vert.x JSON uses the Guiced Jackson 3 mapper.** The module registers an
 > `io.vertx.core.spi.JsonFactory` (`GuicedVertxJsonFactory`, lowest `order()`) backed by the
 > shared `DefaultObjectMapper`. All Vert.x JSON — `Json.encode`/`decode`,
 > `JsonObject.mapTo`/`mapFrom`, and event-bus payloads — flows through that single Jackson 3

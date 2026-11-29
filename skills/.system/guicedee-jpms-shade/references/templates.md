@@ -1,6 +1,6 @@
 # Templates
 
-Copy-paste templates for a GuicedEE JPMS shade module. Replace `<...>` placeholders.
+Copy-paste templates for a Guiced JPMS shade module. Replace `<...>` placeholders.
 
 ## Contents
 - Shade module `pom.xml`
@@ -181,7 +181,7 @@ module <MODULE_NAME> {
 
 ## Consumer module rewire
 
-In the GuicedEE module's `pom.xml`:
+In the Guiced module's `pom.xml`:
 
 ```xml
 <dependency>

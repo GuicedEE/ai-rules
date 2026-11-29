@@ -94,7 +94,7 @@ Without registration, scanning is unrestricted and may incur a performance penal
 ## Enabling Scanning (required for annotation discovery)
 
 Scanning is **off by default** (`classpathScanning`/`pathScanning` start `false`) and
-**GuicedEE ships no `IGuiceConfigurator` that turns it on** — the application must.
+**Guiced ships no `IGuiceConfigurator` that turns it on** — the application must.
 If nothing enables it, `inject()` never runs `loadScanner()`, the `ScanResult` carries
 no class/annotation/package info, and annotation-driven discovery silently finds
 **nothing** (REST `@Path`, service-registry `@RegisteredService`, OpenAPI, etc. all

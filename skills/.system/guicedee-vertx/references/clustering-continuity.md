@@ -11,7 +11,7 @@ This reference records behavior verified in DevSuite and NE1 Core on 2026-10-04 
 | Startup failure and ordered rollback | `GuiceContext`, `IGuicePreDestroy.shutdownSortOrder()` |
 | Owned client/member and JCache annotation resolver | `HazelcastClientProvider`, `HazelcastBinderGuice`, owned caching provider |
 | HTTP request capture and physical socket close | `VertxWebServerPostStartup`, `WebSocketBackpressure` |
-| Raw group consumers and socket context cleanup | GuicedEE WebSocket group registry and connection handler |
+| Raw group consumers and socket context cleanup | Guiced WebSocket group registry and connection handler |
 | Owner-local commands and private replies/storage | `OwnerLocalCommandIngress`, Angular incoming consumer |
 | Protected STOMP policy and connection cleanup | `StompServerHandlerConfigurator`, `BoundedStompSocket` |
 | Ordinary public broadcast | JWebMP STOMP bridge, `StompEventBusPublisher` |
@@ -46,7 +46,7 @@ The injected `HazelcastInstance` resolves a running owned client first, otherwis
 | Intended shared `dataReturns` or public group update | Existing cluster publish/fan-out |
 | Protected application destination | Verified identity and session-bound capability checks before subscribe/send |
 
-Retain the normal JWebMP `/toStomp/<group>` publish bridge. Raw GuicedEE WebSocket groups use their own unprefixed addresses. Do not change the common bridge to point-to-point `send` to fix one private command path.
+Retain the normal JWebMP `/toStomp/<group>` publish bridge. Raw Guiced WebSocket groups use their own unprefixed addresses. Do not change the common bridge to point-to-point `send` to fix one private command path.
 
 Ingress caps concurrent commands at 32 per connection, body at 1 MiB, and request timeout at ten seconds. Reject transactional commands and reply addresses absent from that connection's registered subscriptions. Replace a claimed `stomp-session` with the actual server connection session.
 

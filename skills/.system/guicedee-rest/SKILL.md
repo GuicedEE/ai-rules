@@ -1,13 +1,13 @@
 ---
 name: guicedee-rest
-description: "Build GuicedEE Jakarta REST endpoints with parameter binding, content negotiation, Guice resources, and Vert.x routing."
+description: "Build Guiced Jakarta REST endpoints with parameter binding, content negotiation, Guice resources, and Vert.x routing."
 metadata:
-  short-description: Jakarta REST (JAX-RS) services on Vert.x inside GuicedEE
+  short-description: Jakarta REST (JAX-RS) services on Vert.x inside Guiced
 ---
 
-# GuicedEE REST
+# Guiced REST
 
-Lightweight Jakarta REST (JAX-RS) adapter for Vert.x 5 with full GuicedEE integration.
+Lightweight Jakarta REST (JAX-RS) adapter for Vert.x 5 with full Guiced integration.
 
 ## Core Concept
 
@@ -51,7 +51,7 @@ Annotate your classes with standard `@Path`, `@GET`, `@POST`, etc. — routes ar
        }
    }
    ```
-4. Bootstrap GuicedEE — routes are registered automatically:
+4. Bootstrap Guiced — routes are registered automatically:
    ```java
    IGuiceContext.registerModuleForScanning.add("my.app");
    IGuiceContext.instance().getConfig()
@@ -84,7 +84,7 @@ IGuiceContext.instance().inject()
 ## Return Types
 
 Methods can return:
-- Plain objects (serialized to JSON via the GuicedEE **Jackson 3** `DefaultObjectMapper`)
+- Plain objects (serialized to JSON via the Guiced **Jackson 3** `DefaultObjectMapper`)
 - `Uni<T>` for reactive composition
 - `Future<T>` for Vert.x futures
 - `void` for fire-and-forget operations

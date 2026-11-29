@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate GuicedEE module baseline constraints."""
+"""Validate Guiced module baseline constraints."""
 
 from __future__ import annotations
 
@@ -326,7 +326,7 @@ def check_bootstrap_main(project_root: Path, expected_module_name: str | None) -
         return False, "Missing bootstrap main class with static void main(...) under src/main/java."
 
     summary: list[str] = [
-        "Found main method(s), but none match required GuicedEE bootstrap pattern:"
+        "Found main method(s), but none match required Guiced bootstrap pattern:"
     ]
     for java_file, issues in failures:
         rel = java_file.relative_to(project_root)
@@ -609,9 +609,9 @@ def validate(project_root: Path, expected_module_name: str | None) -> list[str]:
         checks.append(f"Java baseline is {release_raw} (>= 25).")
 
     if has_guicedee_bom_import(pom_root):
-        checks.append("Found GuicedEE BOM import (guiced.net:bom, type=pom, scope=import).")
+        checks.append("Found Guiced BOM import (guiced.net:bom, type=pom, scope=import).")
     else:
-        errors.append("Missing GuicedEE BOM import in dependencyManagement.")
+        errors.append("Missing Guiced BOM import in dependencyManagement.")
 
     ok, message = check_testing_stack(pom_root, properties)
     (checks if ok else errors).append(message)
@@ -691,7 +691,7 @@ def validate(project_root: Path, expected_module_name: str | None) -> list[str]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Validate GuicedEE creator baseline.")
+    parser = argparse.ArgumentParser(description="Validate Guiced creator baseline.")
     parser.add_argument(
         "--project-root",
         default=".",

@@ -22,7 +22,7 @@ The runtime accepts existing `IComponentHierarchyBase<?, ?>` trees or ordinary J
 }
 ```
 
-`JavaComponentIO` registers `JWebMPJacksonModule` through `IJsonRepresentation.registerModule()` and delegates to `IComponentBase.from()`. Nested children use the existing concrete-class discriminator contract. This path invokes component constructors but does not start GuicedEE. JSON fidelity is governed by JWebMP's serialization/deserialization contract; an in-memory export can preserve additional state omitted from JSON. A hosting editor owns its exposed component catalog and source configuration.
+`JavaComponentIO` registers `JWebMPJacksonModule` through `IJsonRepresentation.registerModule()` and delegates to `IComponentBase.from()`. Nested children use the existing concrete-class discriminator contract. This path invokes component constructors but does not start Guiced. JSON fidelity is governed by JWebMP's serialization/deserialization contract; an in-memory export can preserve additional state omitted from JSON. A hosting editor owns its exposed component catalog and source configuration.
 
 ## Generate and save
 
@@ -98,4 +98,4 @@ Run `com.jwebmp.java.generator.JavaGeneratorBootstrap` with the generator/compon
 design.json package.name ClassName output-source-root
 ```
 
-Both modes emit factories without bootstrapping GuicedEE. A zero-argument invocation is an explicit host bootstrap. The first mode uses component JSON; the second uses a saved internal design. No Git publication occurs.
+Both modes emit factories without bootstrapping Guiced. A zero-argument invocation is an explicit host bootstrap. The first mode uses component JSON; the second uses a saved internal design. No Git publication occurs.

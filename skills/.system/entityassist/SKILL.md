@@ -7,7 +7,7 @@ metadata:
 
 # EntityAssist Reactive
 
-CRTP-first reactive persistence toolkit for GuicedEE services with Hibernate Reactive 7 and Mutiny.
+CRTP-first reactive persistence toolkit for Guiced services with Hibernate Reactive 7 and Mutiny.
 
 ## Workflow references
 

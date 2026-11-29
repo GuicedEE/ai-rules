@@ -1,4 +1,4 @@
 interface:
-  display_name: "GuicedEE Cloud App"
-  short_description: "Scaffold a multi-module GuicedEE cloud application"
+  display_name: "Guiced Cloud App"
+  short_description: "Scaffold a multi-module Guiced cloud application"
   default_prompt: "Use $guicedee-cloud-app to scaffold the parent, BOM, services, and local observability stack for this application."

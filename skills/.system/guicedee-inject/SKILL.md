@@ -1,9 +1,9 @@
 ---
 name: guicedee-inject
-description: "Bootstrap or debug GuicedEE scanning, Guice injection, lifecycle hooks, module registration, logging, and job pools."
+description: "Bootstrap or debug Guiced scanning, Guice injection, lifecycle hooks, module registration, logging, and job pools."
 ---
 
-# GuicedEE Inject
+# Guiced Inject
 
 The runtime engine that classpath-scans, creates the Guice injector, and manages the full startup/shutdown lifecycle.
 

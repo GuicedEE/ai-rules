@@ -1,13 +1,13 @@
 ---
 name: guicedee-health
-description: "Implement GuicedEE MicroProfile Health checks, liveness/readiness/startup probes, and health endpoints."
+description: "Implement Guiced MicroProfile Health checks, liveness/readiness/startup probes, and health endpoints."
 metadata:
-  short-description: MicroProfile Health checks with auto-discovery inside GuicedEE
+  short-description: MicroProfile Health checks with auto-discovery inside Guiced
 ---
 
-# GuicedEE Health
+# Guiced Health
 
-Seamless MicroProfile Health integration for GuicedEE using Vert.x 5 Health Checks.
+Seamless MicroProfile Health integration for Guiced using Vert.x 5 Health Checks.
 
 ## Core Concept
 
@@ -35,7 +35,7 @@ Annotate your classes with standard `@Liveness`, `@Readiness`, and `@Startup` �
        requires com.guicedee.health;
    }
    ```
-4. Bootstrap GuicedEE — health endpoints are registered automatically:
+4. Bootstrap Guiced — health endpoints are registered automatically:
    ```java
    IGuiceContext.registerModuleForScanning.add("my.app");
    IGuiceContext.instance().inject();
@@ -102,7 +102,7 @@ For a separate management port, use `ManagedHttpListenerProvider` from `guicedee
 
 Gate readiness on `VertXPreStartup.ready()`. An unclustered application must not require Hazelcast peers. A clustered application additionally checks the running owned member and its explicitly configured application quorum; liveness describes process health separately.
 
-Core's continuity implementation is one application example: planned data-member count defaults to three, permits 2–64, and requires `floor(N / 2) + 1` observed members. Two planned nodes therefore require both nodes and do not retain majority availability after one loss. These numbers are Core policy, not defaults to impose on every GuicedEE application. Membership observations include failure-detection delay; describe that limit rather than claiming instantaneous partition exclusion.
+Core's continuity implementation is one application example: planned data-member count defaults to three, permits 2–64, and requires `floor(N / 2) + 1` observed members. Two planned nodes therefore require both nodes and do not retain majority availability after one loss. These numbers are Core policy, not defaults to impose on every Guiced application. Membership observations include failure-detection delay; describe that limit rather than claiming instantaneous partition exclusion.
 
 Verify before startup, after destruction, failed join, quorum loss, and quorum restoration. Readiness probes must preserve the application's existing persistence authority; Core's database boundary remains SELECT-only without locking reads or grant changes.
 

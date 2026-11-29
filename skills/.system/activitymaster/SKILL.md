@@ -98,7 +98,7 @@ ActivityMaster is a comprehensive enterprise platform built on:
 - **FSDM Domain Services** — Enterprise, Address, Events, Arrangements, ResourceItem, InvolvedParty, Classification, Rules, Products
 - **Reactive Persistence** — Hibernate Reactive 7 + PostgreSQL
 - **Async Workflows** — Vert.x 5 event-driven architecture
-- **GuicedEE DI** — Dependency injection with lifecycle hooks
+- **Guiced DI** — Dependency injection with lifecycle hooks
 - **JAX-RS REST** — Jakarta REST adapters; plugin/domain success awaits authorization, relationships, security, audit and commit
 - **GraphQL** — SDL-first schema federation via `IGraphQLSchemaProvider` SPI
 - **Event Bus** — Vert.x event bus consumers for async operations via `@VertxEventDefinition`
@@ -140,7 +140,7 @@ ActivityMaster is a comprehensive enterprise platform built on:
 - Hibernate Reactive: 7.x
 - Vert.x: 5.x
 - PostgreSQL: 15+
-- GuicedEE: Latest
+- Guiced: Latest
 - Java: 25+
 - License: Apache 2.0
 

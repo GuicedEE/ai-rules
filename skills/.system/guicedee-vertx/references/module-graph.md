@@ -35,7 +35,7 @@ The socket backpressure integration also declares direct (not transitive) `requi
 | `IGuiceModule` | `VertXModule` |
 | `IGuiceConfigurator` | `VertxClassScanConfig` |
 | `VerticleStartup` | `VertxConsumersStartup` |
-| `io.vertx.core.spi.JsonFactory` | `GuicedVertxJsonFactory` (routes all Vert.x JSON through the GuicedEE Jackson 3 mapper) |
+| `io.vertx.core.spi.JsonFactory` | `GuicedVertxJsonFactory` (routes all Vert.x JSON through the Guiced Jackson 3 mapper) |
 
 ## SPI Consumed (user-implementable)
 

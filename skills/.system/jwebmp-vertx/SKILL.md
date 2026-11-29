@@ -7,7 +7,7 @@ metadata:
 
 # JWebMP Vert.x
 
-Portable connector between JWebMP and Vert.x 5, powered by GuicedEE.
+Portable connector between JWebMP and Vert.x 5, powered by Guiced.
 
 ## Core Features
 
@@ -29,7 +29,7 @@ Portable connector between JWebMP and Vert.x 5, powered by GuicedEE.
 public class HomePage extends Page<HomePage> { }
 ```
 
-### 2. Start GuicedEE
+### 2. Start Guiced
 
 ```java
 IGuiceContext.instance().inject();
@@ -128,7 +128,7 @@ Bound by default in `JWebMPVertxBinder`.
 
 ## Cluster delivery and private commands
 
-Keep the default JWebMP STOMP bridge's `publish("/toStomp/" + groupName, message)` for intentional broadcasts. Raw GuicedEE WebSocket groups use their existing unprefixed group addresses; these are distinct integrations. Cluster `publish` remains best-effort fan-out, without durable replay or exactly-once effects.
+Keep the default JWebMP STOMP bridge's `publish("/toStomp/" + groupName, message)` for intentional broadcasts. Raw Guiced WebSocket groups use their existing unprefixed group addresses; these are distinct integrations. Cluster `publish` remains best-effort fan-out, without durable replay or exactly-once effects.
 
 Angular's `OwnerLocalCommandIngress` handles `/toBus/incoming` on the socket-owning node using a local-only request and local consumer. Apply `StompServerHandlerConfigurator` policy first; deliver command replies directly to the requesting connection's registered subscription. Browser GUID/`RequestContextId` provide correlation only; protected subscriptions and commands require verified identity and server-session-bound authorization.
 
@@ -222,7 +222,7 @@ public void process() {
 
 ## Jackson Configuration
 
-Vert.x `DatabindCodec` mapper aligned with GuicedEE:
+Vert.x `DatabindCodec` mapper aligned with Guiced:
 - Quoted field names
 - Single-quote tolerance
 - Null handling

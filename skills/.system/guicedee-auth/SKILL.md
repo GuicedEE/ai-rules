@@ -1,13 +1,13 @@
 ---
 name: guicedee-auth
-description: "Configure GuicedEE authentication providers, authorization annotations, and custom auth SPIs for REST and reactive services."
+description: "Configure Guiced authentication providers, authorization annotations, and custom auth SPIs for REST and reactive services."
 metadata:
-  short-description: Authentication and authorization providers for GuicedEE with Vert.x 5
+  short-description: Authentication and authorization providers for Guiced with Vert.x 5
 ---
 
-# GuicedEE Auth
+# Guiced Auth
 
-Annotation-driven, opt-in authentication and authorization for GuicedEE using Vert.x 5 auth modules.
+Annotation-driven, opt-in authentication and authorization for Guiced using Vert.x 5 auth modules.
 
 ## Architecture
 

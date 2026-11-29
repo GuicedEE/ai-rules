@@ -1,13 +1,13 @@
 ---
 name: guicedee-swagger-ui
-description: "Add the browsable Swagger UI to a GuicedEE application's generated OpenAPI specification."
+description: "Add the browsable Swagger UI to a Guiced application's generated OpenAPI specification."
 metadata:
-  short-description: Browsable Swagger UI for GuicedEE REST APIs
+  short-description: Browsable Swagger UI for Guiced REST APIs
 ---
 
-# GuicedEE Swagger UI
+# Guiced Swagger UI
 
-Browsable Swagger UI for the GuicedEE / Vert.x stack.
+Browsable Swagger UI for the Guiced / Vert.x stack.
 
 ## Core Concept
 
@@ -33,7 +33,7 @@ Add the dependency and a fully functional Swagger UI is mounted at `/swagger/` a
        requires com.guicedee.openapi; // for spec generation
    }
    ```
-3. Bootstrap GuicedEE — Swagger UI is available automatically:
+3. Bootstrap Guiced — Swagger UI is available automatically:
    ```java
    IGuiceContext.registerModuleForScanning.add("my.app");
    IGuiceContext.instance().inject();

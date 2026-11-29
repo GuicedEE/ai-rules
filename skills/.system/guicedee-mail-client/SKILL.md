@@ -1,13 +1,13 @@
 ---
 name: guicedee-mail-client
-description: "Configure GuicedEE SMTP connections and MailService for email, attachments, TLS, and DKIM."
+description: "Configure Guiced SMTP connections and MailService for email, attachments, TLS, and DKIM."
 metadata:
-  short-description: Annotation-driven SMTP mail client inside GuicedEE
+  short-description: Annotation-driven SMTP mail client inside Guiced
 ---
 
-# GuicedEE Mail Client
+# Guiced Mail Client
 
-Annotation-driven SMTP mail client for GuicedEE using the Vert.x Mail Client.
+Annotation-driven SMTP mail client for Guiced using the Vert.x Mail Client.
 
 ## Core Concept
 

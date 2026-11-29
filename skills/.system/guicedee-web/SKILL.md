@@ -1,13 +1,13 @@
 ---
 name: guicedee-web
-description: "Configure GuicedEE Vert.x HTTP/HTTPS servers, routers, middleware, TLS, and server configurator SPIs."
+description: "Configure Guiced Vert.x HTTP/HTTPS servers, routers, middleware, TLS, and server configurator SPIs."
 metadata:
-  short-description: Reactive HTTP/HTTPS server bootstrap with Vert.x inside GuicedEE
+  short-description: Reactive HTTP/HTTPS server bootstrap with Vert.x inside Guiced
 ---
 
-# GuicedEE Web
+# Guiced Web
 
-Reactive HTTP/HTTPS server bootstrap for GuicedEE applications using Vert.x 5.
+Reactive HTTP/HTTPS server bootstrap for Guiced applications using Vert.x 5.
 
 ## Core Concept
 
@@ -16,7 +16,7 @@ Provides the `Router`, `HttpServer`, and `BodyHandler` plumbing that higher-leve
 ## Required Flow
 
 1. Add `guiced.net:web` dependency.
-2. Bootstrap GuicedEE — the web server starts automatically:
+2. Bootstrap Guiced — the web server starts automatically:
    ```java
    IGuiceContext.registerModuleForScanning.add("my.app");
    IGuiceContext.instance().inject();

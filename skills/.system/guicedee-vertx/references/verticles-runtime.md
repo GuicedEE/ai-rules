@@ -110,7 +110,7 @@ And in `META-INF/services/com.guicedee.vertx.spi.VertxConfigurator`.
 
 ### `ClusterVertxConfigurator` — add a cluster manager
 
-Extends `VertxConfigurator`. Implement `getClusterManager()` and an explicit activation gate. The default `enabled()` is `true` for compatibility with intentional custom cluster managers; GuicedEE's Hazelcast integration resolves its own configuration gate. Reuse prepared configuration or an owned member:
+Extends `VertxConfigurator`. Implement `getClusterManager()` and an explicit activation gate. The default `enabled()` is `true` for compatibility with intentional custom cluster managers; Guiced's Hazelcast integration resolves its own configuration gate. Reuse prepared configuration or an owned member:
 
 ```java
 public class HazelcastConfig implements ClusterVertxConfigurator {

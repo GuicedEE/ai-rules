@@ -1,17 +1,17 @@
 ---
 name: guicedee-webservices
-description: "Build GuicedEE SOAP/JAX-WS services with CXF, WSDL bindings, interceptors, MTOM, and WS-Security."
+description: "Build Guiced SOAP/JAX-WS services with CXF, WSDL bindings, interceptors, MTOM, and WS-Security."
 metadata:
-  short-description: SOAP web services with Apache CXF conventions inside GuicedEE
+  short-description: SOAP web services with Apache CXF conventions inside Guiced
 ---
 
-# GuicedEE Web Services
+# Guiced Web Services
 
-SOAP web services using Apache CXF conventions inside GuicedEE.
+SOAP web services using Apache CXF conventions inside Guiced.
 
 ## Core Concept
 
-Build SOAP services using standard JAX-WS annotations (`@WebService`, `@WebMethod`, `@WebParam`, `@WebResult`) and configure endpoints, bindings, interceptors, and WS-Security in the same way you would with CXF. Works alongside GuicedEE Vert.x Web and REST/OpenAPI modules.
+Build SOAP services using standard JAX-WS annotations (`@WebService`, `@WebMethod`, `@WebParam`, `@WebResult`) and configure endpoints, bindings, interceptors, and WS-Security in the same way you would with CXF. Works alongside Guiced Vert.x Web and REST/OpenAPI modules.
 
 ## Required Flow
 

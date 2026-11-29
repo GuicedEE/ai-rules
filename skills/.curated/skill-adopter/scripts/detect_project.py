@@ -54,7 +54,7 @@ STACK_SIGNALS = {
     "guicedee": {
         "grep_files": ["pom.xml", "module-info.java"],
         "pattern": r"com\.guicedee",
-        "label": "GuicedEE",
+        "label": "Guiced",
     },
     "jwebmp": {
         "grep_files": ["pom.xml", "module-info.java"],

@@ -1,17 +1,17 @@
 ---
 name: guicedee-jpms-shade
-description: "Wrap non-modular JARs as GuicedEE JPMS service modules for jlink, including shade/moditect setup, BOM registration, and consumers."
+description: "Wrap non-modular JARs as Guiced JPMS service modules for jlink, including shade/moditect setup, BOM registration, and consumers."
 ---
 
-# GuicedEE JPMS Shade
+# Guiced JPMS Shade
 
 Turn an automatic-module dependency into a proper, named JPMS module published as a
-`guiced.net.services` artifact, then make the consuming GuicedEE module require the
+`guiced.net.services` artifact, then make the consuming Guiced module require the
 shaded module instead of the automatic one. This yields a clean `jlink` image (no automatic
 modules on the module path).
 
 ## When This Applies
-- A GuicedEE module `requires <some.automatic.module>` that resolves to a plain JAR.
+- A Guiced module `requires <some.automatic.module>` that resolves to a plain JAR.
 - `jlink` / `jpms` rejects or warns about automatic modules.
 - Goal: a fully-named module graph for a reliable runtime image.
 
@@ -67,7 +67,7 @@ Use the exact templates in `references/templates.md`.
 - Optionally document the mapping table in `GuicedEE/services/services.md`.
 
 ### 5. Rewire the consuming module
-In the GuicedEE module that used the automatic module:
+In the Guiced module that used the automatic module:
 - Exclude the upstream automatic artifact(s) from whatever transitively brought them in
   (e.g. exclude `com.graphql-java:graphql-java` from `io.vertx:vertx-web-graphql`).
 - Add a dependency on the new `guiced.net.services:<artifactId>`.

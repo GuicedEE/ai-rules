@@ -160,10 +160,10 @@ For a new or substantially revised skill, consider the actual requests it should
 
 Create those resources only when their concrete benefit justifies them. If the user has already explained the task clearly, proceed without requesting additional examples.
 
-### GuicedEE repository destinations
+### Guiced repository destinations
 
-When authoring in the GuicedEE ai-rules repository, keep skills under `skills/`: use
-`.system/` for GuicedEE, ActivityMaster, EntityAssist, and JWebMP ecosystem skills and
+When authoring in the Guiced ai-rules repository, keep skills under `skills/`: use
+`.system/` for Guiced, ActivityMaster, EntityAssist, and JWebMP ecosystem skills and
 `.curated/` for general-purpose skills. Preserve an existing skill's location. Apply these
 repository defaults only when the user has not requested another destination.
 

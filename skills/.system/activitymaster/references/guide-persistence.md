@@ -187,7 +187,7 @@ enterpriseService.createEnterprise(enterprise)
 
 ## Database Configuration
 
-### GuicedEE DatabaseModule
+### Guiced DatabaseModule
 
 ```java
 @EntityManager(value = "activityMaster", defaultEm = true)

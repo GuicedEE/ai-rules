@@ -1,13 +1,13 @@
 ---
 name: guicedee-ibmmq
-description: "Configure GuicedEE IBM MQ/JMS connections, queue/topic consumers and publishers, transactions, and lifecycle handling."
+description: "Configure Guiced IBM MQ/JMS connections, queue/topic consumers and publishers, transactions, and lifecycle handling."
 metadata:
-  short-description: Annotation-driven IBM MQ messaging inside GuicedEE
+  short-description: Annotation-driven IBM MQ messaging inside Guiced
 ---
 
-# GuicedEE IBM MQ
+# Guiced IBM MQ
 
-Annotation-driven IBM MQ integration for GuicedEE using the IBM MQ JMS client (com.ibm.mq.allclient).
+Annotation-driven IBM MQ integration for Guiced using the IBM MQ JMS client (com.ibm.mq.allclient).
 
 ## Core Concept
 

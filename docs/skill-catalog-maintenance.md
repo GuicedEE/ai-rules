@@ -21,7 +21,7 @@ At verification time, the
 still contained the older guide. Compare versions before importing; a GitHub download is not
 automatically newer than the installed system bundle.
 
-Local adaptations retain the GuicedEE `.curated`/`.system` destination convention and provide a
+Local adaptations retain the Guiced `.curated`/`.system` destination convention and provide a
 valid UI short description and an explicit `$skill-creator` default prompt. Existing licenses,
 icons, dependency declarations, and invocation policies are preserved. The installed Codex system
 copy and IDE/plugin-managed copies are not patched by this repository maintenance workflow.

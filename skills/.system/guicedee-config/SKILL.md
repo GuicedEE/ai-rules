@@ -1,13 +1,13 @@
 ---
 name: guicedee-config
-description: "Inject MicroProfile Config values in GuicedEE with SmallRye, custom sources/converters, profiles, and ConfigProperty."
+description: "Inject MicroProfile Config values in Guiced with SmallRye, custom sources/converters, profiles, and ConfigProperty."
 metadata:
-  short-description: MicroProfile Config with SmallRye Config inside GuicedEE
+  short-description: MicroProfile Config with SmallRye Config inside Guiced
 ---
 
-# GuicedEE Config
+# Guiced Config
 
-MicroProfile Config implementation for GuicedEE using SmallRye Config and Google Guice.
+MicroProfile Config implementation for Guiced using SmallRye Config and Google Guice.
 
 ## Core Concept
 

@@ -1,13 +1,13 @@
 ---
 name: guicedee-rest-client
-description: "Make outbound GuicedEE REST calls with typed RestClient/Endpoint bindings, authentication, and service-registry resolution."
+description: "Make outbound Guiced REST calls with typed RestClient/Endpoint bindings, authentication, and service-registry resolution."
 metadata:
-  short-description: Annotation-driven REST client with Vert.x WebClient inside GuicedEE
+  short-description: Annotation-driven REST client with Vert.x WebClient inside Guiced
 ---
 
-# GuicedEE REST Client
+# Guiced REST Client
 
-Annotation-driven REST client using the Vert.x 5 WebClient, fully managed by GuicedEE.
+Annotation-driven REST client using the Vert.x 5 WebClient, fully managed by Guiced.
 
 ## Core Concept
 

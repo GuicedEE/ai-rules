@@ -1,13 +1,13 @@
 ---
 name: guicedee-persistence
-description: "Configure GuicedEE DatabaseModule, Hibernate Reactive session factories, persistence units, and multiple databases."
+description: "Configure Guiced DatabaseModule, Hibernate Reactive session factories, persistence units, and multiple databases."
 metadata:
-  short-description: Reactive JPA persistence with Hibernate Reactive inside GuicedEE
+  short-description: Reactive JPA persistence with Hibernate Reactive inside Guiced
 ---
 
-# GuicedEE Persistence
+# Guiced Persistence
 
-Reactive JPA persistence using Hibernate Reactive 4.x, Hibernate ORM 7.x, and Vert.x 5 SQL clients, managed by the GuicedEE lifecycle. Resolve exact versions from `Versioner` and `HibernateBOM`; ORM and Reactive use different release numbers.
+Reactive JPA persistence using Hibernate Reactive 4.x, Hibernate ORM 7.x, and Vert.x 5 SQL clients, managed by the Guiced lifecycle. Resolve exact versions from `Versioner` and `HibernateBOM`; ORM and Reactive use different release numbers.
 
 ## Core Concept
 

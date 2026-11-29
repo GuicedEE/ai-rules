@@ -1,13 +1,13 @@
 ---
 name: guicedee-openapi
-description: "Generate and serve GuicedEE OpenAPI specs from Jakarta REST resources and Swagger annotations."
+description: "Generate and serve Guiced OpenAPI specs from Jakarta REST resources and Swagger annotations."
 metadata:
-  short-description: OpenAPI 3.1 spec generation and serving inside GuicedEE
+  short-description: OpenAPI 3.1 spec generation and serving inside Guiced
 ---
 
-# GuicedEE OpenAPI
+# Guiced OpenAPI
 
-Automatic OpenAPI 3.1 spec generation and serving for the GuicedEE / Vert.x stack.
+Automatic OpenAPI 3.1 spec generation and serving for the Guiced / Vert.x stack.
 
 ## Core Concept
 
@@ -54,7 +54,7 @@ Add the dependency, annotate your Jakarta REST resources with **Swagger annotati
        requires com.guicedee.openapi;
    }
    ```
-4. Bootstrap GuicedEE with annotation scanning enabled (see `guicedee-inject`). Await asynchronous loading before probing endpoints:
+4. Bootstrap Guiced with annotation scanning enabled (see `guicedee-inject`). Await asynchronous loading before probing endpoints:
    ```java
    IGuiceContext.registerModuleForScanning.add("my.app");
    IGuiceContext.instance().getConfig()

@@ -300,5 +300,5 @@ Version managed by JWebMP BOM.
 
 - Module: `com.jwebmp.core`
 - Java: 25+
-- Dependencies: JWebMP Client, GuicedEE, Vert.x 5, Jackson
+- Dependencies: JWebMP Client, Guiced, Vert.x 5, Jackson
 - License: Apache 2.0

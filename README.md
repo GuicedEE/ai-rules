@@ -15,7 +15,7 @@ AIRules/
     `-- .system/           # 78 ecosystem and tooling skills
         |-- activitymaster/
         |-- entityassist/
-        |-- guicedee-*/    # 29 GuicedEE skills
+        |-- guicedee-*/    # 29 Guiced skills
         |-- jwebmp-*/      # 45 JWebMP skills, including website aside routing
         |-- skill-creator/
         `-- skill-installer/
@@ -87,7 +87,7 @@ provides the portable plugin catalog. Generated client indexes are
 `.agents/plugins/marketplace.json` (Codex). Per-skill `apm.yml` and
 `.claude-plugin/plugin.json` files expose each canonical skill without duplicating
 its instructions, scripts or references. Version 2.4.0 aligns this initial
-marketplace metadata with the GuicedEE release.
+marketplace metadata with the Guiced release.
 
 After adding or changing a skill, regenerate and validate with Python/PyYAML and APM:
 
@@ -116,7 +116,7 @@ Host projects reference skills from the submodule. Do not place project-specific
 Use the **skill-installer** skill to install skills into `$CODEX_HOME/skills/`:
 
 ```bash
-# List available skills (curated from both OpenAI and GuicedEE sources)
+# List available skills (curated from both OpenAI and Guiced sources)
 python skills/.system/skill-installer/scripts/list-skills.py
 
 # Install a curated skill by name
@@ -198,7 +198,7 @@ General-purpose skills suitable for any project:
 
 ### System Skills (`.system/`)
 
-Project-specific skills for the GuicedEE ecosystem:
+Project-specific skills for the Guiced ecosystem:
 
 | Skill | Description |
 |-------|-------------|
@@ -210,7 +210,7 @@ Project-specific skills for the GuicedEE ecosystem:
 | [guicedee-client](skills/.system/guicedee-client/SKILL.md) | Runtime context, lifecycle SPI contracts, and environment configuration |
 | [guicedee-cloud-app](skills/.system/guicedee-cloud-app/SKILL.md) | Multi-module cloud app scaffolding/audit (parent + BOM + service modules + observability stack) |
 | [guicedee-config](skills/.system/guicedee-config/SKILL.md) | MicroProfile Config |
-| [guicedee-creator](skills/.system/guicedee-creator/SKILL.md) | GuicedEE project scaffolding and baseline verification |
+| [guicedee-creator](skills/.system/guicedee-creator/SKILL.md) | Guiced project scaffolding and baseline verification |
 | [guicedee-hazelcast](skills/.system/guicedee-hazelcast/SKILL.md) | Hazelcast clustering, Vert.x cluster manager, JCache, distributed data structures |
 | [guicedee-health](skills/.system/guicedee-health/SKILL.md) | MicroProfile Health |
 | [guicedee-ibmmq](skills/.system/guicedee-ibmmq/SKILL.md) | IBM MQ messaging (JMS 3.0, queues, topics, transacted sessions, durable subscriptions) |
@@ -287,7 +287,7 @@ Project-specific skills for the GuicedEE ecosystem:
 The 2026-09-12 refresh imports changes to 26 existing skills and adds
 `azure-access-and-exposure-audit` and `jwebmp-website-aside-routing` from the global
 `~/.agents/skills/` collection. The repository now contains **118 skills: 39 curated
-and 79 system**. ActivityMaster lifecycle/resource guidance, GuicedEE runtime and
+and 79 system**. ActivityMaster lifecycle/resource guidance, Guiced runtime and
 REST contracts, EntityAssist session guidance, and WebAwesome component APIs are
 included in the refresh.
 

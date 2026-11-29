@@ -1,5 +1,5 @@
 interface:
-  display_name: "GuicedEE REST Client"
-  short_description: "Typed reactive REST clients for GuicedEE"
-  default_prompt: "Use $guicedee-rest-client to declare @Endpoint REST clients with authentication, path parameters, and reactive Uni responses in my GuicedEE module."
+  display_name: "Guiced REST Client"
+  short_description: "Typed reactive REST clients for Guiced"
+  default_prompt: "Use $guicedee-rest-client to declare @Endpoint REST clients with authentication, path parameters, and reactive Uni responses in my Guiced module."
 

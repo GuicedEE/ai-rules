@@ -1,11 +1,11 @@
 name: guicedee-ai-rules
 version: 2.4.0
-description: Reusable enterprise development skills for GuicedEE, JWebMP, EntityAssist
+description: Reusable enterprise development skills for Guiced, JWebMP, EntityAssist
   and ActivityMaster.
 license: Apache-2.0
 marketplace:
   owner:
-    name: GuicedEE
+    name: Guiced
     url: https://github.com/GuicedEE
   outputs:
     claude: {}
@@ -259,14 +259,14 @@ marketplace:
     version: 2.4.0
     category: Development
   - name: guicedee-auth
-    description: Configure GuicedEE authentication providers, authorization annotations,
+    description: Configure Guiced authentication providers, authorization annotations,
       and custom auth SPIs for REST and reactive services.
     source: ./skills/.system/guicedee-auth
     version: 2.4.0
     category: Development
   - name: guicedee-cdi
     description: Bridge Jakarta CDI annotations, scopes, BeanManager lookups, and
-      CDI libraries into GuicedEE's Guice container.
+      CDI libraries into Guiced's Guice container.
     source: ./skills/.system/guicedee-cdi
     version: 2.4.0
     category: Development
@@ -277,157 +277,157 @@ marketplace:
     version: 2.4.0
     category: Development
   - name: guicedee-client
-    description: Implement GuicedEE lifecycle/SPIs, IGuiceContext, call scopes, and
+    description: Implement Guiced lifecycle/SPIs, IGuiceContext, call scopes, and
       Environment configuration without depending on the full runtime.
     source: ./skills/.system/guicedee-client
     version: 2.4.0
     category: Development
   - name: guicedee-cloud-app
-    description: Scaffold GuicedEE cloud applications with parent/BOM/service modules
+    description: Scaffold Guiced cloud applications with parent/BOM/service modules
       and a local observability stack.
     source: ./skills/.system/guicedee-cloud-app
     version: 2.4.0
     category: Development
   - name: guicedee-config
-    description: Inject MicroProfile Config values in GuicedEE with SmallRye, custom
+    description: Inject MicroProfile Config values in Guiced with SmallRye, custom
       sources/converters, profiles, and ConfigProperty.
     source: ./skills/.system/guicedee-config
     version: 2.4.0
     category: Development
   - name: guicedee-creator
-    description: Scaffold new GuicedEE Maven modules with BOM imports, Maven/JDK baselines,
+    description: Scaffold new Guiced Maven modules with BOM imports, Maven/JDK baselines,
       and separate JPMS main/test packages.
     source: ./skills/.system/guicedee-creator
     version: 2.4.0
     category: Development
   - name: guicedee-hazelcast
-    description: Configure GuicedEE Hazelcast clustering, distributed data structures,
+    description: Configure Guiced Hazelcast clustering, distributed data structures,
       Vert.x cluster managers, and JCache.
     source: ./skills/.system/guicedee-hazelcast
     version: 2.4.0
     category: Development
   - name: guicedee-health
-    description: Implement GuicedEE MicroProfile Health checks, liveness/readiness/startup
+    description: Implement Guiced MicroProfile Health checks, liveness/readiness/startup
       probes, and health endpoints.
     source: ./skills/.system/guicedee-health
     version: 2.4.0
     category: Development
   - name: guicedee-ibmmq
-    description: Configure GuicedEE IBM MQ/JMS connections, queue/topic consumers
+    description: Configure Guiced IBM MQ/JMS connections, queue/topic consumers
       and publishers, transactions, and lifecycle handling.
     source: ./skills/.system/guicedee-ibmmq
     version: 2.4.0
     category: Development
   - name: guicedee-inject
-    description: Bootstrap or debug GuicedEE scanning, Guice injection, lifecycle
+    description: Bootstrap or debug Guiced scanning, Guice injection, lifecycle
       hooks, module registration, logging, and job pools.
     source: ./skills/.system/guicedee-inject
     version: 2.4.0
     category: Development
   - name: guicedee-installer
-    description: Retrofit existing Maven modules with GuicedEE BOMs, Maven/JDK baselines,
+    description: Retrofit existing Maven modules with Guiced BOMs, Maven/JDK baselines,
       and JPMS main/test boundaries.
     source: ./skills/.system/guicedee-installer
     version: 2.4.0
     category: Development
   - name: guicedee-jpms-shade
-    description: Wrap non-modular JARs as GuicedEE JPMS service modules for jlink,
+    description: Wrap non-modular JARs as Guiced JPMS service modules for jlink,
       including shade/moditect setup, BOM registration, and consumers.
     source: ./skills/.system/guicedee-jpms-shade
     version: 2.4.0
     category: Development
   - name: guicedee-jwt
-    description: Bridge Vert.x authentication to MicroProfile JWT in GuicedEE, inject
+    description: Bridge Vert.x authentication to MicroProfile JWT in Guiced, inject
       Claim values, and propagate JWT context.
     source: ./skills/.system/guicedee-jwt
     version: 2.4.0
     category: Development
   - name: guicedee-kafka
-    description: Configure GuicedEE Kafka topics, consumers, publishers, connections,
+    description: Configure Guiced Kafka topics, consumers, publishers, connections,
       offsets, and partition lifecycle handling.
     source: ./skills/.system/guicedee-kafka
     version: 2.4.0
     category: Development
   - name: guicedee-mail-client
-    description: Configure GuicedEE SMTP connections and MailService for email, attachments,
+    description: Configure Guiced SMTP connections and MailService for email, attachments,
       TLS, and DKIM.
     source: ./skills/.system/guicedee-mail-client
     version: 2.4.0
     category: Development
   - name: guicedee-metrics
-    description: Instrument GuicedEE with MicroProfile/Vert.x metrics, custom counters/timers,
+    description: Instrument Guiced with MicroProfile/Vert.x metrics, custom counters/timers,
       and Prometheus reporting.
     source: ./skills/.system/guicedee-metrics
     version: 2.4.0
     category: Development
   - name: guicedee-openapi
-    description: Generate and serve GuicedEE OpenAPI specs from Jakarta REST resources
+    description: Generate and serve Guiced OpenAPI specs from Jakarta REST resources
       and Swagger annotations.
     source: ./skills/.system/guicedee-openapi
     version: 2.4.0
     category: Development
   - name: guicedee-persistence
-    description: Configure GuicedEE DatabaseModule, Hibernate Reactive session factories,
+    description: Configure Guiced DatabaseModule, Hibernate Reactive session factories,
       persistence units, and multiple databases.
     source: ./skills/.system/guicedee-persistence
     version: 2.4.0
     category: Development
   - name: guicedee-rabbitmq
-    description: Configure GuicedEE RabbitMQ exchanges, queues, connections, consumers,
+    description: Configure Guiced RabbitMQ exchanges, queues, connections, consumers,
       publishers, and delivery options.
     source: ./skills/.system/guicedee-rabbitmq
     version: 2.4.0
     category: Development
   - name: guicedee-rest
-    description: Build GuicedEE Jakarta REST endpoints with parameter binding, content
+    description: Build Guiced Jakarta REST endpoints with parameter binding, content
       negotiation, Guice resources, and Vert.x routing.
     source: ./skills/.system/guicedee-rest
     version: 2.4.0
     category: Development
   - name: guicedee-rest-client
-    description: Make outbound GuicedEE REST calls with typed RestClient/Endpoint
+    description: Make outbound Guiced REST calls with typed RestClient/Endpoint
       bindings, authentication, and service-registry resolution.
     source: ./skills/.system/guicedee-rest-client
     version: 2.4.0
     category: Development
   - name: guicedee-service-registry
-    description: Register GuicedEE services by name, resolve their URLs and aliases,
+    description: Register Guiced services by name, resolve their URLs and aliases,
       and configure health-aware service discovery.
     source: ./skills/.system/guicedee-service-registry
     version: 2.4.0
     category: Development
   - name: guicedee-swagger-ui
-    description: Add the browsable Swagger UI to a GuicedEE application's generated
+    description: Add the browsable Swagger UI to a Guiced application's generated
       OpenAPI specification.
     source: ./skills/.system/guicedee-swagger-ui
     version: 2.4.0
     category: Development
   - name: guicedee-telemetry
-    description: Instrument GuicedEE with OpenTelemetry spans, W3C context propagation,
+    description: Instrument Guiced with OpenTelemetry spans, W3C context propagation,
       call scopes, Uni/Future lifecycles, HTTP boundaries, and OTLP export.
     source: ./skills/.system/guicedee-telemetry
     version: 2.4.0
     category: Development
   - name: guicedee-vertx
-    description: Build GuicedEE Vert.x event-bus consumers, publishers, codecs, verticles,
+    description: Build Guiced Vert.x event-bus consumers, publishers, codecs, verticles,
       clustering, and reactive runtime extensions.
     source: ./skills/.system/guicedee-vertx
     version: 2.4.0
     category: Development
   - name: guicedee-web
-    description: Configure GuicedEE Vert.x HTTP/HTTPS servers, routers, middleware,
+    description: Configure Guiced Vert.x HTTP/HTTPS servers, routers, middleware,
       TLS, and server configurator SPIs.
     source: ./skills/.system/guicedee-web
     version: 2.4.0
     category: Development
   - name: guicedee-webservices
-    description: Build GuicedEE SOAP/JAX-WS services with CXF, WSDL bindings, interceptors,
+    description: Build Guiced SOAP/JAX-WS services with CXF, WSDL bindings, interceptors,
       MTOM, and WS-Security.
     source: ./skills/.system/guicedee-webservices
     version: 2.4.0
     category: Development
   - name: guicedee-websockets
-    description: Implement GuicedEE WebSocket receivers, action routing, call-scoped
+    description: Implement Guiced WebSocket receivers, action routing, call-scoped
       connections, groups, and broadcasts.
     source: ./skills/.system/guicedee-websockets
     version: 2.4.0

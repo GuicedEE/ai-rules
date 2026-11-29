@@ -53,7 +53,7 @@ The store resolves a Vert.x `io.vertx.ext.mongo.MongoClient` **lazily** from the
 bound the store is **disabled** and every read/write transparently falls back to relational storage —
 deployments that do not use JSON resource items never need a MongoDB instance.
 
-Bind the client with a GuicedEE persistence `MongoModule` (subclass it, provide a `MongoConnectionInfo`,
+Bind the client with a Guiced persistence `MongoModule` (subclass it, provide a `MongoConnectionInfo`,
 register as an `IGuiceModule` SPI). ActivityMaster ships `ActivityMasterMongoModule` (logical name
 `activityMaster`), which is **opt-in** via `MONGO_*` environment variables; `enabled()` returns `false`
 unless one of `MONGO_ENABLED` / `MONGO_URL` / `MONGO_HOST` is set.

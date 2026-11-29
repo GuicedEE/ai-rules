@@ -1,9 +1,9 @@
 ---
 name: guicedee-installer
-description: "Retrofit existing Maven modules with GuicedEE BOMs, Maven/JDK baselines, and JPMS main/test boundaries."
+description: "Retrofit existing Maven modules with Guiced BOMs, Maven/JDK baselines, and JPMS main/test boundaries."
 ---
 
-# GuicedEE Installer
+# Guiced Installer
 
 Upgrade an existing module to the same baseline expected by `guicedee-creator`.
 
@@ -11,7 +11,7 @@ Upgrade an existing module to the same baseline expected by `guicedee-creator`.
 1. Inspect current project state (`pom.xml`, wrapper files, source roots, module-info files).
 2. Patch `pom.xml` to align with `references/retrofit-checklist.md`:
    - Java baseline set to 25+
-   - GuicedEE BOM imported in `dependencyManagement`
+   - Guiced BOM imported in `dependencyManagement`
    - Enforcer rules for Maven 4 and Java 25+
    - Testing baseline includes `org.junit.jupiter:junit-jupiter` (`test` scope), JUnit Jupiter `6.0.3+`, and Mockito
 3. Ensure Maven wrapper points to Maven 4 (`.mvn/wrapper/maven-wrapper.properties`).

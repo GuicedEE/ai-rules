@@ -1,17 +1,17 @@
 ---
 name: guicedee-client
-description: "Implement GuicedEE lifecycle/SPIs, IGuiceContext, call scopes, and Environment configuration without depending on the full runtime."
+description: "Implement Guiced lifecycle/SPIs, IGuiceContext, call scopes, and Environment configuration without depending on the full runtime."
 metadata:
-  short-description: GuicedEE client SPI contracts and lifecycle interfaces
+  short-description: Guiced client SPI contracts and lifecycle interfaces
 ---
 
-# GuicedEE Client
+# Guiced Client
 
-The client SPI library — defines the contracts that all GuicedEE modules program against without pulling in the full runtime.
+The client SPI library — defines the contracts that all Guiced modules program against without pulling in the full runtime.
 
 ## Core Concept
 
-This library provides the interfaces and annotations for the GuicedEE lifecycle. Application code and library modules depend on `client` to register hooks, access the injector, and define scoping — without coupling to the runtime engine in `inject`.
+This library provides the interfaces and annotations for the Guiced lifecycle. Application code and library modules depend on `client` to register hooks, access the injector, and define scoping — without coupling to the runtime engine in `inject`.
 
 ## Required Flow
 

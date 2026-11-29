@@ -1,13 +1,13 @@
 ---
 name: guicedee-jwt
-description: "Bridge Vert.x authentication to MicroProfile JWT in GuicedEE, inject Claim values, and propagate JWT context."
+description: "Bridge Vert.x authentication to MicroProfile JWT in Guiced, inject Claim values, and propagate JWT context."
 metadata:
-  short-description: MicroProfile JWT Auth bridge for GuicedEE with Vert.x 5
+  short-description: MicroProfile JWT Auth bridge for Guiced with Vert.x 5
 ---
 
-# GuicedEE MicroProfile JWT
+# Guiced MicroProfile JWT
 
-Bridges the MicroProfile JWT Auth specification to Vert.x 5 JWT authentication inside GuicedEE.
+Bridges the MicroProfile JWT Auth specification to Vert.x 5 JWT authentication inside Guiced.
 
 ## Core Concept
 

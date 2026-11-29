@@ -1,13 +1,13 @@
 ---
 name: guicedee-websockets
-description: "Implement GuicedEE WebSocket receivers, action routing, call-scoped connections, groups, and broadcasts."
+description: "Implement Guiced WebSocket receivers, action routing, call-scoped connections, groups, and broadcasts."
 metadata:
-  short-description: WebSocket messaging with action-based routing inside GuicedEE
+  short-description: WebSocket messaging with action-based routing inside Guiced
 ---
 
-# GuicedEE WebSockets
+# Guiced WebSockets
 
-Lightweight RFC 6455 WebSocket support for GuicedEE using Vert.x 5.
+Lightweight RFC 6455 WebSocket support for Guiced using Vert.x 5.
 
 ## Core Concept
 
@@ -41,7 +41,7 @@ Connections are call-scoped, messages are dispatched through an action-based rec
            with my.app.ChatReceiver;
    }
    ```
-4. Bootstrap GuicedEE — WebSocket server starts automatically:
+4. Bootstrap Guiced — WebSocket server starts automatically:
    ```java
    IGuiceContext.registerModuleForScanning.add("my.app");
    IGuiceContext.instance().inject();

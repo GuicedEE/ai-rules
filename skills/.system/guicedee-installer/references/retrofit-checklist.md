@@ -1,6 +1,6 @@
-# GuicedEE retrofit checklist
+# Guiced retrofit checklist
 
-Use this checklist when converting an existing project to GuicedEE baseline.
+Use this checklist when converting an existing project to Guiced baseline.
 
 ## 1) Maven and Java baseline
 - Ensure `.mvn/wrapper/maven-wrapper.properties` exists and points to Maven 4 (`apache-maven-4` in distribution URL).
@@ -12,7 +12,7 @@ Use this checklist when converting an existing project to GuicedEE baseline.
   - `requireMavenVersion` with `[4,)`
   - `requireJavaVersion` with `[25,)`
 
-## 2) GuicedEE BOM import
+## 2) Guiced BOM import
 Add under `dependencyManagement`:
 
 ```xml

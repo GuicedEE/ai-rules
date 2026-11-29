@@ -413,5 +413,5 @@ public class InlineScript implements ScriptProvider {
 
 - Module: `com.jwebmp.client`
 - Java: 25+
-- Dependencies: GuicedEE Client, Jackson, UADetector
+- Dependencies: Guiced Client, Jackson, UADetector
 - License: Apache 2.0

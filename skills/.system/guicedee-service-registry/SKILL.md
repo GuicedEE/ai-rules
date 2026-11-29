@@ -1,11 +1,11 @@
 ---
 name: guicedee-service-registry
-description: "Register GuicedEE services by name, resolve their URLs and aliases, and configure health-aware service discovery."
+description: "Register Guiced services by name, resolve their URLs and aliases, and configure health-aware service discovery."
 metadata:
   short-description: Named service registry with health-aware resolution
 ---
 
-# GuicedEE Service Registry
+# Guiced Service Registry
 
 Named service registry with health monitoring — register, discover, and resolve services by simple name.
 

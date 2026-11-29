@@ -32,7 +32,7 @@ Scan the target project root for:
 | Signal | Look for |
 |--------|----------|
 | Java / Maven | `pom.xml`, `module-info.java` |
-| GuicedEE | `com.guicedee` in `pom.xml` or `module-info.java` |
+| Guiced | `com.guicedee` in `pom.xml` or `module-info.java` |
 | JWebMP | `com.jwebmp` in `pom.xml` or `module-info.java` |
 | EntityAssist | `com.entityassist` in `pom.xml` or `module-info.java` |
 | ActivityMaster | `activitymaster` modules in `pom.xml` |
@@ -65,7 +65,7 @@ Use the enterprise skills catalog (`skills.md` at the repository root, or scan `
 | Detected stack | Skills to include |
 |----------------|-------------------|
 | Any project | `git-commit-helper`, `code-reviewer`, `systematic-debugging` |
-| GuicedEE | All `guicedee-*` skills matching detected modules |
+| Guiced | All `guicedee-*` skills matching detected modules |
 | JWebMP | All `jwebmp-*` skills matching detected plugins |
 | EntityAssist | `entityassist` |
 | ActivityMaster | `activitymaster`, `entityassist` |

@@ -1,13 +1,13 @@
 ---
 name: guicedee-cdi
-description: "Bridge Jakarta CDI annotations, scopes, BeanManager lookups, and CDI libraries into GuicedEE's Guice container."
+description: "Bridge Jakarta CDI annotations, scopes, BeanManager lookups, and CDI libraries into Guiced's Guice container."
 metadata:
-  short-description: Jakarta CDI annotation bridge for GuicedEE / Guice
+  short-description: Jakarta CDI annotation bridge for Guiced / Guice
 ---
 
-# GuicedEE CDI
+# Guiced CDI
 
-Lightweight Jakarta CDI bridge for GuicedEE applications.
+Lightweight Jakarta CDI bridge for Guiced applications.
 
 ## Core Concept
 
@@ -38,7 +38,7 @@ Maps CDI annotations (`@Inject`, `@Named`, `@ApplicationScoped`, `@Qualifier`) t
        requires com.guicedee.cdi;
    }
    ```
-5. Bootstrap GuicedEE — CDI module loads automatically:
+5. Bootstrap Guiced — CDI module loads automatically:
    ```java
    IGuiceContext.registerModuleForScanning.add("my.app");
    IGuiceContext.instance().inject();

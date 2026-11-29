@@ -1,6 +1,6 @@
 name: guicedee-swagger-ui
 version: 2.4.0
-description: Add the browsable Swagger UI to a GuicedEE application's generated OpenAPI
+description: Add the browsable Swagger UI to a Guiced application's generated OpenAPI
   specification.
 license: Apache-2.0
 dependencies: {}

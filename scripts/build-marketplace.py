@@ -31,9 +31,9 @@ def main():
         plugin.write_text(json.dumps(dict(name=name, version=VERSION, description=description,
                                          license="Apache-2.0", skills=["./"]), indent=2) + "\n", encoding="utf-8")
     marketplace = dict(name="guicedee-ai-rules", version=VERSION,
-                       description="Reusable enterprise development skills for GuicedEE, JWebMP, EntityAssist and ActivityMaster.",
+                       description="Reusable enterprise development skills for Guiced, JWebMP, EntityAssist and ActivityMaster.",
                        license="Apache-2.0",
-                       marketplace=dict(owner=dict(name="GuicedEE", url="https://github.com/GuicedEE"),
+                       marketplace=dict(owner=dict(name="Guiced", url="https://github.com/GuicedEE"),
                                         outputs=dict(claude={}, codex={}), packages=packages))
     (ROOT / "apm.yml").write_text(yaml.safe_dump(marketplace, sort_keys=False), encoding="utf-8")
     index = dict(name=marketplace["name"], owner=marketplace["marketplace"]["owner"],

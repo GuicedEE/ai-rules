@@ -1,11 +1,11 @@
 ---
 name: guicedee-metrics
-description: "Instrument GuicedEE with MicroProfile/Vert.x metrics, custom counters/timers, and Prometheus reporting."
+description: "Instrument Guiced with MicroProfile/Vert.x metrics, custom counters/timers, and Prometheus reporting."
 metadata:
-  short-description: Application metrics with Prometheus and Dropwizard inside GuicedEE
+  short-description: Application metrics with Prometheus and Dropwizard inside Guiced
 ---
 
-# GuicedEE Metrics
+# Guiced Metrics
 
 Production-ready application metrics using Vert.x 5 Dropwizard Metrics and the MicroProfile Metrics 5.1 API.
 
@@ -44,7 +44,7 @@ Annotate your methods with standard `@Counted`, `@Timed`, and custom `@MetricMet
        opens my.app.services to com.google.guice;
    }
    ```
-5. Bootstrap GuicedEE — metrics start automatically:
+5. Bootstrap Guiced — metrics start automatically:
    ```java
    IGuiceContext.registerModuleForScanning.add("my.app");
    IGuiceContext.instance().inject();
@@ -60,7 +60,7 @@ Increments a monotonic counter each invocation. Place on method or class (applie
 Measures execution time with quantile snapshots (p50, p75, p95, p98, p99, p999).
 
 ### `@MetricMethod`
-Custom GuicedEE annotation. Increments a named counter. If the method returns a numeric type, the counter value is returned instead.
+Custom Guiced annotation. Increments a named counter. If the method returns a numeric type, the counter value is returned instead.
 
 ## Configuration
 

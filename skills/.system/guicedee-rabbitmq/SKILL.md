@@ -1,13 +1,13 @@
 ---
 name: guicedee-rabbitmq
-description: "Configure GuicedEE RabbitMQ exchanges, queues, connections, consumers, publishers, and delivery options."
+description: "Configure Guiced RabbitMQ exchanges, queues, connections, consumers, publishers, and delivery options."
 metadata:
-  short-description: Annotation-driven RabbitMQ messaging inside GuicedEE
+  short-description: Annotation-driven RabbitMQ messaging inside Guiced
 ---
 
-# GuicedEE RabbitMQ
+# Guiced RabbitMQ
 
-Annotation-driven RabbitMQ integration for GuicedEE using the Vert.x RabbitMQ client.
+Annotation-driven RabbitMQ integration for Guiced using the Vert.x RabbitMQ client.
 
 ## Core Concept
 

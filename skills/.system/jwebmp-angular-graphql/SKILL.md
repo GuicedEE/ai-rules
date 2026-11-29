@@ -105,7 +105,7 @@ public class NotificationSubscription implements INgGraphQLClient<NotificationSu
 
 ## Authoring a new operation client
 
-1. Create a class implementing `INgGraphQLClient<Self>` in a package scanned by GuicedEE.
+1. Create a class implementing `INgGraphQLClient<Self>` in a package scanned by Guiced.
 2. Add `@NgGraphQL` with the `operation` text and matching `operationType`.
 3. For typed results, set `responseType` to an `INgDataType` class and use `responseArray` for lists.
 4. Add repeatable `@NgGraphQLVariable` for defaults.

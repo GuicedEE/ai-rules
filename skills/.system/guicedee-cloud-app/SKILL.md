@@ -1,13 +1,13 @@
 ---
 name: guicedee-cloud-app
-description: "Scaffold GuicedEE cloud applications with parent/BOM/service modules and a local observability stack."
+description: "Scaffold Guiced cloud applications with parent/BOM/service modules and a local observability stack."
 metadata:
-  short-description: Multi-module GuicedEE cloud application structure
+  short-description: Multi-module Guiced cloud application structure
 ---
 
-# GuicedEE Cloud Application
+# Guiced Cloud Application
 
-Lay out a **deployable, observable GuicedEE platform** as a Maven multi-module
+Lay out a **deployable, observable Guiced platform** as a Maven multi-module
 project. This skill owns the *project-level* topology (aggregator → BOM → service
 modules → observability). For scaffolding a single module's `pom.xml` +
 `module-info.java`, defer to **`guicedee-creator`**; for retrofitting an existing
@@ -23,7 +23,7 @@ module, use **`guicedee-installer`**.
 ├── <service-a>/                 feature service module (packaging: jar)
 │   ├── pom.xml                  parent = platform; deps are version-less
 │   └── src/main/java/
-│       ├── module-info.java     requires the GuicedEE feature modules
+│       ├── module-info.java     requires the Guiced feature modules
 │       ├── <App>.java           main() → GuiceApplication.run(...)
 │       ├── <PlatformConfig>.java @TelemetryOptions + @MetricsOptions
 │   │   ├── rest/                @Path resources (@Trace/@Counted/@Timed)
@@ -51,7 +51,7 @@ module, use **`guicedee-installer`**.
    live. Import `guiced.net:bom` and the testing BOM; add JWebMP or ActivityMaster BOMs only when those frameworks are used (scope `import`, type `pom`). Importing a BOM imports dependency management, not its properties, plugins, or ordinary dependencies.
 3. **Service module** (`<svc>/pom.xml`, packaging `jar`): `<parent>` is the
    platform POM; dependencies are **version-less** (resolved by the BOM). Each
-   GuicedEE feature is one `guiced.net:<artifact>` dependency.
+   Guiced feature is one `guiced.net:<artifact>` dependency.
 
 See `references/cloud-app-templates.md` for complete, copy-ready POM, docker-compose,
 and Java templates.
@@ -167,7 +167,7 @@ Key conventions captured in `references/cloud-app-templates.md`:
 Package a service as a **self-contained custom runtime image** with a dedicated
 **`packaging: jlink`** module — never hand-assemble a JRE + a loose module path
 of jars. The `maven-jlink-plugin` links the JDK modules **and** the application
-module plus every (fully modular) GuicedEE runtime dependency into one image
+module plus every (fully modular) Guiced runtime dependency into one image
 with a baked-in launcher; there are **no separate jars** to ship.
 
 ```
