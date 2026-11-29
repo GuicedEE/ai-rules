@@ -147,7 +147,7 @@ page.getAside().add(new RouterOutlet<>("aside"));
 `WaSplit` (two-pane split), and `WaFlank` (icon+content flank layout) all implement
 `GapCapable`/`SpaceTokenCapable` — use `.setGap(PageSize.Medium)` and friends.
 See the `jwebmp-website-aside-routing` skill for the full `WaPage` main+aside
-router-outlet pattern used by the GuicedEE/JWebMP marketing sites.
+router-outlet pattern used by the Guiced/JWebMP marketing sites.
 
 ## Form controls example
 

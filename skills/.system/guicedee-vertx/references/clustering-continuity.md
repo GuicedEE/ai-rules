@@ -1,6 +1,6 @@
 # Clustering and WebSocket continuity
 
-This reference records behavior verified in DevSuite and NE1 Core on 2026-10-04 using Vert.x 5.2 and GuicedEE/JWebMP 2.0.3-SNAPSHOT. Recheck source, resolved versions, and runtime artifacts when applying it after upgrades. The framework behavior below is reusable; Core's topology, capacity limits, and authentication fixtures are application-specific examples.
+This reference records behavior verified in DevSuite and NE1 Core on 2026-10-04 using Vert.x 5.2 and Guiced/JWebMP 2.0.3-SNAPSHOT. Recheck source, resolved versions, and runtime artifacts when applying it after upgrades. The framework behavior below is reusable; Core's topology, capacity limits, and authentication fixtures are application-specific examples.
 
 ## Trace owners before changing behavior
 

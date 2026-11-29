@@ -308,7 +308,7 @@
     },
     {
       "name": "guicedee-cerial",
-      "description": "Connect serial devices through GuicedEE/jSerialComm; configure ports, framing, reconnects, and device health.",
+      "description": "Connect serial devices through Guiced/jSerialComm; configure ports, framing, reconnects, and device health.",
       "version": "2.4.0",
       "category": "Development",
       "source": "./skills/.system/guicedee-cerial"

@@ -1,6 +1,6 @@
 ---
 name: guicedee-cerial
-description: "Connect serial devices through GuicedEE/jSerialComm; configure ports, framing, reconnects, and device health."
+description: "Connect serial devices through Guiced/jSerialComm; configure ports, framing, reconnects, and device health."
 metadata:
   short-description: Serial port connectivity with jSerialComm inside Guiced
 ---

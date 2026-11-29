@@ -16,7 +16,7 @@ pattern used by the `GuicedEE/website` and `JWebMP/website` modules.
   persistent aside/sidebar area.
 - Wanting the aside content to automatically switch when the user navigates between
   primary routes, without each page manually managing the aside.
-- Replicating or extending the GuicedEE/JWebMP website navigation/aside architecture in
+- Replicating or extending the Guiced/JWebMP website navigation/aside architecture in
   a new or existing site module.
 
 ## Architecture overview
