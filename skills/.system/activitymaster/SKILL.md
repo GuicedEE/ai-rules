@@ -96,7 +96,7 @@ is stated; skill files can be installed elsewhere without changing these contrac
 
 ActivityMaster is a comprehensive enterprise platform built on:
 - **FSDM Domain Services** — Enterprise, Address, Events, Arrangements, ResourceItem, InvolvedParty, Classification, Rules, Products
-- **Reactive Persistence** — Hibernate Reactive 7 + PostgreSQL
+- **Reactive Persistence** — Hibernate Reactive 5.1 with ORM 8 and PostgreSQL
 - **Async Workflows** — Vert.x 5 event-driven architecture
 - **Guiced DI** — Dependency injection with lifecycle hooks
 - **JAX-RS REST** — Jakarta REST adapters; plugin/domain success awaits authorization, relationships, security, audit and commit
@@ -137,8 +137,7 @@ ActivityMaster is a comprehensive enterprise platform built on:
 ## References
 
 - Core JPMS module: `com.guicedee.activitymaster.fsdm`; client: `com.guicedee.activitymaster.fsdm.client`
-- Hibernate Reactive: 7.x
-- Vert.x: 5.x
+- The Guiced BOM manages Hibernate Reactive, ORM, Vert.x and Mutiny.
 - PostgreSQL: 15+
 - Guiced: Latest
 - Java: 25+

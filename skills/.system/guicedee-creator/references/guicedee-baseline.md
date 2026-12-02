@@ -19,7 +19,7 @@ distributionUrl=https://dlcdn.apache.org/maven/maven-4/4.0.0-rc-5/binaries/apach
     <maven.compiler.target>25</maven.compiler.target>
     <guiced.version>2.4.0</guiced.version>
     <junit.jupiter.version>6.1.3</junit.jupiter.version>
-    <mockito.version>5.24.0</mockito.version>
+    <mockito.version>5.25.0</mockito.version>
 </properties>
 ```
 

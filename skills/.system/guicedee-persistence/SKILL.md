@@ -7,7 +7,9 @@ metadata:
 
 # Guiced Persistence
 
-Reactive JPA persistence using Hibernate Reactive 4.x, Hibernate ORM 7.x, and Vert.x 5 SQL clients, managed by the Guiced lifecycle. Resolve exact versions from `Versioner` and `HibernateBOM`; ORM and Reactive use different release numbers.
+Guiced manages a Hibernate Reactive session factory on the Vert.x SQL clients. For the December 2026 migration the tested combination is Hibernate Reactive **5.1.0.CR3**, ORM and enhancer **8.0.0.CR2**, Jakarta Persistence **4.0.0-M8**, Vert.x **5.2.3**, Mutiny **3.3.2**, and SmallRye Mutiny Vert.x bindings **4.1.1**.
+
+For dependency refreshes, resolve the stack from `GuicedEE/bom/Versioner/pom.xml` and `HibernateBOM`. Match the ORM and Vert.x versions in the published Reactive POM. Run `python3 GuicedEE/bom/tools/dependency-audit.py --out target/version-update-YYYY-MM-DD` from DevelopmentSuite and compare the frozen Apache Maven plugin properties with the pre-refresh POM. The release-candidate exception applies to this migration. [December refresh report](https://github.com/GuicedEE/BOM/blob/50fd98942a2412f243dc2a3df3e085613425440f/DEPENDENCY-REFRESH-2026-12-02.md)
 
 ## Core Concept
 
@@ -71,6 +73,12 @@ Extend `DatabaseModule`, point it at a `persistence.xml` unit, and the module wi
    }
    ```
 
+## ORM 8 persistence units
+
+For units that set `<validation-mode>NONE</validation-mode>` and previously excluded Bean Validation constraints from generated DDL, also set `hibernate.tooling.schema.apply_validation_constraints=disabled`. For the standard root-only JPA lock scope, use `jakarta.persistence.lock.scope=NORMAL`.
+
+The Guiced ORM wrapper registers `org.hibernate.boot.scan.spi.ScanningProvider` for managed-class and mapping-resource discovery. After a wrapper upgrade, exercise Activity Master's enterprise bootstrap with collection mappings. For native metadata or accessor changes, run both `EntityAssist/native-image` and `ActivityMaster/native-image` against PostgreSQL.
+
 ## Startup Flow
 
 ```
@@ -121,7 +129,7 @@ Built-in `ConnectionBaseInfo` implementations:
 - `mysql` — MySQL via Vert.x MySQL Client
 - `sqlserver` — SQL Server via Vert.x MSSQL Client
 - `oracle` — Oracle via Vert.x Oracle Client
-- `db2` — DB2 via Vert.x DB2 Client
+- `db2` — DB2 via Vert.x DB2 Client. Reactive 5.1.0.CR3 lacks the DB2 schema information extractor, so the Guiced DB2 integration test is disabled.
 
 ## Environment Variable Resolution
 

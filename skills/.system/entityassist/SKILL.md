@@ -7,7 +7,7 @@ metadata:
 
 # EntityAssist Reactive
 
-CRTP-first reactive persistence toolkit for Guiced services with Hibernate Reactive 7 and Mutiny.
+CRTP-first reactive persistence toolkit for Guiced services with Hibernate Reactive 5.1, Hibernate ORM 8 and Mutiny 3.
 
 ## Workflow references
 
@@ -27,7 +27,7 @@ Read the reference for the task you are working on. Examples and commands assume
 - **Pagination** — `setFirstResults()` / `setMaxResults()`
 - **Aggregate projections** — `selectMin()`, `selectMax()`, `selectSum()`, `selectAverage()`, `selectCount()`
 - **Join support** — INNER, LEFT, RIGHT joins with on-clause builders
-- **Common Table Expressions** — Fluent `with()` / `withRecursiveHierarchy()` CTEs (Hibernate 7)
+- **Common Table Expressions** — Fluent `with()` / `withRecursiveHierarchy()` CTEs using Hibernate ORM criteria
 - **Bulk operations** — Criteria delete and update with safety guards
 - **Stateless sessions** — High-throughput bulk operations
 - **Bean Validation** — `validateEntity()` returns constraint violations
@@ -125,8 +125,6 @@ sessionFactory.withSession(session ->
 ## References
 
 - Module: `com.entityassist`
-- Hibernate Reactive: 7.x
-- Mutiny: 1.x
-- Vert.x: 5.x
+- Dependency management comes from the Guiced BOM. Use its paired Reactive, ORM, Mutiny and Vert.x versions.
 - Java: 25+
 - License: Apache 2.0

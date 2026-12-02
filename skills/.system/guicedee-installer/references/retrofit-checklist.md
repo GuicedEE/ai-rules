@@ -36,7 +36,7 @@ Example:
 ```xml
 <properties>
     <junit.jupiter.version>6.1.3</junit.jupiter.version>
-    <mockito.version>5.24.0</mockito.version>
+    <mockito.version>5.25.0</mockito.version>
 </properties>
 
 <dependencies>

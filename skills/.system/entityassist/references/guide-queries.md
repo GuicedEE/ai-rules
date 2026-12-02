@@ -148,10 +148,7 @@ query is constrained to the CTE's rows via an `id IN (SELECT id FROM cte)`
 predicate — so results are **real managed entities** and the entire DSL
 (`where`, `orderBy`, `groupBy`, projections, `getAll`, `getCount`) keeps working.
 
-> Requires Hibernate ORM 7 (the builder uses `HibernateCriteriaBuilder` /
-> `JpaCriteriaQuery` under the hood). In this Hibernate version a CTE is
-> materialised as a tuple, so EntityAssist projects the entity `@Id` into the CTE
-> and filters the outer entity query by membership rather than re-rooting it.
+EntityAssist uses Hibernate ORM 8’s `HibernateCriteriaBuilder` and `JpaCriteriaQuery`. It projects the entity ID into the CTE tuple and filters the outer entity query by membership.
 
 #### Non-recursive CTE
 
@@ -282,10 +279,11 @@ return new SecurityToken().builder(session)
 recursive expansion and a downstream membership/security trim (e.g. an `id IN (readableIds)` /
 `canRead(...)` filter) run as **one CTE-backed query** instead of: native recursive query → collect a
 `Set<UUID>` → second `IN (…)` query. It is also fully portable (no vendor SQL string) and goes through
-Hibernate Reactive, which **auto-flushes before the query** — removing any "pin `:now` to a logical
-clock because the native query doesn't flush" visibility workarounds. Trade-off: the `recursiveProducer`
-is raw criteria (more verbose than fluent `where(...)`), so the win is portability + composition/fusion,
-not fewer lines.
+Hibernate Reactive. A stateful query with the default flush settings can flush pending changes before reading. The recursive member uses Hibernate criteria directly.
+
+### Read-only projections
+
+Use `builder.setReadOnly(true)` for reads that can use the stored values. EntityAssist sets the selection query read-only and applies `QueryFlushMode.NO_FLUSH`. A scalar projection in a stateful transaction can therefore see the stored value after a managed entity has been edited. Use normal flush behavior, or explicitly chain `session.flush()` before the query, when the projection must see the edit. `EntityAssistReactiveTest.readOnlyProjectionSkipsAutoFlushForPendingChanges` exercises both paths against PostgreSQL.
 
 ### Bulk Delete
 
@@ -326,6 +324,8 @@ sessionFactory.withSession(session ->
 ```
 
 ### Stateless Sessions
+
+On a Reactive 5.1 stateless session, use `session.find(Entity.class, id)` when a missing row should emit null. Use `get` when absence should raise `EntityNotFoundException`. For several primary keys, `findMultiple(Entity.class, ids)` returns results in input order with null entries for missing rows. Keep work on a shared session sequential.
 
 For high-throughput bulk operations:
 

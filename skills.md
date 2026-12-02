@@ -90,7 +90,7 @@ Project-specific skills for the Guiced / JWebMP / ActivityMaster ecosystem:
 | Skill | Path | Use for |
 |-------|------|---------|
 | `activitymaster` | `skills/.system/activitymaster/SKILL.md` | FSDM services and user-scoped plugins: Mail, Wallet, Payments, Documents, Conversations, Marketplace, separate product loading, consent, revocation and stateless persistence |
-| `entityassist` | `skills/.system/entityassist/SKILL.md` | CRTP entities, fluent query builder, reactive CRUD with Mutiny |
+| `entityassist` | `skills/.system/entityassist/SKILL.md` | CRTP entities, reactive CRUD, read-only projections and stateless queries |
 
 ### Guiced
 
@@ -110,7 +110,7 @@ Project-specific skills for the Guiced / JWebMP / ActivityMaster ecosystem:
 | `guicedee-jwt` | `skills/.system/guicedee-jwt/SKILL.md` | MicroProfile JWT bridge, claim injection, and role-based access |
 | `guicedee-metrics` | `skills/.system/guicedee-metrics/SKILL.md` | MicroProfile Metrics |
 | `guicedee-openapi` | `skills/.system/guicedee-openapi/SKILL.md` | OpenAPI/Swagger integration |
-| `guicedee-persistence` | `skills/.system/guicedee-persistence/SKILL.md` | JPA/Hibernate persistence wiring |
+| `guicedee-persistence` | `skills/.system/guicedee-persistence/SKILL.md` | Hibernate Reactive 5.1 and ORM 8 wiring, version alignment and persistence units |
 | `guicedee-kafka` | `skills/.system/guicedee-kafka/SKILL.md` | Kafka messaging |
 | `guicedee-hazelcast` | `skills/.system/guicedee-hazelcast/SKILL.md` | Hazelcast clustering, Vert.x cluster manager, JCache, distributed data structures |
 | `guicedee-ibmmq` | `skills/.system/guicedee-ibmmq/SKILL.md` | IBM MQ messaging (JMS 3.0, queues, topics, transacted sessions, durable subscriptions) |

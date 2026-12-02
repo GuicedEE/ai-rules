@@ -27,10 +27,7 @@ the relational `resource.resourceitemdatavalue` column. The relational `Resource
 structure stays intact — only the bytes live in MongoDB. Implemented by `ResourceItemJsonStore` (core,
 `@Singleton`).
 
-**Net effect:** the FSDM relational structure (SCD windows, default security rows, type links) is
-always written so security/visibility behave identically to binary resource items — only the *bytes*
-are relocated to MongoDB. Lookups, partial updates and the fluent API all degrade to no-ops / relational
-fallback when MongoDB is absent, so the same code runs in both configurations.
+A stateless read checks MongoDB first when routing is enabled. If the document is absent, it reads the PostgreSQL payload. Older SQL-only rows can still supply bytes. A routed row has an empty SQL value. A MongoDB connection error can fail the read. PostgreSQL and MongoDB commit independently.
 
 ## When a resource item is "JSON"
 
@@ -41,7 +38,7 @@ A type is treated as JSON when its name:
 
 ```java
 ResourceItemJsonStore store = IGuiceContext.get(ResourceItemJsonStore.class);
-store.isEnabled();                       // true only when a MongoClient is bound (else relational fallback)
+store.isEnabled();                       // true when routing is enabled and the default MongoClient is bound
 store.isJsonType("JsonPacket");          // true
 store.isJsonType("InvoiceJson");         // true  (name contains "json")
 store.isJsonType("Documents");           // false
@@ -49,9 +46,7 @@ store.isJsonType("Documents");           // false
 
 ## Opt-in — MongoDB connection
 
-The store resolves a Vert.x `io.vertx.ext.mongo.MongoClient` **lazily** from the injector. When none is
-bound the store is **disabled** and every read/write transparently falls back to relational storage —
-deployments that do not use JSON resource items never need a MongoDB instance.
+Set `RESOURCE_ITEM_JSON_STORE=true` before the store is constructed. It then resolves the default Vert.x `io.vertx.ext.mongo.MongoClient` lazily from Guice. The default setting is false. With routing disabled or no client bound, resource payloads stay in PostgreSQL.
 
 Bind the client with a Guiced persistence `MongoModule` (subclass it, provide a `MongoConnectionInfo`,
 register as an `IGuiceModule` SPI). ActivityMaster ships `ActivityMasterMongoModule` (logical name
@@ -144,33 +139,31 @@ MongoDB is not configured):
 A JSON-typed `ResourceItem` carries a fluent document API (no-op unless JSON-typed + MongoDB on):
 
 ```java
-ResourceItem farm = new ResourceItem(); farm.setId(farmId);
-farm.storeField("acres", 120);                                 // string/int/bool/list/map/POJO
-farm.storeFields(Map.of("region", "Free State", "hectares", 48.5));
-farm.addJsonChild("crops", new JsonObject().put("name", "maize"));
-farm.removeField("organic");
-Uni<JsonObject> doc = farm.getJson();
+ResourceItem farm = new ResourceItem();
+farm.setId(farmId);
+Uni<JsonObject> doc = farm.storeField("acres", 120)
+    .chain(() -> farm.storeFields(Map.of("region", "Free State", "hectares", 48.5)))
+    .chain(() -> farm.addJsonChild("crops", new JsonObject().put("name", "maize")))
+    .chain(() -> farm.removeField("organic"))
+    .chain(farm::getJson);
 ```
 
 ## Create / read / update flow
 
-Create a JSON resource item exactly like any other (the payload is JSON bytes); `getData` reads it back
-from MongoDB; `updateResourceData` replaces the document:
+Pass the caller’s stateless session to `IResourceItemService.create` and `updateResourceData`. Create stores a nonempty JSON payload in the type’s configured collection. On update, an existing document keeps its collection. For an older SQL-only item, the service resolves the JSON type through its relational link, writes the new document and clears the SQL payload. Other resource types keep their SQL payload.
 
 ```java
-resourceItemService.createType(session, ResourceItemTypes.JsonPacket, system)
-    .chain(t -> resourceItemService.create(session, ResourceItemTypes.JsonPacket.name(), "the-hobbit",
-            json.getBytes(StandardCharsets.UTF_8), system));   // payload → MongoDB, relational value row empty
-
-new ResourceItem(){{ setId(id); }}.getData(session);           // reads JSON back from MongoDB
-resourceItemService.updateResourceData(session, updated, id, ISystemsService.ActivityMasterSystemName);
+return resourceItemService.createType(session, ResourceItemTypes.JsonPacket, system)
+    .chain(type -> resourceItemService.create(session, ResourceItemTypes.JsonPacket.name(),
+            "the-hobbit", json.getBytes(StandardCharsets.UTF_8), system));
 ```
 
 ## Configuration (environment variables)
 
 | Variable | Purpose |
 |---|---|
-| `MONGO_ENABLED` | Force-enable the store (with discrete host/port) |
+| `RESOURCE_ITEM_JSON_STORE` | Enable JSON payload routing (default `false`) |
+| `MONGO_ENABLED` | Enable the MongoDB connection module with discrete host/port settings |
 | `MONGO_URL` | MongoDB connection string (takes precedence), e.g. `mongodb://localhost:27017` |
 | `MONGO_HOST` / `MONGO_PORT` | Discrete MongoDB host/port (default `127.0.0.1:27017`) |
 | `MONGO_DATABASE` | MongoDB database name (default `activitymaster`) |
@@ -216,8 +209,8 @@ io.vertx.mongo.client`:
 provides IGuiceModule with PostgreSQLTestDBModule, MongoTestDBModule;
 ```
 
-`ResourceItemJsonStore.isEnabled()` then returns `true` and JSON resource-item reads/writes go to the
+With `RESOURCE_ITEM_JSON_STORE=true` set before Guice bootstrap, `ResourceItemJsonStore.isEnabled()` returns `true` and JSON resource-item reads/writes go to the
 container. The core `pom.xml` adds `io.vertx:vertx-mongo-client` (main) and the `testcontainers`
 service (test). See `TestActivityMasterResourceItemJson` for coverage (store/fetch/criteria lookup,
-update, partial field & child updates, named-collection lookup, and the fluent `ResourceItem` document
+migration of an existing SQL-only payload on update, partial field & child updates, named-collection lookup, and the fluent `ResourceItem` document
 API).

@@ -203,7 +203,7 @@ Project-specific skills for the Guiced ecosystem:
 | Skill | Description |
 |-------|-------------|
 | [activitymaster](skills/.system/activitymaster/SKILL.md) | FSDM services and user-scoped plugins: Mail, Wallet, Payments, Documents, Conversations, Marketplace, separate product loading, consent, revocation and stateless persistence |
-| [entityassist](skills/.system/entityassist/SKILL.md) | CRTP entities, fluent query builder, reactive CRUD with Mutiny |
+| [entityassist](skills/.system/entityassist/SKILL.md) | CRTP entities, reactive CRUD, read-only projections and stateless queries |
 | [guicedee-auth](skills/.system/guicedee-auth/SKILL.md) | Authentication and authorization (OAuth2, JWT, ABAC, OTP, Property File, LDAP, htpasswd, htdigest) |
 | [guicedee-cdi](skills/.system/guicedee-cdi/SKILL.md) | CDI integration |
 | [guicedee-cerial](skills/.system/guicedee-cerial/SKILL.md) | Serial port connectivity with jSerialComm and Vert.x |
@@ -222,7 +222,7 @@ Project-specific skills for the Guiced ecosystem:
 | [guicedee-mail-client](skills/.system/guicedee-mail-client/SKILL.md) | SMTP mail client |
 | [guicedee-metrics](skills/.system/guicedee-metrics/SKILL.md) | MicroProfile Metrics |
 | [guicedee-openapi](skills/.system/guicedee-openapi/SKILL.md) | OpenAPI/Swagger integration |
-| [guicedee-persistence](skills/.system/guicedee-persistence/SKILL.md) | JPA/Hibernate persistence wiring |
+| [guicedee-persistence](skills/.system/guicedee-persistence/SKILL.md) | Hibernate Reactive 5.1 and ORM 8 wiring, version alignment and persistence units |
 | [guicedee-rabbitmq](skills/.system/guicedee-rabbitmq/SKILL.md) | RabbitMQ messaging |
 | [guicedee-rest](skills/.system/guicedee-rest/SKILL.md) | JAX-RS REST endpoints |
 | [guicedee-rest-client](skills/.system/guicedee-rest-client/SKILL.md) | Typed REST clients using @Endpoint and Vert.x WebClient |

@@ -91,32 +91,7 @@ qb.where(qb.getAttribute("activeFlag"),
 
 ## JSON Resource Items (MongoDB Document Store)
 
-Resource items whose **type is a JSON type** (`JsonPacket`, any type name containing `json`, or any name
-in `RESOURCE_ITEM_JSON_TYPES`) store their payload as a MongoDB **document** instead of the relational
-`resource.resourceitemdatavalue` column — the relational SCD/security rows are still written (empty
-payload) so visibility/security behave identically; only the bytes move. Implemented by
-`com.guicedee.activitymaster.fsdm.ResourceItemJsonStore` (core, `@Singleton`).
-
-The capability is **opt-in**: the store resolves a Vert.x `MongoClient` lazily and is **disabled** (all
-reads/writes fall back to relational) unless one is bound — ActivityMaster ships `ActivityMasterMongoModule`,
-gated by `MONGO_*` env vars. JSON items support named collections, id/name/criteria reads, partial field &
-child updates (`$set`/`$unset`/`$push`/`$pull`), and a fluent `ResourceItem`/`IResourceItemService` document
-API; everything no-ops when MongoDB is absent so the same code runs in both configurations.
-
-### Dual representation: Mongo = current JSON, relational = versioned/timed history
-
-Treat the two stores as complementary, not as a one-or-the-other swap:
-
-- **MongoDB holds the *current* JSON representation** — the live, mutable document read back on load and
-  updated in place (whole-document upsert, or partial `$set`/`$push`/`$pull` for hot paths).
-- **The relational ActivityMaster ResourceItem (SCD rows) is the *versioned/timed history*** — keep writing
-  it on every save (it carries the effective-from/to window, ActiveFlag and security matrix). It is the
-  audit/history record **and** the read fallback when a Mongo document is absent (mid-migration, Mongo
-  unavailable, or a Mongo-less deployment).
-
-This makes the dual-write **permanent and intentional**: read Mongo-first, fall back to relational; never
-drop the relational write just because Mongo now serves reads. A per-record marker (e.g. a classification on
-the owning party) records that a record's live JSON lives in Mongo, so loaders know to source it there.
+With `RESOURCE_ITEM_JSON_STORE=true` and a bound default `MongoClient`, stateless creates route nonempty JSON-typed payloads to MongoDB. PostgreSQL retains the resource, type links, security and value row. A routed value row holds an empty payload. Updating an older SQL-only JSON item routes its new payload to the configured collection and clears its SQL bytes. The two databases commit independently. See the [JSON resource guide](json-resource-items.md) for routing, reads and verification.
 
 > **Partial updates require reference-free JSON.** The field/child operations (`$set`/`$unset`/`$push`/`$pull`)
 > are only safe when the document does **not** rely on object-identity / shared-reference serialization
@@ -128,7 +103,7 @@ the owning party) records that a record's live JSON lives in Mongo, so loaders k
 
 > **`SessionUtils.withActivityMaster` placement.** Resolve enterprise/system/token via
 > `withActivityMaster(...)` only at **top-level entry points** (REST/event-bus/GUI). It opens its **own**
-> session+transaction, so never nest it inside a flow that already owns a `Mutiny.Session` (e.g. an
+> session+transaction, so never nest it inside a flow that already owns a `Mutiny.StatelessSession` (e.g. an
 > `ISystemUpdate.update`, or a service method handed a session) — the new session can't see the caller's
 > uncommitted writes. Mid-flow code keeps operating on the supplied session; flag stray
 > `getEnterprise`/`getISystem`/`getISystemToken` as conversion candidates for the nearest top-level caller.
@@ -139,51 +114,17 @@ read it when working with JSON resource items / MongoDB document storage.
 
 ## Reactive Patterns with Mutiny
 
-### Chain Operations
+Use the caller’s `Mutiny.StatelessSession` for each step of a unit of work. For a top-level operation that owns its transaction, compose dependent lookups on that session:
 
 ```java
-sessionFactory.withSession(session ->
-    session.withTransaction(tx ->
-        enterpriseService.createEnterprise(enterprise)
-            .chain(created ->
-                addressService.createAddress(address, created.getId())
-            )
-            .chain(address ->
-                eventService.createEvent(event, address.getEnterpriseId())
-            )
-            .invoke(event -> log.info("Complete chain: {}", event.getId()))
-    )
-);
+sessionFactory.withStatelessTransaction(session ->
+    enterpriseService.getEnterprise(session, enterpriseId)
+        .chain(enterprise -> systemsService.getActivityMaster(session, enterprise)));
 ```
 
-### Parallel Operations
+For nullable primary-key lookups use `session.find(...)`. The security REST service expands applicable tokens with `findMultiple(SecurityToken.class, ids)`, keeps the input order, skips missing rows and enriches the results sequentially. Classification ID lookups use a scalar projection. Supplying both system and concept IDs scopes the SQL and cache key to those IDs within the enterprise. Omitting either uses the enterprise and classification name.
 
-```java
-Uni<Enterprise> enterpriseUni = enterpriseService.getEnterprise(id, token);
-Uni<List<Address>> addressesUni = addressService.listAddresses(id, token);
-Uni<List<Event>> eventsUni = eventService.listEvents(id, token);
-
-Uni.combine().all()
-    .unis(enterpriseUni, addressesUni, eventsUni)
-    .asTuple()
-    .invoke(tuple -> {
-        Enterprise enterprise = tuple.getItem1();
-        List<Address> addresses = tuple.getItem2();
-        List<Event> events = tuple.getItem3();
-        // Process combined results
-    });
-```
-
-### Error Handling
-
-```java
-enterpriseService.createEnterprise(enterprise)
-    .onFailure().recoverWithUni(throwable -> {
-        log.error("Failed to create enterprise", throwable);
-        return Uni.createFrom().item(fallbackEnterprise);
-    })
-    .onFailure().retry().atMost(3);
-```
+Compose operations concurrently only when each has its own session and they can commit independently.
 
 ## Database Configuration
 

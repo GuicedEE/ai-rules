@@ -29,7 +29,7 @@ IGuiceContext.instance().inject();
 
 ## Dependency ownership
 
-Resolve Vert.x through the Guiced BOM chain. `bom/Versioner/pom.xml` owns `vertx.version` (5.2.1 in the reviewed checkout); `bom` imports `vertx-bom`, so consumers should not hard-pin individual Vert.x modules. SmallRye Mutiny Vert.x bindings have their own version train; their version number is not the Vert.x release number. Check the effective POM and resolved dependency tree, including Netty and shaded wrappers, when upgrading. Source compilation alone does not verify the packaged runtime or cluster/socket compatibility.
+Resolve Vert.x through the Guiced BOM. In `GuicedEE/bom/Versioner/pom.xml`, `vertx.version` controls Vert.x Core and SQL clients, `smallrye.mutiny.version` controls Mutiny, and `smallrye.reactive.version` controls the generated Vert.x bindings. The December 2026 stack uses **5.2.3**, **3.3.2**, and **4.1.1** respectively. When changing the stack, inspect the effective POM and resolved tree for the consuming module, including Netty and shaded wrappers. Exercise the packaged client or cluster path affected by the upgrade.
 
 ## Required Flow
 

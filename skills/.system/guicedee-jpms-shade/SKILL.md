@@ -86,6 +86,8 @@ Confirm `jar --describe-module` shows the expected named module with correct `re
 and that the consumer compiles with `[debug release N module-path]`.
 
 ## Pitfalls
+
+- The Guiced parent shade filter excludes both the upstream root module descriptor and `META-INF/versions/*/module-info*`. Keep that wildcard when shading multi-release JARs. Nimbus 10.11 shipped a Java 23 descriptor that the older release-specific filters missed. Verify the final service JAR has the Moditect descriptor and inspect its versioned entries after packaging.
 - **Build env (Windows)**: discover available tools with `Get-Command mvn.cmd, java.exe` and verify the repository's JDK requirement. Use separate invocations, quote Maven `-D` arguments, and preserve existing build output. Do not require a version-specific installation path or Maven `clean` for validation.
 - **Relocated deps need explicit `requires` for JDK modules.** When a library internally relocates
   its dependencies (e.g. graphql-java bundles Guava under `graphql.com.google.*` and ANTLR under
