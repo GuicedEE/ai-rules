@@ -35,7 +35,7 @@ Add the dependency and a fully functional Swagger UI is mounted at `/swagger/` a
    ```
 3. Bootstrap Guiced — Swagger UI is available automatically:
    ```java
-   IGuiceContext.registerModuleForScanning.add("my.app");
+   IGuiceContext.registerModule(Main.class);
    IGuiceContext.instance().inject();
    // Browse to http://localhost:8080/swagger/
    ```

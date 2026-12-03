@@ -85,40 +85,26 @@ public class MyConfig implements IGuiceConfigurator<MyConfig> {
 | `setExcludePackages(true)` | `false` | Apply package exclusion lists |
 | `setVerbose(true)` | `false` | Verbose ClassGraph output |
 
-## Module Registration
+## Choosing discovery sources
 
-`IGuiceContext.registerModuleForScanning.add("my.module.name")` is the simplest way to restrict scanning to your module. This automatically enables `includeModuleAndJars` and adds the module to the inclusion list.
-
-Without registration, scanning is unrestricted and may incur a performance penalty on large classpaths.
-
-## Enabling Scanning (required for annotation discovery)
-
-Scanning is **off by default** (`classpathScanning`/`pathScanning` start `false`) and
-**Guiced ships no `IGuiceConfigurator` that turns it on** — the application must.
-If nothing enables it, `inject()` never runs `loadScanner()`, the `ScanResult` carries
-no class/annotation/package info, and annotation-driven discovery silently finds
-**nothing** (REST `@Path`, service-registry `@RegisteredService`, OpenAPI, etc. all
-come up empty — e.g. *"registry initialized with 0 services"*).
-
-Enable a full scan **before** `inject()`. The canonical one-liner (mirrors the
-framework's own fallback in `IGuiceContext`):
+In an executable that depends on `inject`, register class anchors during startup preparation:
 
 ```java
-IGuiceContext.instance()
-    .getConfig()
-    .setClasspathScanning(true)
-    .setAnnotationScanning(true)   // enables enableClassInfo + enableAnnotationInfo
-    .setMethodInfo(true)
-    .setFieldInfo(true);
-IGuiceContext.instance().inject();
+GuiceApplication.run(() -> {
+    IGuiceContext.registerModule(Main.class);
+    IGuiceContext.registerModule(OrdersModule.class);
+});
 ```
 
-`setServiceLoadWithClassPath(true)` is the shorthand that flips all of the above on.
+A class anchor preserves its module layer or exact classpath directory/JAR. Include companion sources that own entities, routes, package annotations or resources consumed during discovery.
 
-> **Tests boot the same singleton.** A test that calls `inject()` directly must
-> enable scanning the same way in `@BeforeAll` — `main()` is not on the path. The
-> first boot in a JVM wins (the injector is a singleton; later `inject()` calls are
-> no-ops), so every entry point that may boot first must enable scanning.
+| `GUICEDEE_SCAN_SCOPE` | Sources |
+|---|---|
+| `registered` (default) | Registered roots and enabled inclusion providers. With no populated, enabled boundary, broad discovery is available. |
+| `application` | Adds the executing named module and inclusion providers. Supply a class anchor for classpath and embedded launchers. |
+| `all` | Scans detected sources and explicit roots. Package/path filters and safe exclusions still apply. |
+
+Use `GUICEDEE_DISCOVERY_MODE=spi` to bypass ClassGraph for extensions that support explicit registrations. In scan mode, source selection and metadata collection are separate. When a launcher needs annotation, method or field metadata, enable the corresponding `GuiceConfig` flags before the first `inject()`. Excluding a source from ClassGraph still allows ordinary class loading, injection and service loading. [Scan scope](https://github.com/GuicedEE/GuicedInjection/blob/master/SCAN_SCOPE.md) · [Scan exclusions](https://github.com/GuicedEE/GuicedInjection/blob/master/SCAN_EXCLUSIONS.md)
 
 ## Persisting the Scan Graph (skip scanning on later boots)
 

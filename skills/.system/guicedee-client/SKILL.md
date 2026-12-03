@@ -18,10 +18,11 @@ This library provides the interfaces and annotations for the Guiced lifecycle. A
 1. Add `guiced.net:client` dependency.
 2. Register your module for classpath scanning:
    ```java
-   IGuiceContext.registerModuleForScanning.add("my.app");
+   IGuiceContext.registerModule(Main.class);
    IGuiceContext context = IGuiceContext.instance();
    Injector injector = context.inject();
    ```
+   Use a marker from each companion source whose annotations or resources the application needs. Class anchors select the actual JPMS module/layer or the exact classpath JAR/directory.
 3. Register hooks with JPMS `provides`:
    ```java
    module my.app {

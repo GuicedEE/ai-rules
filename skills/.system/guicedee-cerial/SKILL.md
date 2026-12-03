@@ -80,6 +80,10 @@ Inject `@Named` `CerialPortConnection` singletons by port number, configure with
 
 `CerialPortConnection.onDestroy()` marks shutdown before cancelling reconnect and monitor timers. It detaches the native data listener before closing the port, with a bounded native-close wait. Preserve this sequence: an in-flight error callback must not schedule another reconnect during shutdown. `disconnect()` alone is not the terminal lifecycle operation.
 
+## Optional tracing
+
+`CerialTracing.isAvailable()` checks the registered `IGuiceModule` provider types for `TraceModule` in SPI-only mode. Include the tracing module's service registration in the packaged application when serial-port spans are required. Scan mode uses Guiced discovery for the same module.
+
 ## Health Check
 
 `CerialHealthCheck` implements `@Liveness`, `@Readiness`, `@Startup` and reports status of all active connections (requires `health` module).

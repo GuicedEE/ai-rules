@@ -35,17 +35,19 @@ class JacksonOpens(unittest.TestCase):
 
 
 class Bootstrap(unittest.TestCase):
-    def check(self, startup):
+    def check(self, startup, registration='IGuiceContext.registerModule("example");'):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             main = root / 'src/main/java'
             main.mkdir(parents=True)
-            (main / 'App.java').write_text('''package example;
-class App {
-    public static void main(String[] args) {
+            (main / 'App.java').write_text(f"""package example;
+class App {{
+    public static void main(String[] args) {{
         LogUtils.addHighlightedConsoleLogger(Level.INFO);
-        IGuiceContext.registerModule("example");
-        ''' + startup + '\n    }\n}', encoding='utf-8')
+        {registration}
+        {startup}
+    }}
+}}""", encoding='utf-8')
             return check_bootstrap_main(root, 'example')
 
     def test_accepts_existing_direct_injection(self):
@@ -55,6 +57,20 @@ class App {
     def test_accepts_process_entry(self):
         ok, detail = self.check('GuiceApplication.run(() -> { });')
         self.assertTrue(ok, detail)
+
+    def test_accepts_class_anchor_during_preparation(self):
+        for anchor in ["App", "example.App"]:
+            with self.subTest(anchor=anchor):
+                startup = f"GuiceApplication.run(() -> IGuiceContext.registerModule({anchor}.class));"
+                ok, detail = self.check(startup, registration="")
+                self.assertTrue(ok, detail)
+
+    def test_rejects_unrelated_module_registration(self):
+        for registration in ['IGuiceContext.registerModule("companion");',
+                             'IGuiceContext.registerModule(external.Marker.class);']:
+            with self.subTest(registration=registration):
+                ok, detail = self.check('IGuiceContext.instance().inject();', registration)
+                self.assertFalse(ok, detail)
 
     def test_requires_startup(self):
         ok, detail = self.check('')

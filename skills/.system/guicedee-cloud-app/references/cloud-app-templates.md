@@ -267,7 +267,7 @@ public class <App> {
     public static void main(String[] args) {
         GuiceApplication.run(() -> {
             LogUtils.addHighlightedConsoleLogger(Level.INFO);
-            IGuiceContext.registerModule("<module.name>");
+            IGuiceContext.registerModule(<App>.class);
             System.setProperty("HTTP_ENABLED", "false");
             System.setProperty("HTTPS_ENABLED", "true");
             System.setProperty("HTTPS_KEYSTORE", "app.p12");

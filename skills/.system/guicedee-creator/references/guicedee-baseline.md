@@ -171,7 +171,7 @@ public class Main {
     public static void main(String[] args) {
         GuiceApplication.run(() -> {
             LogUtils.addHighlightedConsoleLogger(Level.DEBUG);
-            IGuiceContext.registerModule("com.example.my.module");
+            IGuiceContext.registerModule(Main.class);
             IGuiceContext.instance().getConfig()
                 .setClasspathScanning(true).setAnnotationScanning(true)
                 .setMethodInfo(true).setFieldInfo(true);
@@ -180,7 +180,7 @@ public class Main {
 }
 ```
 
-Rule: the string passed to `IGuiceContext.registerModule(...)` must match the main module name from `src/main/java/module-info.java`.
+Use the main class or a marker in the same module. Existing string registrations remain supported when the name matches `module-info.java`. Add companion class anchors when discovery needs their metadata.
 
 Use the process wrapper only for executable mains. Embedded applications and tests call `inject()` and observe `getLoadingFinished()` themselves; failed startup must not terminate their host process.
 

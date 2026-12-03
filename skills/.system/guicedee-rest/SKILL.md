@@ -11,7 +11,7 @@ Lightweight Jakarta REST (JAX-RS) adapter for Vert.x 5 with full Guiced integrat
 
 ## Core Concept
 
-Annotate your classes with standard `@Path`, `@GET`, `@POST`, etc. — routes are discovered at startup via ClassGraph and registered on the Vert.x `Router` automatically. Resource instances are created through Guice, so `@Inject` works everywhere.
+Annotate your classes with standard `@Path`, `@GET`, `@POST`, etc. — resources are discovered at startup via ClassGraph or explicit SPI registrations and registered on the Vert.x `Router` automatically. Resource instances are created through Guice, so `@Inject` works everywhere.
 
 ## Required Flow
 
@@ -53,13 +53,15 @@ Annotate your classes with standard `@Path`, `@GET`, `@POST`, etc. — routes ar
    ```
 4. Bootstrap Guiced — routes are registered automatically:
    ```java
-   IGuiceContext.registerModuleForScanning.add("my.app");
+   IGuiceContext.registerModule(Main.class);
    IGuiceContext.instance().getConfig()
        .setClasspathScanning(true).setAnnotationScanning(true)
        .setMethodInfo(true).setFieldInfo(true);
    IGuiceContext.instance().inject();
    ```
    Observe `getLoadingFinished()` before probing routes. Executable mains can use `GuiceApplication.run(...)` from `inject` to own startup failure and process exit.
+
+In `GUICEDEE_DISCOVERY_MODE=spi`, list every concrete top-level resource and application path class in `IGuiceDiscovery.classes()`. Register the provider with JPMS `provides` and in `META-INF/services/com.guicedee.client.services.IGuiceDiscovery`. A package registration supplies package annotations only. Include telemetry configuration classes when used.
 
 ## Supported Annotations
 
@@ -69,14 +71,18 @@ Annotate your classes with standard `@Path`, `@GET`, `@POST`, etc. — routes ar
 ### Parameter Binding
 `@PathParam`, `@QueryParam`, `@HeaderParam`, `@CookieParam`, `@FormParam`, `@MatrixParam`, `@BeanParam`
 
+For an absent input, `@DefaultValue` takes precedence. Otherwise primitives receive Java defaults and reference parameters receive null. Present malformed inputs still fail conversion.
+
 ### Content Negotiation
 `@Produces`, `@Consumes`
+
+A method's `@Consumes` overrides the class value. After authorization, an incompatible nonempty entity receives HTTP 415 before conversion or invocation. Missing Content-Type on an entity means `application/octet-stream`. A bodyless request passes this check. Give methods distinct routes when the same HTTP verb would otherwise share a path.
 
 ## Startup Flow
 
 ```
 IGuiceContext.instance().inject()
- └─ OperationRegistry scans for @Path-annotated classes via ClassGraph
+ └─ OperationRegistry discovers @Path resources through the configured discovery mode
  └─ Routes mapped to Vert.x Router
  └─ Resource instances obtained from Guice injector
 ```

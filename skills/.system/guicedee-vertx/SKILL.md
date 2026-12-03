@@ -23,7 +23,7 @@ IGuiceContext.instance().inject()
 Bootstrap with:
 
 ```java
-IGuiceContext.registerModuleForScanning.add("my.app");
+IGuiceContext.registerModule(Main.class);
 IGuiceContext.instance().inject();
 ```
 

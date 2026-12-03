@@ -108,15 +108,15 @@ sessionFactory.withSession(session ->
   var qb = new Classification().builder(session);
   return qb.where(qb.getAttribute("concepts.name"), Operand.Equals, conceptName)
            .inActiveRange()
-           .getCount();                         // existence check, no rows materialised
+           .exists();                           // Uni<Boolean>
 
   // ❌ Bad — fetch the association then filter in Java
   return entityService.find(session, id)
       .chain(e -> session.fetch(e.getConcepts()))
       .map(concepts -> concepts.stream().anyMatch(...));
   ```
-- **Prefer `getCount()` over `get()` + null-check** for existence tests — it avoids selecting and hydrating a
-  full entity just to discover whether a row exists.
+- Choose the terminal operation by what the caller needs. `exists()` tests filtered membership, `getCount()` returns the exact total, and `getOrNull()` returns the matching row for an optional lookup. When branching on a row you also need to use, a single optional lookup serves both purposes.
+
 - **Operate on the caller's `Mutiny.Session`.** Library/builder code must accept and use the session/transaction
   it is handed; never open a nested session (e.g. a second `withSession`/`withTransaction`) inside a method that
   already received one. Nesting sessions on the same Vert.x context triggers `HR000069` (wrong-thread) and

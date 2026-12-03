@@ -90,14 +90,14 @@ Project-specific skills for the Guiced / JWebMP / ActivityMaster ecosystem:
 | Skill | Path | Use for |
 |-------|------|---------|
 | `activitymaster` | `skills/.system/activitymaster/SKILL.md` | FSDM services and user-scoped plugins: Mail, Wallet, Payments, Documents, Conversations, Marketplace, separate product loading, consent, revocation and stateless persistence |
-| `entityassist` | `skills/.system/entityassist/SKILL.md` | CRTP entities, reactive CRUD, read-only projections and stateless queries |
+| `entityassist` | `skills/.system/entityassist/SKILL.md` | CRTP entities, reactive CRUD, optional projections, existence checks and grouped counts |
 
 ### Guiced
 
 | Skill | Path | Use for |
 |-------|------|---------|
 | `guicedee-auth` | `skills/.system/guicedee-auth/SKILL.md` | Authentication and authorization (OAuth2, JWT, ABAC, OTP, Property File, LDAP, htpasswd, htdigest) |
-| `guicedee-cdi` | `skills/.system/guicedee-cdi/SKILL.md` | CDI integration |
+| `guicedee-cdi` | `skills/.system/guicedee-cdi/SKILL.md` | CDI annotations and explicit around-invoke interception |
 | `guicedee-cerial` | `skills/.system/guicedee-cerial/SKILL.md` | Serial port connectivity with jSerialComm and Vert.x |
 | `guicedee-client` | `skills/.system/guicedee-client/SKILL.md` | Runtime context, lifecycle SPI contracts, and environment configuration |
 | `guicedee-cloud-app` | `skills/.system/guicedee-cloud-app/SKILL.md` | Multi-module cloud app scaffolding/audit (parent + BOM + service modules + observability stack) |

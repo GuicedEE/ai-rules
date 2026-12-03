@@ -28,7 +28,7 @@ Create a new module with Guiced baseline constraints and validate them determini
    - No package is shared between main and test source sets
 6. Create a bootstrap main class with:
    - `LogUtils.addHighlightedConsoleLogger(Level.DEBUG)`
-   - `IGuiceContext.registerModule("<moduleName>")`
+   - `IGuiceContext.registerModule(Main.class)`
    - `GuiceApplication.run(preparation)` for executable mains, or `IGuiceContext.instance().inject()` for embedded startup. The process wrapper awaits asynchronous loading and exits on failed startup; tests must not invoke that exit-owning path. Enable the scanning required by the application's annotations during preparation (see `guicedee-inject`).
 7. If lifecycle/injection sequence customization is needed, implement lifecycle SPI classes:
    - `com.guicedee.client.services.lifecycle.IGuicePreStartup`
@@ -63,7 +63,7 @@ Create a new module with Guiced baseline constraints and validate them determini
 - Vert.x packages must `opens` to `com.guicedee.vertx`.
 - Safe default for main module packages: open used packages to all required targets (`com.google.guice`, `tools.jackson.databind`, `com.guicedee.vertx`).
 - Safe default for test module packages: also include `org.junit.platform.commons`.
-- A bootstrap `main()` class must exist in `src/main/java` and register the current module name.
+- A bootstrap `main()` class must exist in `src/main/java` and register the application module by class anchor or module name.
 - Lifecycle SPI implementations must be registered in both `module-info.java` and `META-INF/services`.
 - Override `Integer sortOrder()` only when the inherited lifecycle order needs changing. Primitive `int` is not a valid override. Use `Integer shutdownSortOrder()` when teardown requires a different order.
 - Testing baseline must include JUnit Jupiter `6.0.3+` and Mockito.

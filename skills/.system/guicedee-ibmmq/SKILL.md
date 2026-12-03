@@ -96,7 +96,7 @@ Every annotation attribute can be overridden via system properties or environmen
 
 ```
 IGuiceContext.instance().inject()
- └─ IBMMQPreStartup (annotation scanning)
+ └─ IBMMQPreStartup (scan or explicit discovery)
      ├─ Discovers @IBMMQConnectionOptions
      ├─ Discovers @IBMMQQueueDefinition consumers
      ├─ Registers publisher metadata
@@ -113,6 +113,8 @@ IGuiceContext.instance().inject()
      ├─ Closes all JMS consumers
      └─ Closes all JMS contexts
 ```
+
+In `GUICEDEE_DISCOVERY_MODE=spi`, register the MQ connection configuration package or class and include consumer classes and classes declaring publisher fields in the discovery index. Exercise the packaged client against a disposable queue manager. The IBM MQ example's `--verify` mode checks the correlation ID and payload of a published message and reports `IBM_MQ_ROUND_TRIP_OK`.
 
 ## Non-Negotiable Constraints
 

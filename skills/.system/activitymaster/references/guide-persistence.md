@@ -126,6 +126,8 @@ For nullable primary-key lookups use `session.find(...)`. The security REST serv
 
 Compose operations concurrently only when each has its own session and they can commit independently.
 
+For a stateless warehouse entity, use `hasDefaultSecurity(session)` to check for default security entries. Use `countDefaultSecurity(session)` when the caller needs the number of entries. Keep the same session throughout the transaction.
+
 ## Database Configuration
 
 ### Guiced DatabaseModule

@@ -68,10 +68,10 @@ Example:
 ## 5) Bootstrap main class
 - Ensure a `main()` entrypoint exists in `src/main/java` and includes:
   - `LogUtils.addHighlightedConsoleLogger(Level.DEBUG)`
-  - `IGuiceContext.registerModule("<mainModule>")`
+  - `IGuiceContext.registerModule(Main.class)`
   - `GuiceApplication.run(preparation)` for executable mains, or `IGuiceContext.instance().inject()` with loading completion handling for embedded startup
   - Enable required scanning before injection; see `guicedee-inject`.
-- Ensure `<mainModule>` passed to `registerModule` matches main `module-info.java`.
+- Use a marker from the application module. If retaining a string registration, match its name to the main `module-info.java`.
 
 ## 6) Lifecycle SPI registration
 If any implementation class uses these interfaces:

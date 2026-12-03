@@ -170,8 +170,7 @@ new Classification().builder(session)
     .inActiveRange()
     .inDateRange()
     .withEnterprise(enterprise)
-    .getCount()                                          // existence check without materialising rows
-    .chain(count -> count > 0 ? findLanguage(...) : create(...));
+    .exists();                                           // Uni<Boolean>
 
 // ❌ Bad — fetches the whole association, then filters on the heap
 classificationService.find(session, name, system, token)
@@ -181,8 +180,7 @@ classificationService.find(session, name, system, token)
 
 Why it matters under Hibernate Reactive: `fetch` triggers an extra round-trip and materialises the
 association; a join-on-WHERE keeps the filter in a single query, avoids loading unneeded rows, and sidesteps
-lazy-initialisation hazards on the reactive session. Prefer `getCount()` over `get()` + null-check for
-existence tests.
+lazy-initialisation hazards on the reactive session. Use `exists()` for a boolean gate. If the next step needs the same entity, use `getOrNull()` once and branch on the returned row.
 
 ### 11. Libraries Operate on the Caller's Session — No Nested Transactions
 
@@ -302,7 +300,7 @@ assertNotNull(factory);
 **`LazyInitializationException` / extra round-trips when filtering associations** — you are using
 `session.fetch(...)` and filtering in Java. Replace it with a join-on-WHERE filter on the query builder
 (`withConcept(...)`, `withEnterprise(...)`, `inActiveRange()`, `inDateRange()`) so the predicate is pushed
-into SQL, and use `getCount()` for existence checks. See Best Practice #10.
+into SQL, and use `exists()` for existence checks. See Best Practice #10.
 
 **`HR000069` (wrong thread) / "Illegal pop()"** — a nested session/transaction was opened inside a method
 that was already given one. Remove the inner `SessionUtils.withActivityMaster(...)` and thread the caller's

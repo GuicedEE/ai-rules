@@ -299,14 +299,13 @@ return new Geography().builder(session)
     .withEnterprise(enterprise)
     .get();
 
-// Counting before create (upsert pattern)
+// Check whether the GeoNames import already has this identifier
 return geo.builder(session)
     .withGeoNameID(geoData.getGeonameId().toString())
-    .getCount()
-    .chain(count -> { ... });
+    .exists();
 ```
 
-Direct `session.find(Geography.class, id)` and `session.persist(geo)` are used as **optimizations**
+Direct `session.find(Geography.class, id)` and `session.insert(geo)` are used as **optimizations**
 for primary-key lookups and inserts only.
 
 ### Usage Example
@@ -325,9 +324,8 @@ installPublisher.request("ZA");  // request/reply
 ### Key Design Decisions
 
 1. **No data at startup** — Only the classification schema + planet + continents are created during `GeographySystemInstall`. All bulk CSV data loading is triggered on demand.
-2. **EntityAssist query builders** — All queries use the fluent builder pattern (
-ew Geography().builder(session).withName(...).get()`).
-3. **Direct session for optimization** — `session.find()` for PK lookups and `session.persist()` for inserts are kept for performance.
+2. **EntityAssist query builders** — Geography uses filtered builders for country lookups and GeoNames membership checks.
+3. **Direct session for optimization** — `session.find()` for PK lookups and `session.insert()` for stateless inserts are kept for performance.
 4. **Per-country install** — Countries can be installed individually via `installCountry(session, system, "ZA")` which downloads GeoNames files if needed and loads provinces → districts → towns → postal codes.
 5. **Worker threads for events** — All event bus consumers use `worker = true` since data loading involves blocking IO (CSV parsing, HTTP downloads).
 

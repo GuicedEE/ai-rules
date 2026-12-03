@@ -56,7 +56,7 @@ Add the dependency, annotate your Jakarta REST resources with **Swagger annotati
    ```
 4. Bootstrap Guiced with annotation scanning enabled (see `guicedee-inject`). Await asynchronous loading before probing endpoints:
    ```java
-   IGuiceContext.registerModuleForScanning.add("my.app");
+   IGuiceContext.registerModule(Main.class);
    IGuiceContext.instance().getConfig()
        .setClasspathScanning(true).setAnnotationScanning(true)
        .setMethodInfo(true).setFieldInfo(true);

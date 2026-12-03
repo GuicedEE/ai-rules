@@ -37,7 +37,7 @@ Annotate your classes with standard `@Liveness`, `@Readiness`, and `@Startup` �
    ```
 4. Bootstrap Guiced — health endpoints are registered automatically:
    ```java
-   IGuiceContext.registerModuleForScanning.add("my.app");
+   IGuiceContext.registerModule(Main.class);
    IGuiceContext.instance().inject();
    // GET /health        → aggregated status
    // GET /health/live   → liveness checks only

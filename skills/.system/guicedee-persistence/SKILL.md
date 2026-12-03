@@ -77,7 +77,7 @@ Extend `DatabaseModule`, point it at a `persistence.xml` unit, and the module wi
 
 For units that set `<validation-mode>NONE</validation-mode>` and previously excluded Bean Validation constraints from generated DDL, also set `hibernate.tooling.schema.apply_validation_constraints=disabled`. For the standard root-only JPA lock scope, use `jakarta.persistence.lock.scope=NORMAL`.
 
-The Guiced ORM wrapper registers `org.hibernate.boot.scan.spi.ScanningProvider` for managed-class and mapping-resource discovery. After a wrapper upgrade, exercise Activity Master's enterprise bootstrap with collection mappings. For native metadata or accessor changes, run both `EntityAssist/native-image` and `ActivityMaster/native-image` against PostgreSQL.
+The Guiced ORM wrapper registers `org.hibernate.boot.scan.spi.ScanningProvider` for managed-class and mapping-resource discovery. In a native executable, `JtaPersistService` defaults `hibernate.accessor.strategy` to `reflection`. An explicit persistence-unit property takes precedence over the JVM system property, which takes precedence over the native default. On the JVM, Hibernate keeps its configured accessor strategy. Verify native writes by committing the transaction and reading the row back through an independent PostgreSQL connection. After a wrapper upgrade, exercise Activity Master's enterprise bootstrap with collection mappings. For native metadata or accessor changes, run both `EntityAssist/native-image` and `ActivityMaster/native-image` against PostgreSQL.
 
 ## Startup Flow
 

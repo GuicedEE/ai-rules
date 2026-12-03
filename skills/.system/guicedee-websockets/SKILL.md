@@ -43,7 +43,7 @@ Connections are call-scoped, messages are dispatched through an action-based rec
    ```
 4. Bootstrap Guiced — WebSocket server starts automatically:
    ```java
-   IGuiceContext.registerModuleForScanning.add("my.app");
+   IGuiceContext.registerModule(Main.class);
    IGuiceContext.instance().inject();
    ```
 

@@ -110,6 +110,8 @@ Install the wrapper before rebuilding Hazelcast and its application consumer. Ve
 
 When preserving `target`, several versioned JARs may coexist. Select the artifact name actually present on the tested module path, then compare its SHA-256 with the framework build output. Choosing the first glob match can report or test an obsolete JAR. Keep generated-source, focused-test, packaged-runtime, and live deployment evidence distinct.
 
+When upstream code calls `ServiceLoader.load(...)`, declare `uses` in the consuming wrapper's module descriptor as well as `provides` in the implementation module. The CloudEvents wrapper declares both `uses EventFormat` and `uses CloudEventValidator`. Exercise the packaged operation that performs each lookup, including native execution for wrappers carrying reachability metadata.
+
 ## References
 - `references/templates.md` — copy-paste `pom.xml` and `module-info.java` templates + BOM snippets.
 - `references/inspect-jar.md` — PowerShell snippets to read the manifest module name and package list.

@@ -26,7 +26,7 @@ Upgrade an existing module to the same baseline expected by `guicedee-creator`.
    - safe default: open each used package to all required runtime targets
 5. Create or repair bootstrap `main()` class with:
    - `LogUtils.addHighlightedConsoleLogger(Level.DEBUG)`
-   - `IGuiceContext.registerModule("<mainModule>")`
+   - `IGuiceContext.registerModule(Main.class)`
    - `GuiceApplication.run(preparation)` for executable mains, or `IGuiceContext.instance().inject()` with explicit loading completion handling for embedded startup (see `guicedee-inject`). Preserve the application's required scanning configuration.
 6. If lifecycle customization exists, ensure SPI implementations are correctly dual-registered:
    - `com.guicedee.client.services.lifecycle.IGuicePreStartup`

@@ -46,7 +46,7 @@ Annotate your methods with standard `@Counted`, `@Timed`, and custom `@MetricMet
    ```
 5. Bootstrap Guiced — metrics start automatically:
    ```java
-   IGuiceContext.registerModuleForScanning.add("my.app");
+   IGuiceContext.registerModule(Main.class);
    IGuiceContext.instance().inject();
    // GET /metrics returns Prometheus exposition format
    ```

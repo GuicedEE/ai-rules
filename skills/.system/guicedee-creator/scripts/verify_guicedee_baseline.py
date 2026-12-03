@@ -299,15 +299,29 @@ def check_bootstrap_main(project_root: Path, expected_module_name: str | None) -
         if not re.search(r"LogUtils\s*\.\s*addHighlightedConsoleLogger\s*\(", content):
             issues.append("missing LogUtils.addHighlightedConsoleLogger(...)")
 
-        module_match = re.search(
-            r'IGuiceContext\s*\.\s*registerModule\s*\(\s*"([^"]+)"\s*\)', content
-        )
-        if not module_match:
-            issues.append('missing IGuiceContext.registerModule("<module>")')
-        elif expected_module_name and module_match.group(1) != expected_module_name:
-            issues.append(
-                f'registered module "{module_match.group(1)}" does not match "{expected_module_name}"'
-            )
+        module_calls = r'\bIGuiceContext\s*\.\s*registerModule\s*\(\s*'
+        module_names = re.findall(module_calls + r'"([^"]+)"\s*\)', content)
+        anchors = re.findall(module_calls + r'([\w.]+)\s*\.\s*class\s*\)', content)
+        package = parse_java_package(content)
+        imports = re.findall(r'\bimport\s+([\w.]+(?:\.\*)?)\s*;', content)
+
+        def local_anchor(anchor: str) -> bool:
+            if anchor == java_file.stem or anchor == f"{package}.{java_file.stem}":
+                return True
+            candidates = {anchor}
+            if "." not in anchor:
+                candidates.add(f"{package}.{anchor}")
+                for name in imports:
+                    if name.endswith("." + anchor):
+                        candidates.add(name)
+                    elif name.endswith(".*"):
+                        candidates.add(name[:-1] + anchor)
+            return any(source_root.joinpath(*name.split(".")).with_suffix(".java").is_file()
+                       for name in candidates)
+
+        named_module = bool(module_names) and (not expected_module_name or expected_module_name in module_names)
+        if not named_module and not any(local_anchor(anchor) for anchor in anchors):
+            issues.append(f"register a class from the application module or its name ({expected_module_name})")
 
         direct_inject = re.search(
             r"IGuiceContext\s*\.\s*instance\s*\(\s*\)\s*\.\s*inject\s*\(\s*\)\s*;", content

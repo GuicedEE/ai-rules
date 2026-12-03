@@ -18,7 +18,7 @@ Provides the `Router`, `HttpServer`, and `BodyHandler` plumbing that higher-leve
 1. Add `guiced.net:web` dependency.
 2. Bootstrap Guiced — the web server starts automatically:
    ```java
-   IGuiceContext.registerModuleForScanning.add("my.app");
+   IGuiceContext.registerModule(Main.class);
    IGuiceContext.instance().inject();
    // Startup is asynchronous; await getLoadingFinished() before asserting readiness.
    ```

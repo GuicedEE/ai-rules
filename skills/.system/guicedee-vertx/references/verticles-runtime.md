@@ -194,7 +194,7 @@ import com.guicedee.client.IGuiceContext;
 
 public class AppMain {
     public static void main(String[] args) {
-        IGuiceContext.registerModuleForScanning.add("my.app");
+        IGuiceContext.registerModule(AppMain.class);
         IGuiceContext.instance().inject();
     }
 }

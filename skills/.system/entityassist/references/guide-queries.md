@@ -94,6 +94,24 @@ sessionFactory.withSession(session -> {
 });
 ```
 
+### Optional results, existence and counts
+
+| Result needed | Terminal operation |
+|---|---|
+| Whether the filtered query matches | `exists()` returns a scalar boolean before pagination. |
+| Exact filtered total | `getCount()` counts before pagination. With grouping and `HAVING`, it counts the surviving groups. |
+| A matching entity, or null | `getOrNull()` honors the builder's filters, ordering and pagination. |
+| An optional projected value | Select the column, then call `getOrNull(ValueType.class)`. Both an absent row and a SQL null value produce null. |
+
+Existence and count operations preserve the builder's result projection for subsequent reads. Optional lookups propagate query failures. Apply an order when the choice among multiple matching rows matters.
+
+For a single mapped column on a known primary key, use the caller's stateless session and the JPA static metamodel:
+
+```java
+return EA.selectById(session, Order.class, Order_.id, id, Order_.status)
+        .getSingleResultOrNull();
+```
+
 ### Count
 
 ```java

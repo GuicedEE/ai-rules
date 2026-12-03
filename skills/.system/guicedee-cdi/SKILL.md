@@ -40,7 +40,7 @@ Maps CDI annotations (`@Inject`, `@Named`, `@ApplicationScoped`, `@Qualifier`) t
    ```
 5. Bootstrap Guiced — CDI module loads automatically:
    ```java
-   IGuiceContext.registerModuleForScanning.add("my.app");
+   IGuiceContext.registerModule(Main.class);
    IGuiceContext.instance().inject();
    ```
 
@@ -53,6 +53,16 @@ Maps CDI annotations (`@Inject`, `@Named`, `@ApplicationScoped`, `@Qualifier`) t
 | `@jakarta.inject.Singleton` | Guice `SINGLETON` scope |
 | `@jakarta.enterprise.context.ApplicationScoped` | Guice `SINGLETON` scope |
 | `@jakarta.inject.Qualifier` | Guice binding annotation |
+
+## Explicit method interception
+
+In the Guice module's `configure()`, bind each concrete bean and interceptor pair:
+
+```java
+CdiAroundInvoke.bind(binder(), OrderService.class, AuditInterceptor.class);
+```
+
+Give the interceptor `@Interceptor`, its required interceptor binding annotations, and one directly declared, accessible, non-static `@AroundInvoke` method returning `Object` and taking `jakarta.interceptor.InvocationContext`. Call `context.proceed()` to run the intercepted method. A method-level binding overrides the same binding on the bean class. Matching ignores members marked `@Nonbinding`. Use an injectable Guice-managed bean with methods Guice AOP can intercept.
 
 ## CDI Provider Chain
 

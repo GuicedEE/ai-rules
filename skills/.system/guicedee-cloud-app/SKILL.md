@@ -112,7 +112,7 @@ context; server behaviour is driven by env vars / system properties:
 ```java
 GuiceApplication.run(() -> {
     LogUtils.addHighlightedConsoleLogger(Level.INFO);
-    IGuiceContext.registerModule("<module.name>");
+    IGuiceContext.registerModule(Main.class);
     System.setProperty("HTTP_ENABLED", "false");
     System.setProperty("HTTPS_ENABLED", "true");
     System.setProperty("HTTPS_KEYSTORE", "app.p12");

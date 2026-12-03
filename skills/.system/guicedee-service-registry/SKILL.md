@@ -107,6 +107,8 @@ The separate `service-discovery` module resolves configured services through `@S
 
 Use `registerInstance`, `unregisterInstance`, and `updateInstanceStatus` for revision-specific entries. `healthyInstances` and `latestHealthyInstance` expose candidates; `ServiceEntry.isHealthy()` includes both `UP` and `DEGRADED`. Choose an explicit policy when a caller requires strictly `UP`. Registration and service health do not establish application identity, user consent, or authorization.
 
+When the separate Guiced Consul integration self-registers an instance, its shutdown hook waits for registration to finish, deregisters the owned service ID and closes its Consul client. Distinguish an instance ID from the logical service name when checking removal.
+
 ## Health Checks
 
 - Periodic HTTP GET to `ServiceEntry.healthUrl()`; self entries are skipped.

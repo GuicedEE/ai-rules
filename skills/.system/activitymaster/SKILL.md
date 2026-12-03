@@ -14,6 +14,7 @@ Open-source implementation of the Functional Service Data Model (FSDM) for enter
 - For service changes, read the security and practices references below before implementation.
 - Resolve context with `SessionUtils.withActivityMaster(...)` and use `Mutiny.StatelessSession`. Runtime user authorization uses the verified actor credential; tuple/plugin/core credentials never substitute for it. Core bootstrap credentials serve trusted lifecycle provisioning only.
 - Keep service and REST flows non-blocking with `Uni` composition; preserve the documented worker-thread exception.
+- Use EntityAssist `exists()` for boolean checks and `getOrNull()` when the next step consumes the row. Keep enterprise, date, active-flag and security filters on the query. Preserve exact counts for `numberOf…` APIs.
 - Respect scope-restricted row security and `ActiveFlag` lifecycle rules.
 - Resolve classifications with the data-concept-scoped lookup; classification names are not globally unique.
 - Use the canonical `Environment` resolver for configuration.
