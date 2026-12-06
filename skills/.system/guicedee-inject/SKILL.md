@@ -121,3 +121,8 @@ Pools auto-shutdown via `IGuicePreDestroy`.
 
 - `references/classpath-scanning.md` — scanner SPI interfaces, `GuiceConfig` options, module/JAR/package filtering.
 - `references/lifecycle-logging.md` — lifecycle hook details, `@InjectLogger` attributes, `LogUtils` API, `Log4JConfigurator` SPI, `JobService` full API.
+
+
+## Constructor interception SPI
+
+Register a Guice `TypeListener` for the target type. Inside `hear`, call `TypeEncounter.bindConstructorInterceptor` with the exact constructor and an AOP Alliance `ConstructorInterceptor`. Argument injection precedes the chain, and member injection follows it. The callback can replace entries in `getArguments()` and call `proceed()` to invoke the constructor. For target-specific method state, register a Guice method interceptor and call `InterceptedConstruction.setMethodInterceptor(registered, replacement)` before constructor allocation. The enhanced target owns the replacement for subsequent method calls. For Jakarta `@AroundConstruct`, use the discovery and interceptor-binding adapter in `guiced.net:cdi`.
