@@ -19,7 +19,7 @@ IGuiceConfigurator → discovery (ClassGraph or SPI) → IGuicePreStartup → In
 
 ## Required Flow
 
-1. Add `guiced.net:inject` dependency.
+1. Add `com.guicedee:inject` dependency.
 2. Register your module for scanning, then bootstrap:
    ```java
    GuiceApplication.run(() -> IGuiceContext.registerModule(Main.class));
@@ -125,4 +125,4 @@ Pools auto-shutdown via `IGuicePreDestroy`.
 
 ## Constructor interception SPI
 
-Register a Guice `TypeListener` for the target type. Inside `hear`, call `TypeEncounter.bindConstructorInterceptor` with the exact constructor and an AOP Alliance `ConstructorInterceptor`. Argument injection precedes the chain, and member injection follows it. The callback can replace entries in `getArguments()` and call `proceed()` to invoke the constructor. For target-specific method state, register a Guice method interceptor and call `InterceptedConstruction.setMethodInterceptor(registered, replacement)` before constructor allocation. The enhanced target owns the replacement for subsequent method calls. For Jakarta `@AroundConstruct`, use the discovery and interceptor-binding adapter in `guiced.net:cdi`.
+Register a Guice `TypeListener` for the target type. Inside `hear`, call `TypeEncounter.bindConstructorInterceptor` with the exact constructor and an AOP Alliance `ConstructorInterceptor`. Argument injection precedes the chain, and member injection follows it. The callback can replace entries in `getArguments()` and call `proceed()` to invoke the constructor. For target-specific method state, register a Guice method interceptor and call `InterceptedConstruction.setMethodInterceptor(registered, replacement)` before constructor allocation. The enhanced target owns the replacement for subsequent method calls. For Jakarta `@AroundConstruct`, use the discovery and interceptor-binding adapter in `com.guicedee:cdi`.

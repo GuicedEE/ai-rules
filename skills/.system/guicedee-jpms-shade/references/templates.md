@@ -22,11 +22,11 @@ Copy-paste templates for a Guiced JPMS shade module. Replace `<...>` placeholder
 <project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.0.0" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
-        <groupId>guiced.net</groupId>
+        <groupId>com.guicedee</groupId>
         <artifactId>parent</artifactId>
         <version>2.4.0</version>
     </parent>
-    <groupId>guiced.net.services</groupId>
+    <groupId>com.guicedee.services</groupId>
     <artifactId><ARTIFACT_ID></artifactId>
     <name><MODULE_NAME></name>          <!-- conventionally the JPMS module name -->
     <version>2.4.0</version>
@@ -86,15 +86,15 @@ Copy-paste templates for a Guiced JPMS shade module. Replace `<...>` placeholder
     <dependencyManagement>
         <dependencies>
             <dependency>
-                <groupId>guiced.net</groupId>
+                <groupId>com.guicedee</groupId>
                 <artifactId>standalone-bom</artifactId>
                 <version>${guiced.version}</version>
                 <scope>import</scope>
                 <type>pom</type>
             </dependency>
-            <!-- Add bom import ONLY if depending on another guiced.net.services shade -->
+            <!-- Add bom import ONLY if depending on another com.guicedee.services shade -->
             <dependency>
-                <groupId>guiced.net</groupId>
+                <groupId>com.guicedee</groupId>
                 <artifactId>bom</artifactId>
                 <version>${guiced.version}</version>
                 <scope>import</scope>
@@ -107,7 +107,7 @@ Copy-paste templates for a Guiced JPMS shade module. Replace `<...>` placeholder
 
 Notes:
 - Plugin config (versions, shade transformers/relocations, moditect `add-module-info` reading
-  `src/moditect/module-info.java`) is inherited from `guiced.net:parent` `pluginManagement`.
+  `src/moditect/module-info.java`) is inherited from `com.guicedee:parent` `pluginManagement`.
 - Each plugin element just *activates* the inherited config.
 
 ---
@@ -161,7 +161,7 @@ module <MODULE_NAME> {
 
 ```xml
 <dependency>
-    <groupId>guiced.net.services</groupId>
+    <groupId>com.guicedee.services</groupId>
     <artifactId><ARTIFACT_ID></artifactId>
     <version>${guiced.version}</version>
 </dependency>
@@ -193,7 +193,7 @@ In the Guiced module's `pom.xml`:
     </exclusions>
 </dependency>
 <dependency>
-    <groupId>guiced.net.services</groupId>
+    <groupId>com.guicedee.services</groupId>
     <artifactId><ARTIFACT_ID></artifactId>
 </dependency>
 ```

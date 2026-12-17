@@ -44,7 +44,7 @@ Create a new module with Guiced baseline constraints and validate them determini
 - Maven 4 is required (enforce via wrapper + enforcer rule).
 - JDK 25 minimum is required.
 - BOM import must exist exactly as:
-  - `<groupId>guiced.net</groupId>`
+  - `<groupId>com.guicedee</groupId>`
   - `<artifactId>bom</artifactId>`
   - `<type>pom</type>`
   - `<scope>import</scope>`

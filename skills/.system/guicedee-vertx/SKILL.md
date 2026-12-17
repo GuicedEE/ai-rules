@@ -33,7 +33,7 @@ Resolve Vert.x through the Guiced BOM. In `GuicedEE/bom/Versioner/pom.xml`, `ver
 
 ## Required Flow
 
-1. Add `guiced.net:vertx` dependency.
+1. Add `com.guicedee:vertx` dependency.
 2. Configure `module-info.java`:
    - `requires com.guicedee.vertx;`
    - `opens` consumer/publisher packages to `com.google.guice` and `com.guicedee.vertx`

@@ -5,7 +5,7 @@ transitively by `io.vertx:vertx-web-graphql`:
 - `com.graphqljava` (from `com.graphql-java:graphql-java`)
 - `org.dataloader` (from `com.graphql-java:java-dataloader`)
 
-Both were converted to named shades with Maven group `guiced.net.services`.
+Both were converted to named shades with Maven group `com.guicedee.services`.
 
 ## Facts discovered
 - Vert.x `5.1.0` → `vertx-web-graphql` declares `graphql.java.version = 26.0`.
@@ -35,11 +35,11 @@ com.graphqljava
   excludes `java-dataloader`/`reactive-streams`/`jspecify` from upstream `graphql-java`).
 - `Versioner`: `graphql.java.version=26.0`, `java.dataloader.version=6.0.0`, `reactive.streams.version=1.0.3`.
 - `StandaloneBOM`: managed upstream `graphql-java`, `java-dataloader`, `reactive-streams`.
-- `bom`: managed `guiced.net.services:graphql-java` and `:java-dataloader`.
+- `bom`: managed `com.guicedee.services:graphql-java` and `:java-dataloader`.
 - Root `DevSuite/pom.xml` `services` profile: added both modules.
 - `services/services.md`: added a GraphQL mapping table.
 - `graphql/pom.xml`: excluded `graphql-java` + `java-dataloader` from `vertx-web-graphql`, added
-  `guiced.net.services:graphql-java`. The `module-info.java` was unchanged (same module names).
+  `com.guicedee.services:graphql-java`. The `module-info.java` was unchanged (same module names).
 
 ## Validation that confirmed success
 - `mvn -N install` of Versioner, StandaloneBOM, bom (SNAPSHOTs must be refreshed first).

@@ -15,14 +15,14 @@ Add the dependency and a fully functional Swagger UI is mounted at `/swagger/` a
 
 ## Required Flow
 
-1. Add `guiced.net:swagger-ui` dependency (pair with `openapi` for spec generation):
+1. Add `com.guicedee:swagger-ui` dependency (pair with `openapi` for spec generation):
    ```xml
    <dependency>
-     <groupId>guiced.net</groupId>
+     <groupId>com.guicedee</groupId>
      <artifactId>swagger-ui</artifactId>
    </dependency>
    <dependency>
-     <groupId>guiced.net</groupId>
+     <groupId>com.guicedee</groupId>
      <artifactId>openapi</artifactId>
    </dependency>
    ```

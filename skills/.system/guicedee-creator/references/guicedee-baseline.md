@@ -28,7 +28,7 @@ distributionUrl=https://dlcdn.apache.org/maven/maven-4/4.0.0-rc-5/binaries/apach
 <dependencyManagement>
     <dependencies>
         <dependency>
-            <groupId>guiced.net</groupId>
+            <groupId>com.guicedee</groupId>
             <artifactId>bom</artifactId>
             <version>${guiced.version}</version>
             <type>pom</type>
@@ -71,11 +71,11 @@ distributionUrl=https://dlcdn.apache.org/maven/maven-4/4.0.0-rc-5/binaries/apach
 
 ### Runtime dependency
 
-An executable using the process bootstrap needs `guiced.net:inject`, with its version managed by the BOM:
+An executable using the process bootstrap needs `com.guicedee:inject`, with its version managed by the BOM:
 
 ```xml
 <dependency>
-    <groupId>guiced.net</groupId>
+    <groupId>com.guicedee</groupId>
     <artifactId>inject</artifactId>
 </dependency>
 ```

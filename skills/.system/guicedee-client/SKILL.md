@@ -15,7 +15,7 @@ This library provides the interfaces and annotations for the Guiced lifecycle. A
 
 ## Required Flow
 
-1. Add `guiced.net:client` dependency.
+1. Add `com.guicedee:client` dependency.
 2. Register your module for classpath scanning:
    ```java
    IGuiceContext.registerModule(Main.class);
