@@ -377,6 +377,13 @@
       "source": "./skills/.system/guicedee-installer"
     },
     {
+      "name": "guicedee-jlink",
+      "description": "Create, shrink or troubleshoot Guiced jlink runtime images with Maven or Gradle, JPMS module paths, service providers, launchers and container packaging.",
+      "version": "2.4.0",
+      "category": "Development",
+      "source": "./skills/.system/guicedee-jlink"
+    },
+    {
       "name": "guicedee-jpms-shade",
       "description": "Wrap non-modular JARs as Guiced JPMS service modules for jlink, including shade/moditect setup, BOM registration, and consumers.",
       "version": "2.4.0",
@@ -410,6 +417,13 @@
       "version": "2.4.0",
       "category": "Development",
       "source": "./skills/.system/guicedee-metrics"
+    },
+    {
+      "name": "guicedee-native-image",
+      "description": "Build or troubleshoot Guiced GraalVM Native Image executables, explicit SPI discovery, GuiceNativeFeature, reflection metadata and ahead-of-time interceptor registration.",
+      "version": "2.4.0",
+      "category": "Development",
+      "source": "./skills/.system/guicedee-native-image"
     },
     {
       "name": "guicedee-openapi",
@@ -480,6 +494,13 @@
       "version": "2.4.0",
       "category": "Development",
       "source": "./skills/.system/guicedee-web"
+    },
+    {
+      "name": "guicedee-webassembly",
+      "description": "Build or debug Guiced WebAssembly with TeaVM Wasm GC in browsers or WASI on Wasmtime. Use for host imports, Guice probes, browser bundles and transport verification.",
+      "version": "2.4.0",
+      "category": "Development",
+      "source": "./skills/.system/guicedee-webassembly"
     },
     {
       "name": "guicedee-webservices",

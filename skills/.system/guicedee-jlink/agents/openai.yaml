@@ -1,0 +1,4 @@
+interface:
+  display_name: Guiced jlink
+  short_description: Package and launch a Guiced JPMS runtime with jlink
+  default_prompt: Use $guicedee-jlink to package and launch a Guiced JPMS runtime with jlink for this project and report the executed checks.

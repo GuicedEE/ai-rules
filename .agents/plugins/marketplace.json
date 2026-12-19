@@ -641,6 +641,18 @@
       "category": "Development"
     },
     {
+      "name": "guicedee-jlink",
+      "source": {
+        "source": "local",
+        "path": "./skills/.system/guicedee-jlink"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Development"
+    },
+    {
       "name": "guicedee-jpms-shade",
       "source": {
         "source": "local",
@@ -693,6 +705,18 @@
       "source": {
         "source": "local",
         "path": "./skills/.system/guicedee-metrics"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Development"
+    },
+    {
+      "name": "guicedee-native-image",
+      "source": {
+        "source": "local",
+        "path": "./skills/.system/guicedee-native-image"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -813,6 +837,18 @@
       "source": {
         "source": "local",
         "path": "./skills/.system/guicedee-web"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Development"
+    },
+    {
+      "name": "guicedee-webassembly",
+      "source": {
+        "source": "local",
+        "path": "./skills/.system/guicedee-webassembly"
       },
       "policy": {
         "installation": "AVAILABLE",

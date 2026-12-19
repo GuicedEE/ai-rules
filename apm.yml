@@ -330,6 +330,12 @@ marketplace:
     source: ./skills/.system/guicedee-installer
     version: 2.4.0
     category: Development
+  - name: guicedee-jlink
+    description: Create, shrink or troubleshoot Guiced jlink runtime images with Maven
+      or Gradle, JPMS module paths, service providers, launchers and container packaging.
+    source: ./skills/.system/guicedee-jlink
+    version: 2.4.0
+    category: Development
   - name: guicedee-jpms-shade
     description: Wrap non-modular JARs as Guiced JPMS service modules for jlink,
       including shade/moditect setup, BOM registration, and consumers.
@@ -358,6 +364,13 @@ marketplace:
     description: Instrument Guiced with MicroProfile/Vert.x metrics, custom counters/timers,
       and Prometheus reporting.
     source: ./skills/.system/guicedee-metrics
+    version: 2.4.0
+    category: Development
+  - name: guicedee-native-image
+    description: Build or troubleshoot Guiced GraalVM Native Image executables, explicit
+      SPI discovery, GuiceNativeFeature, reflection metadata and ahead-of-time interceptor
+      registration.
+    source: ./skills/.system/guicedee-native-image
     version: 2.4.0
     category: Development
   - name: guicedee-openapi
@@ -419,6 +432,13 @@ marketplace:
     description: Configure Guiced Vert.x HTTP/HTTPS servers, routers, middleware,
       TLS, and server configurator SPIs.
     source: ./skills/.system/guicedee-web
+    version: 2.4.0
+    category: Development
+  - name: guicedee-webassembly
+    description: Build or debug Guiced WebAssembly with TeaVM Wasm GC in browsers
+      or WASI on Wasmtime. Use for host imports, Guice probes, browser bundles and
+      transport verification.
+    source: ./skills/.system/guicedee-webassembly
     version: 2.4.0
     category: Development
   - name: guicedee-webservices

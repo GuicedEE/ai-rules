@@ -1,0 +1,4 @@
+interface:
+  display_name: Guiced Native Image
+  short_description: Build and verify GraalVM executables with Guiced SPI
+  default_prompt: Use $guicedee-native-image to build and verify GraalVM executables with Guiced SPI for this project and report the executed checks.

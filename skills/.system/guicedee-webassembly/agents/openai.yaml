@@ -1,0 +1,4 @@
+interface:
+  display_name: Guiced WebAssembly
+  short_description: Build and test Guiced browser Wasm GC or standalone WASI
+  default_prompt: Use $guicedee-webassembly to build and test Guiced browser Wasm GC or standalone WASI for this project and report the executed checks.

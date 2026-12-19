@@ -12,10 +12,10 @@ AIRules/
 |-- scripts/               # repository authoring tools
 `-- skills/
     |-- .curated/          # 39 general-purpose skills, including Azure access audits
-    `-- .system/           # 78 ecosystem and tooling skills
+    `-- .system/           # 82 ecosystem and tooling skills
         |-- activitymaster/
         |-- entityassist/
-        |-- guicedee-*/    # 29 Guiced skills
+        |-- guicedee-*/    # 32 Guiced skills
         |-- jwebmp-*/      # 45 JWebMP skills, including website aside routing
         |-- skill-creator/
         `-- skill-installer/
@@ -40,7 +40,7 @@ skill-name/
 ### APM marketplace
 
 This repository is the `guicedee-ai-rules` Agent Package Manager marketplace.
-Its 118 skills are individually installable; existing skill paths remain valid.
+Its 121 skills are individually installable; existing skill paths remain valid.
 Install [APM](https://microsoft.github.io/apm/getting-started/installation/) 0.33.0
 or newer with the official installer for your platform:
 
@@ -217,6 +217,9 @@ Project-specific skills for the Guiced ecosystem:
 | [guicedee-inject](skills/.system/guicedee-inject/SKILL.md) | Guice DI with classpath scanning and lifecycle |
 | [guicedee-installer](skills/.system/guicedee-installer/SKILL.md) | Module installation and retrofit |
 | [guicedee-jpms-shade](skills/.system/guicedee-jpms-shade/SKILL.md) | Shade automatic-module JARs into JPMS service modules for the jlink pipeline |
+| [guicedee-jlink](skills/.system/guicedee-jlink/SKILL.md) | Package and launch a Guiced JPMS runtime with jlink |
+| [guicedee-native-image](skills/.system/guicedee-native-image/SKILL.md) | Build and verify GraalVM executables with Guiced SPI |
+| [guicedee-webassembly](skills/.system/guicedee-webassembly/SKILL.md) | Build and test Guiced browser Wasm GC or standalone WASI |
 | [guicedee-jwt](skills/.system/guicedee-jwt/SKILL.md) | MicroProfile JWT bridge, claim injection, and role-based access |
 | [guicedee-kafka](skills/.system/guicedee-kafka/SKILL.md) | Kafka messaging |
 | [guicedee-mail-client](skills/.system/guicedee-mail-client/SKILL.md) | SMTP mail client |
@@ -286,8 +289,8 @@ Project-specific skills for the Guiced ecosystem:
 
 The 2026-09-12 refresh imports changes to 26 existing skills and adds
 `azure-access-and-exposure-audit` and `jwebmp-website-aside-routing` from the global
-`~/.agents/skills/` collection. The repository now contains **118 skills: 39 curated
-and 79 system**. ActivityMaster lifecycle/resource guidance, Guiced runtime and
+`~/.agents/skills/` collection. The repository now contains **121 skills: 39 curated
+and 82 system**. ActivityMaster lifecycle/resource guidance, Guiced runtime and
 REST contracts, EntityAssist session guidance, and WebAwesome component APIs are
 included in the refresh.
 

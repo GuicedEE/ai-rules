@@ -1,0 +1,6 @@
+name: guicedee-jlink
+version: 2.4.0
+description: Create, shrink or troubleshoot Guiced jlink runtime images with Maven
+  or Gradle, JPMS module paths, service providers, launchers and container packaging.
+license: Apache-2.0
+dependencies: {}

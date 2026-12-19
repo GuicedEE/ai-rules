@@ -11,7 +11,7 @@ Skills are organized into two tiers:
 
 Each skill is a self-contained folder with a required `SKILL.md` (YAML frontmatter + Markdown instructions) and optional `agents/`, `references/`, `scripts/`, and `assets/` subdirectories.
 
-The catalog contains **118 skills: 39 curated and 79 system**. Refreshed from the global `~/.agents/skills/` collection on 2026-09-12, including bundled references, scripts, and agent metadata. Repository-only skills remain available. JWebMP Java Generator guidance was added on 2026-10-05.
+The catalog contains **121 skills: 39 curated and 82 system**. Refreshed from the global `~/.agents/skills/` collection on 2026-09-12, including bundled references, scripts, and agent metadata. Repository-only skills remain available. JWebMP Java Generator guidance was added on 2026-10-05.
 
 Descriptions are kept concise for discovery; larger guides route to workflow references. Run
 `python -B -X utf8 scripts/validate-skills.py` after edits. See
@@ -107,6 +107,9 @@ Project-specific skills for the Guiced / JWebMP / ActivityMaster ecosystem:
 | `guicedee-inject` | `skills/.system/guicedee-inject/SKILL.md` | Guice DI with classpath scanning and lifecycle |
 | `guicedee-installer` | `skills/.system/guicedee-installer/SKILL.md` | Module installation and retrofit |
 | `guicedee-jpms-shade` | `skills/.system/guicedee-jpms-shade/SKILL.md` | Shade automatic-module JARs into JPMS service modules for the jlink pipeline |
+| `guicedee-jlink` | `skills/.system/guicedee-jlink/SKILL.md` | Package and launch a Guiced JPMS runtime with jlink |
+| `guicedee-native-image` | `skills/.system/guicedee-native-image/SKILL.md` | Build and verify GraalVM executables with Guiced SPI |
+| `guicedee-webassembly` | `skills/.system/guicedee-webassembly/SKILL.md` | Build and test Guiced browser Wasm GC or standalone WASI |
 | `guicedee-jwt` | `skills/.system/guicedee-jwt/SKILL.md` | MicroProfile JWT bridge, claim injection, and role-based access |
 | `guicedee-metrics` | `skills/.system/guicedee-metrics/SKILL.md` | MicroProfile Metrics |
 | `guicedee-openapi` | `skills/.system/guicedee-openapi/SKILL.md` | OpenAPI/Swagger integration |

@@ -1,0 +1,6 @@
+name: guicedee-webassembly
+version: 2.4.0
+description: Build or debug Guiced WebAssembly with TeaVM Wasm GC in browsers or WASI
+  on Wasmtime. Use for host imports, Guice probes, browser bundles and transport verification.
+license: Apache-2.0
+dependencies: {}

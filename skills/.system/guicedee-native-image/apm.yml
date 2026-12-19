@@ -1,0 +1,7 @@
+name: guicedee-native-image
+version: 2.4.0
+description: Build or troubleshoot Guiced GraalVM Native Image executables, explicit
+  SPI discovery, GuiceNativeFeature, reflection metadata and ahead-of-time interceptor
+  registration.
+license: Apache-2.0
+dependencies: {}
