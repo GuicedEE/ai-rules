@@ -1,5 +1,5 @@
 interface:
   display_name: "Guiced Persistence"
-  short_description: "Reactive JPA persistence with Hibernate Reactive inside Guiced"
-  default_prompt: "Use $guicedee-persistence to add reactive database persistence with Hibernate Reactive, Mutiny sessions, and Vert.x SQL clients to my Guiced module."
+  short_description: "GuicedEE persistence and reactive Jakarta Data repositories"
+  default_prompt: "Use $guicedee-persistence to configure a GuicedEE persistence unit and implement Hibernate Reactive Jakarta Data repositories with type-safe sorting and paging."
 

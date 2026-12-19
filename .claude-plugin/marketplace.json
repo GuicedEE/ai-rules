@@ -420,7 +420,7 @@
     },
     {
       "name": "guicedee-persistence",
-      "description": "Configure Guiced DatabaseModule, Hibernate Reactive session factories, persistence units, and multiple databases.",
+      "description": "Configure GuicedEE DatabaseModule, persistence units and multiple databases. Implement Hibernate Reactive Jakarta Data repositories with type-safe sorting, limits, offset and cursor paging.",
       "version": "2.4.0",
       "category": "Development",
       "source": "./skills/.system/guicedee-persistence"

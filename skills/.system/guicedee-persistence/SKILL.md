@@ -1,8 +1,8 @@
 ---
 name: guicedee-persistence
-description: "Configure Guiced DatabaseModule, Hibernate Reactive session factories, persistence units, and multiple databases."
+description: "Configure GuicedEE DatabaseModule, persistence units and multiple databases. Implement Hibernate Reactive Jakarta Data repositories with type-safe sorting, limits, offset and cursor paging."
 metadata:
-  short-description: Reactive JPA persistence with Hibernate Reactive inside Guiced
+  short-description: GuicedEE persistence and reactive Jakarta Data repositories
 ---
 
 # Guiced Persistence
@@ -72,6 +72,48 @@ Extend `DatabaseModule`, point it at a `persistence.xml` unit, and the module wi
            session.persist(user).replaceWith(user));
    }
    ```
+
+## Hibernate Reactive repositories with Jakarta Data
+
+For repository-based reads, use Hibernate Processor to generate the Jakarta Data implementation and static metamodel. Keep the named Guice-managed `Mutiny.SessionFactory` as the session owner. Use the existing transaction pattern above for stateful writes.
+
+1. Map the entity in the correct persistence unit. With `exclude-unlisted-classes`, list its fully qualified class name in `persistence.xml`.
+2. Add `jakarta.data:jakarta.data-api` and `requires jakarta.data;` in the consuming module. Configure `org.hibernate.orm:hibernate-processor` at the ORM version (`${maven.hibernate.version}`) on the annotation processor path. Append `org.hibernate.processor.HibernateProcessor` alongside existing processors such as Lombok. For test fixtures, scope the API, processor and JPMS options to test compilation and execution.
+3. Declare a Jakarta Data `@Repository` interface with a Hibernate Reactive stateless session accessor and `@Find` methods returning Mutiny `Uni`. Use `jakarta.data` for Limit, Sort and Order, and `jakarta.data.page` for page types.
+
+```java
+@Repository
+public interface ItemRepository {
+    Mutiny.StatelessSession session();
+
+    @Find
+    Uni<List<RepositoryItem>> limited(Limit limit, Sort<RepositoryItem> sort);
+
+    @Find
+    Uni<Page<RepositoryItem>> offset(PageRequest page, Order<RepositoryItem> order);
+
+    @Find
+    Uni<CursoredPage<RepositoryItem>> keyed(PageRequest page, Order<RepositoryItem> order);
+}
+```
+
+4. Construct the generated `_ItemRepository` inside `withStatelessSession`. Return the composed `Uni` to the caller. Keep each repository within its session, avoid blocking the Vert.x event loop, and let Hibernate generate both underscore-prefixed classes. This pattern needs no CDI container.
+
+```java
+Order<RepositoryItem> order = Order.by(_RepositoryItem.score.desc(), _RepositoryItem.id.asc());
+Uni<List<RepositoryItem>> top = factory.withStatelessSession(session ->
+        new _ItemRepository(session).limited(Limit.of(2), _RepositoryItem.id.desc()));
+Uni<Page<RepositoryItem>> second = factory.withStatelessSession(session ->
+        new _ItemRepository(session).offset(PageRequest.ofPage(2, 2, true), order));
+Uni<CursoredPage<RepositoryItem>> first = factory.withStatelessSession(session ->
+        new _ItemRepository(session).keyed(PageRequest.ofSize(2), order));
+```
+
+Use the generated `_RepositoryItem` attributes for type-safe dynamic sorts. Offset page numbers start at one. Request totals only when needed. For key-based paging, end the order with a unique key to break ties. Keep filters and order unchanged and pass the returned `nextPageRequest()` or `previousPageRequest()` to `keyed` after checking `hasNext()` or `hasPrevious()`. Never reconstruct a cursor from a page number.
+
+For the Guiced ORM wrapper used by the [tested Maven configuration](https://github.com/GuicedEE/GuicedVertxPersistence/blob/74e1994275f7de0395c07666b310c2d3b591c0db/pom.xml), generated sorting code needs `--add-reads org.hibernate.orm.core=jakarta.data` and `--add-exports org.hibernate.orm.core/org.hibernate.query.restriction=guiced.persistence.test` at compile and runtime. Use the consuming module name and check the wrapper descriptor before adding these options elsewhere.
+
+Verify with Docker and PostgreSQL 17 from `GuicedEE/persistence` using `mvn test "-Dtest=PostgresContainerResetTest#repositoryPages"`. The [end-to-end test](https://github.com/GuicedEE/GuicedVertxPersistence/blob/74e1994275f7de0395c07666b310c2d3b591c0db/src/test/java/com/guicedee/persistence/test/PostgresContainerResetTest.java) checks limiting, offset totals, tied scores, a higher-ranked insert between cursor requests, a partial final page and reverse traversal. The H2 wire fixture misreports numeric paging parameter types.
 
 ## ORM 8 persistence units
 
