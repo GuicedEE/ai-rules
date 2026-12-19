@@ -1,4 +1,4 @@
 interface:
   display_name: "JWebMP WebAwesome Pro"
-  short_description: "Build WebAwesome Pro UI with typed icons"
-  default_prompt: "Use $jwebmp-webawesome-pro to render a catalog icon through WaIconFA and use WebAwesome Pro components."
+  short_description: "Build Pro editors, forms, media and toasts"
+  default_prompt: "Use $jwebmp-webawesome-pro to build a Markdown editor with Angular reactive forms, validation and custom table actions."

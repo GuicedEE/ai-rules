@@ -1,8 +1,8 @@
 ---
 name: jwebmp-webawesome
-description: "Build and style JWebMP WebAwesome components, WaPage layouts, forms, overlays, and theme tokens."
+description: "Build and style JWebMP WebAwesome 3.16.0 pages, forms, timelines, image palettes, lightboxes and overlays with Angular Awesome."
 metadata:
-  short-description: Full WebAwesome 3.x component library
+  short-description: Build Web Awesome layouts, timelines and forms
 ---
 
 # JWebMP WebAwesome
@@ -10,8 +10,8 @@ metadata:
 WebAwesome 3.x integration for JWebMP — a full CRTP-fluent Java component model over
 the `<wa-*>` custom-element library (layout, forms, data display, overlays, and icons),
 plus reusable "token capable" mixins for spacing/border/typography/shadow/transition
-CSS custom properties. All components live under `com.jwebmp.webawesome.components.*`,
-extend `DivSimple<J>`, and generate their Angular directive imports automatically via
+CSS custom properties. Components live under `com.jwebmp.webawesome.components.*`;
+their base classes vary. Angular directive imports are generated via
 `@NgImportReference`/`@NgImportModule`.
 
 > **Not an icon-only library.** WebAwesome ships icons too (via `WaIcon`), but the bulk
@@ -19,16 +19,39 @@ extend `DivSimple<J>`, and generate their Angular directive imports automaticall
 > **premium/Pro-only** components (combobox, date input/picker, file input, charts,
 > video, toast, FA-bound icons), see the companion `jwebmp-webawesome-pro` skill.
 
+## Web Awesome 3.16.0
+
+Use angular-awesome@3.16.0 with Angular 20+ and one Web Awesome 3.16.0 runtime. Standard supplies 79 tags, Pro supplies 20. Keep WaRichTextEditor and the native toast wrappers in Pro. See docs/compatibility-3.16.md in either module for all 99 tags.
+
+Import WaAmbiance from components.ambiance and WaTimeline plus WaTimelineItem from components.timeline. Mark a same-origin or CORS-readable Image with addSource and handle waLoad and waError. Timeline marker placement and alignment apply to columns. Supply accessible content even when colouring markers. Use addOpposite and addIcon to set SSR flags.
+
+```java
+var history = new WaTimeline<>().setLabel("History")
+        .setOrientation(WaTimeline.Orientation.Auto)
+        .setMarkerPlacement(WaTimeline.MarkerPlacement.Alternate);
+history.addItem(new WaTimelineItem<>().addOpposite(new DivSimple<>("Today"))
+        .add(new DivSimple<>("Shipped")));
+```
+
+Use WaInclude.setWithoutFragment(true) for whole-file URL inclusion. Leave script execution off for untrusted sources. WaQRCode supports image, imageBackground and numeric imageCoverage. Bind lightbox visibility and index with bindTwoWayOpen and bindTwoWayIndex. Virtual anchors belong to WaPopover. Tooltip anchors take Elements. Use addLazyContent for an Angular dialog template. Use reflectedInput for dashed attributes whose Angular directive writes the corresponding camelCase input.
+
+Generate `WaAmbianceDirective`, `WaTimelineDirective` and `WaTimelineItemDirective` from `angular-awesome`. Bind functions and objects as expressions. Compile with strict templates and keep schema bypasses out of the generated host. Use `WaThemeToken` for scoped overrides and `WaColorToken.paletteTintVar("blue", 5)` for shade 05. Check the legacy attributes column in `docs/compatibility-3.16.md` before relying on an older setter.
+
 ## Component Index
 
 | Category | Components | Package |
 |---|---|---|
+| Image palettes | `WaAmbiance` | `ambiance` |
+| Timelines | `WaTimeline`, `WaTimelineItem` | `timeline` |
+| Galleries | `WaLightbox`, `WaLightboxItem` | `lightbox` |
+| Code and animated values | `WaCodeHighlighter`, `WaCounter`, `WaNumberTicker` | `codehighlighter`, `counter`, `numberticker` |
 | Layout primitives | `WaDiv`, `WaStack`, `WaCluster`, `WaGrid`, `WaSplit`, `WaFlank`, `WaFrame`, `WaZoomableFrame` | `components` (root), `zoom` |
 | Page shell | `WaPage`, `WaPageHeader`, `WaPageBanner`, `WaPageSubHeader`, `WaPageMenu`, `WaPageContent`, `WaPageContentsMain(Header/Footer)`, `WaPageContentsAside`, `WaPageContentsNavigation(Header/Footer)`, `WaPageNavigationToggle(Icon)`, `WaPageFooter`, `WaPageSkipToContent`, `WaPageDialogWrapper` | `page` |
 | Buttons | `WaButton`, `WaButtonGroup`, `WaSplitButton`, `WaDropDown`, `WaDropdownItem` | `button` |
 | Forms — text/number | `WaInput`, `WaTextArea`, `WaNumberInput`, `WaTimeInput`, `WaKnownDate`, `WaColorPicker` | `input`, `textarea`, `numberinput`, `timeinput`, `knowndate`, `colorpicker` |
 | Forms — choice | `WaCheckbox`, `WaCheckboxGroup`, `WaRadio`, `WaRadioGroup`, `WaSelect`, `WaSelectOption`, `WaSwitch`, `WaRange`, `WaRating` | `checkbox`, `radio`, `select`, `waswitch`, `range`, `rating` |
 | Data display | `WaCard`, `WaBadge`, `WaTag`, `WaAvatar`, `WaAvatarGroup`, `WaCallout`, `WaTree`, `WaTreeItem`, `WaBreadcrumbs`, `WaBreadcrumbItem`, `WaDetails`, `WaAccordion`, `WaAccordionItem`, `WaTabGroup`, `WaTab`, `WaTabPanel`, `WaCarousel`, `WaCarouselItem`, `WaComparison`, `WaImageCompare`, `WaImage`, `WaAnimatedImage` | `card`, `badge`, `tag`, `avatar`, `callout`, `tree`, `breadcrumb`, `details`, `accordion`, `tabgroup`, `carousel`, `comparison`, `imagecompare`, `image`, `animatedimage` |
+| Additional form controls | `WaTagInput`, `WaOtpInput` | `taginput`, `otpinput` |
 | Feedback / status | `WaProgressBar`, `WaProgressRing`, `WaSkeleton`, `WaSpinner`, `WaRandomContent` | `progressbar`, `progressring`, `skeleton`, `spinner`, `randomcontent` |
 | Overlays | `WaDialog`, `WaDrawer`, `WaPopover`, `WaPopup`, `WaTooltip` | `dialog`, `drawer`, `popover`, `popup`, `tooltip` |
 | Page copy and typography | `WaText`, `WaMarkdown` | `text`, `markdown` |
@@ -36,7 +59,13 @@ extend `DivSimple<J>`, and generate their Angular directive imports automaticall
 | Structural / layout helpers | `WaSplitPanel`, `WaScroller`, `WaDivider`, `WaVariantContainer` | `splitpanel`, `scroller`, `divider`, `variant` |
 | Reactive observers | `WaIntersectionObserver`, `WaMutationObserver`, `WaResizeObserver` | `observer` |
 | Animation | `WaAnimation` | `animation` |
+| Navigation / progress | `WaPagination`, `WaStepper`, `WaStep` | `pagination`, `stepper`, `step` |
 | Icons | `WaIcon` | `icon` |
+
+This index covers the current Java wrappers. For exact setters, bindings,
+events, slots, and Angular imports, inspect the `Wa*.java` source in
+`JWebMP/plugins/webawesome/src/main/java/com/jwebmp/webawesome/components/`.
+`WaCombobox` and `WaDataGrid` belong to the Pro module and companion skill.
 
 ## Page text (`WaText`)
 
@@ -147,7 +176,7 @@ page.getAside().add(new RouterOutlet<>("aside"));
 `WaSplit` (two-pane split), and `WaFlank` (icon+content flank layout) all implement
 `GapCapable`/`SpaceTokenCapable` — use `.setGap(PageSize.Medium)` and friends.
 See the `jwebmp-website-aside-routing` skill for the full `WaPage` main+aside
-router-outlet pattern used by the Guiced/JWebMP marketing sites.
+router-outlet pattern used by the GuicedEE/JWebMP marketing sites.
 
 ## Form controls example
 
@@ -192,12 +221,12 @@ import com.jwebmp.webawesome.components.button.Appearance; // Filled | Outlined 
 ```xml
 <dependency>
   <groupId>com.jwebmp.plugins</groupId>
-  <artifactId>webawesome</artifactId>
+  <artifactId>web-awesome</artifactId>
 </dependency>
 ```
 
 ## References
 
-- Module: `com.jwebmp.plugins.webawesome`
+- Module: `com.jwebmp.webawesome`
 - Java: 25+
 - License: Apache 2.0

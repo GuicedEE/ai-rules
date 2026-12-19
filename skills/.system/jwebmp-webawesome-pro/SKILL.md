@@ -1,24 +1,51 @@
 ---
 name: jwebmp-webawesome-pro
-description: "Use JWebMP WebAwesome Pro comboboxes, date pickers, uploads, charts, video, premium icons, and toast notifications."
+description: "Build JWebMP WebAwesome Pro 3.16.0 rich text editors, Angular forms, comboboxes, date pickers, uploads, charts, video, premium icons and toasts."
 metadata:
-  short-description: WebAwesome Pro premium components
+  short-description: Build Pro editors, forms, media and toasts
 ---
 
 # JWebMP WebAwesome Pro
 
 WebAwesome Pro integration for JWebMP — premium **form controls**, **charts**, **media**,
 **icons**, and **toast notifications** that require a Web Awesome Pro licence. All Pro
-components live under `com.jwebmp.webawesomepro.components.*`, extend `DivSimple<J>`
-(CRTP fluent API, same as the base `jwebmp-webawesome` components), and pull in their
+components live under `com.jwebmp.webawesomepro.components.*`, with CRTP fluent
+wrappers where appropriate, and pull in their
 Angular directive via `@NgImportReference(..., reference = "angular-awesome")` +
 `@NgImportModule(...)`.
+
+## Web Awesome Pro 3.16.0
+
+Use angular-awesome@3.16.0 from the standard configurator with one licensed Pro runtime. Keep the distribution external. WaPage, WaTimeline, WaTimelineItem and WaAmbiance belong to standard. WaVideo.setAspectRatio accepts a CSS ratio. Style body and player parts.
+
+WaRichTextEditor lives in components.richtexteditor. Choose bindFormControl, setFormControlName, bindNgModel or bindTwoWayValue. Set the HTML or Markdown format before supplying content. Native reset uses defaultValue. Limits count plain text. Use EditorTypes.Options for commands. Bind imageProvider, embedProvider, suggestions and swatch arrays as property expressions. Pass an AbortSignal through async suggestion work. Sanitize content and validate URLs at the trust boundary. Use addTableAction with WaDropdownItem, onTableSelect and selectTableRow, selectTableColumn or resetTableColumnWidths. Use the generated example in WebAwesomeAngularFixtureTest and run src/test/angular against the licensed local distribution.
+
+```java
+var editor = new WaRichTextEditor<>().setName("article").setLabel("Article")
+        .setFormat(RichTextEditorFormat.Markdown).bindTwoWayValue("draft")
+        .setRequired(true).setMinLength(4).bindSuggestions("mentions");
+```
+
+Use one value owner per editor. For reactive forms, let the FormControl manage disabled state. Check plain-text length, native reset and FormData. Verify that programmatic writes stay silent and that one edit triggers one model update. Test lazy teardown by sending input to the detached editor. Sanitize HTML before redisplay and restrict provider URLs to approved origins.
+
+```java
+var article = new WaRichTextEditor<>().bindFormControl("body")
+        .bindImageProvider("pickImage").bindEmbedProvider("resolveEmbed")
+        .addTableAction(new WaDropdownItem<>("Review").setValue("review"))
+        .onTableSelect("review($any($event).detail.item.value)");
+var heading = article.runCommandWithOptions("heading", new EditorTypes.Options().level(2));
+```
+
+Use the expression returned by `runCommandWithOptions` in a click handler within the same Angular view. See `docs/webawesome-3.16-examples.md` in the Pro plugin for typed provider fields.
 
 ## Component Index
 
 | Component(s) | Package | Tag | Purpose |
 |---|---|---|---|
-| `WaCombobox` | `combobox` | `wa-combobox` | Typeahead/filterable single or multi-select input (`WaComboboxDirective`) |
+| `WaRichTextEditor`, `EditorTypes` | `richtexteditor` | `wa-rich-text-editor` | HTML or Markdown, forms, providers and table commands |
+| `WaToast`, `WaToastItemElement` | `toast` | `wa-toast`, `wa-toast-item` | Declarative notifications |
+| `WaCombobox` | `combobox` | `wa-combobox` | Typeahead/filterable single or multi-select input (`WaComboboxComponent`) |
+| `WaDataGrid`, `WaDataGridColumn`, `WaDataGridDataService` | `datagrid` | `wa-data-grid` (grid only) | Sortable/filterable table; column is a data type and service generates client data access |
 | `WaDateInput` | `dateinput` | `wa-date-input` | Text field + pop-up calendar, ISO date/range values |
 | `WaDatePicker` | `datepicker` | `wa-date-picker` | Inline calendar control (single/range selection) |
 | `WaFileInput` | `fileinput` | `wa-file-input` | File upload control, single/multiple, `accept` filter |
@@ -33,7 +60,7 @@ Angular directive via `@NgImportReference(..., reference = "angular-awesome")` +
 - **Charting** — full Chart.js-style chart family plus sparklines
 - **Video** — single embeds and multi-video playlists
 - **Premium Icons** — FontAwesome Pro icon binding via `WaIconFA`
-- **Toast Notifications** — `<wa-toast>` / `<wa-toast-item>` wrapper backed by the `angular-awesome` `WaToastService`
+- **Toast notifications** support declarative elements and a separate Angular service.
 
 ## Combobox
 
@@ -57,6 +84,27 @@ Key attributes: `value`, `placeholder`, `disabled`, `clearable`, `multiple`, `si
 `wa-input`, `wa-change`, `wa-focus`, `wa-blur`, `wa-clear`, `wa-show`, `wa-hide`,
 `wa-create` (fires when a new option is created via `allowCreate`). Slots: default
 (`wa-option` children), `label`, `hint`, `start`, `end`, `clear-icon`.
+
+For remote options, use `setServer(true)` with `setOptionsRequestEvent(...)` to
+handle `wa-options-request`, or `bindDataSource("expression")` for an Angular
+callback in the host component. `setFilterDebounce(int)` controls request delay;
+`setLoading(true)` or `bindLoading("expression")` controls the loading state.
+Use `setLoadingSlot`, `setNoResultsSlot`, `setEmptySlot`, and `setErrorSlot` for
+status content, and `setOptionsErrorEvent(...)` for `wa-options-error`.
+The Java `reload()` method is a stub: call the native/Angular directive method
+from client code when a live combobox must request options again. For a fixed
+reference set, keep creation disabled (the default) and treat failed loading
+as unavailable selection. Inspect `WaCombobox.java` for exact bindings.
+
+## Data Grid
+
+`WaDataGrid` accepts simple configuration with setters such as `setRowKey`,
+`setSelectable`, `setPaginate`, `setPageSize`, and `setWithSearch`. JavaScript
+objects and arrays use Angular expression bindings such as `bindColumns("columns")`
+and `bindData("rows")`; they cannot be string HTML attributes. Define columns
+with `WaDataGridColumn`, and inspect `WaDataGridDataService` when wiring a
+generated data service. The source in `components/datagrid/` defines the
+selection, filter, sort, and server data-source APIs.
 
 ## Date Input / Date Picker
 
@@ -171,9 +219,7 @@ use a verified custom name or source when no enum applies.
 
 ## Toast Notifications
 
-Toasts are **always created programmatically at runtime** — there is no static/SSR-authored
-`<wa-toast-item>` content. The stack is rendered once, and notifications are pushed into it via
-the injected `WaToastService` from `angular-awesome`.
+For declarative notifications, add a `WaToastItemElement` to `WaToast`. For service-driven notifications, mount one `WaToastContainer` and send messages through `WaToastDataService`. The service uses `WaToastItem` as its data model.
 
 ### ⚠️ #1 reason toasts never show: wrong container element
 
@@ -297,10 +343,8 @@ Work through this checklist — one of these is almost always the cause:
   removed because they rendered inert HTML attributes with zero effect. Use `setConfig()` instead.
 - ❌ Re-providing `WaToastService` in a child injector — it must stay a root singleton so the mounted
   container and your callers share one instance.
-- ❌ Authoring `<wa-toast-item>` elements as static page content — toasts are always pushed via the
-  service; there is no renderable `WaToastItem` HTML component, only a `WaToastItem` DTO used for
-  Angular data-type codegen.
-- ❌ Using variant strings that don't match Web Awesome 3.10 (`brand | success | warning | danger | neutral`)
+- Use WaToastItemElement with WaToast for declarative notifications. WaToastItem remains a DTO for the data service.
+- ❌ Using variant strings that don't match Web Awesome 3.16 (`brand | success | warning | danger | neutral`)
   or sizes (`xs | s | m | l | xl | small | medium | large`).
 
 ## Installation
@@ -308,12 +352,12 @@ Work through this checklist — one of these is almost always the cause:
 ```xml
 <dependency>
   <groupId>com.jwebmp.plugins</groupId>
-  <artifactId>webawesome-pro</artifactId>
+  <artifactId>web-awesome-pro</artifactId>
 </dependency>
 ```
 
 ## References
 
-- Module: `com.jwebmp.plugins.webawesomepro`
+- Module: `com.jwebmp.webawesomepro`
 - Java: 25+
 - License: Apache 2.0

@@ -1,4 +1,4 @@
 interface:
   display_name: "JWebMP WebAwesome"
-  short_description: "Build WebAwesome UI with typed icons"
-  default_prompt: "Use $jwebmp-webawesome to build a WebAwesome UI and render Font Awesome icons through WaIcon with enum metadata."
+  short_description: "Build Web Awesome layouts, timelines and forms"
+  default_prompt: "Use $jwebmp-webawesome to build an accessible timeline with image-based colours and a lightbox."

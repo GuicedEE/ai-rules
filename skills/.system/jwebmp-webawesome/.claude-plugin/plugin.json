@@ -1,7 +1,7 @@
 {
   "name": "jwebmp-webawesome",
   "version": "2.4.0",
-  "description": "Build and style JWebMP WebAwesome components, WaPage layouts, forms, overlays, and theme tokens.",
+  "description": "Build and style JWebMP WebAwesome 3.16.0 pages, forms, timelines, image palettes, lightboxes and overlays with Angular Awesome.",
   "license": "Apache-2.0",
   "skills": [
     "./"

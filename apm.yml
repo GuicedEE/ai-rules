@@ -700,14 +700,12 @@ marketplace:
     version: 2.4.0
     category: Development
   - name: jwebmp-webawesome
-    description: Build and style JWebMP WebAwesome components, WaPage layouts, forms,
-      overlays, and theme tokens.
+    description: Build and style JWebMP WebAwesome 3.16.0 pages, forms, timelines, image palettes, lightboxes and overlays with Angular Awesome.
     source: ./skills/.system/jwebmp-webawesome
     version: 2.4.0
     category: Development
   - name: jwebmp-webawesome-pro
-    description: Use JWebMP WebAwesome Pro comboboxes, date pickers, uploads, charts,
-      video, premium icons, and toast notifications.
+    description: Build JWebMP WebAwesome Pro 3.16.0 rich text editors, Angular forms, comboboxes, date pickers, uploads, charts, video, premium icons and toasts.
     source: ./skills/.system/jwebmp-webawesome-pro
     version: 2.4.0
     category: Development

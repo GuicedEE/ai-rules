@@ -254,13 +254,13 @@ PLUGIN_METADATA = {
     "webawesome": {
         "name": "jwebmp-webawesome",
         "title": "Web Awesome Community",
-        "description": "Build and style JWebMP WebAwesome components, WaPage layouts, forms, overlays, and theme tokens.",
+        "description": "Build and style JWebMP WebAwesome 3.16.0 pages, forms, timelines, image palettes, lightboxes and overlays with Angular Awesome.",
         "use_for": "Web components, accessible UI components",
     },
     "webawesome-pro": {
         "name": "jwebmp-webawesome-pro",
         "title": "Web Awesome Pro",
-        "description": "Use JWebMP WebAwesome Pro comboboxes, date pickers, uploads, charts, video, premium icons, and toast notifications.",
+        "description": "Build JWebMP WebAwesome Pro 3.16.0 rich text editors, Angular forms, comboboxes, date pickers, uploads, charts, video, premium icons and toasts.",
         "use_for": "Premium web components, extended component library",
     },
 }
